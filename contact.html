@@ -1,32 +1,129 @@
-<link rel="stylesheet" href="style.css">
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8">
-  <title>Contact Us - Global Buziness</title>
-  <style>
-    body { font-family: sans-serif; margin: 40px; background: #f8fafc; }
-    nav a { margin-right: 15px; text-decoration: none; color: #2563eb; font-weight: bold; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Registration - Global Buziness</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation Menu -->
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-<div class="card" style="text-align: center; max-width: 600px; margin: 0 auto 30px auto;">
+  <!-- Navigation Bar -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">Global<span>Buziness</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="income.html">Income</a>
+        <a href="wealth.html">Wealth</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="education.html">Education</a>
+        <a href="retirement.html">Retirement</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h1>Humse Judein (Contact & Registration)</h1>
+      <p>Apna naam aur mobile number register karein—hamari team aapse sampark karegi.</p>
+    </section>
+
+    <!-- Client Registration Form -->
+    <div class="form-box">
+      <h2 style="margin-bottom: 8px; color: var(--primary-navy);">Client Registration Form</h2>
+      <p style="color: var(--text-muted); margin-bottom: 18px; font-size: 0.92rem;">
+        Sampark ke liye apni details bhar kar submit karein:
+      </p>
+
+      <form id="clientForm">
+        <div class="form-group">
+          <label for="clientName">Poora Naam (Full Name)*</label>
+          <input type="text" id="clientName" name="name" placeholder="Apna naam likhein" required>
+        </div>
+
+        <div class="form-group">
+          <label for="clientMobile">Mobile Number (WhatsApp)*</label>
+          <input type="tel" id="clientMobile" name="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="clientPlan">Kis Plan Mein Ruchi Hai?</label>
+          <select id="clientPlan" name="plan">
+            <option value="Daily Income">Daily Income</option>
+            <option value="Weekly Income">Weekly Income</option>
+            <option value="Monthly Income">Monthly Income</option>
+            <option value="Wealth & Goal Planner">Wealth & Goal Planner</option>
+            <option value="Portfolio Making">Portfolio Making</option>
+            <option value="Education Planning">Education Planning</option>
+            <option value="Retirement Planning">Retirement Planning</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">Details Submit Karein</button>
+        <p id="formStatus" style="margin-top: 12px; font-weight: 600;"></p>
+      </form>
+    </div>
+
+    <!-- Direct Connect Card -->
+    <div class="card" style="text-align: center; max-width: 600px; margin: 0 auto 30px auto;">
       <h3>Humse Seedha Judein</h3>
-      <p>Kisi bhi sawaal ya guidance ke liye hamare social media channels par message karein:</p>
+      <p>Kisi bhi sawaal ya guidance ke liye hamare social channels par sampark karein:</p>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn">WhatsApp Par Baat Karein</a>
-        <a href="https://instagram.com/aapka-username" target="_blank" class="btn" style="background-color: #1d4ed8;">Instagram Follow Karein</a>
+        <a href="https://wa.me/919889883193" target="_blank" class="btn">WhatsApp Par Baat Karein</a>
+        <a href="https://instagram.com/aapka-username" target="_blank" class="btn" style="background-color: var(--brand-blue);">Instagram Follow Karein</a>
       </div>
     </div>
-  <h1>Contact Us</h1>
-  <p>Humse judne ke liye email ya WhatsApp karein.</p>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div class="social-links">
+      <a href="https://wa.me/91XXXXXXXXXX" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
+      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
+      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
+    </div>
+  </footer>
+
+  <!-- Google Sheets Form Script -->
+  <script>
+    const SCRIPT_URL = https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec
+
+    document.getElementById("clientForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("formStatus");
+      btn.disabled = true;
+      btn.innerText = "Save ho raha hai...";
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        body: new FormData(this)
+      })
+      .then(res => res.json())
+      .then(() => {
+        status.style.color = "#059669";
+        status.innerText = "Dhanyavaad! Aapki details safaltapoorvak save ho gayi hain.";
+        document.getElementById("clientForm").reset();
+        btn.disabled = false;
+        btn.innerText = "Details Submit Karein";
+      })
+      .catch(() => {
+        status.style.color = "#dc2626";
+        status.innerText = "Kuch samasya aayi. Kripya dobara koshish karein.";
+        btn.disabled = false;
+        btn.innerText = "Details Submit Karein";
+      });
+    });
+  </script>
 
 </body>
 </html>
