@@ -85,7 +85,7 @@
   <footer>
     <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
     <div class="social-links">
-      <a href="https://wa.me/91XXXXXXXXXX" target="_blank">WhatsApp</a>
+      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
       <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
       <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
       <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
@@ -93,38 +93,6 @@
   </footer>
 
   <!-- Google Sheets Form Script -->
-  <script>
-        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
-    document.getElementById("clientForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      const btn = document.getElementById("submitBtn");
-      const status = document.getElementById("formStatus");
-      btn.disabled = true;
-      btn.innerText = "Save ho raha hai...";
-
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        body: new FormData(this)
-      })
-      .then(res => res.json())
-      .then(() => {
-        status.style.color = "#059669";
-        status.innerText = "Dhanyavaad! Aapki details safaltapoorvak save ho gayi hain.";
-        document.getElementById("clientForm").reset();
-        btn.disabled = false;
-        btn.innerText = "Details Submit Karein";
-      })
-      .catch(() => {
-        status.style.color = "#dc2626";
-        status.innerText = "Kuch samasya aayi. Kripya dobara koshish karein.";
-        btn.disabled = false;
-        btn.innerText = "Details Submit Karein";
-      });
-    });
- <!-- Google Sheets Form Script -->
-  <script>
-    <!-- Google Sheets Form Script -->
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
 
