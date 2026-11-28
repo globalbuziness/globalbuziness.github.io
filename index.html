@@ -8,7 +8,7 @@
 </head>
 <body>
 
-  <!-- Top Navigation Bar (हर लिंक अलग पेज खोलेगा) -->
+  <!-- Navigation Bar -->
   <header>
     <div class="navbar">
       <a href="index.html" class="logo">Global<span>Buziness</span></a>
@@ -28,76 +28,122 @@
   <div class="container">
 
     <!-- Hero Banner -->
-    <section class="hero">
+    <section class="hero" style="margin-bottom: 0;">
       <h1>Smart Income, Goal-Based Wealth & Secure Future</h1>
-      <p>Daily, Weekly aur Monthly income streams se lekar goal-oriented wealth building, portfolio making, education aur retirement planning tak—sab kuch alag-alag dedicated sections mein.</p>
+      <p>Daily, Weekly aur Monthly income streams se lekar goal-oriented wealth building, portfolio making, education aur retirement planning tak—ek complete financial roadmap.</p>
       <a href="income.html" class="btn">Explore Income</a>
       <a href="wealth.html" class="btn btn-outline">Wealth & Goals</a>
     </section>
 
-    <!-- Core Pillars Section -->
-    <h2 class="section-title">Hamare Mukhya Stambh (Explore Pages)</h2>
-    <p class="section-subtitle">Jis vishay ki jaankari chahiye, uske page par jayein.</p>
+    <!-- Floating Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-box">
+        <h3>3 Cycles</h3>
+        <p>Daily, Weekly & Monthly Income</p>
+      </div>
+      <div class="stat-box">
+        <h3>Goal-First</h3>
+        <p>Target-Based Wealth Planning</p>
+      </div>
+      <div class="stat-box">
+        <h3>Balanced</h3>
+        <p>Smart Portfolio Allocation</p>
+      </div>
+      <div class="stat-box">
+        <h3>360° Plan</h3>
+        <p>Education se Retirement Tak</p>
+      </div>
+    </div>
+
+    <!-- 3-Step Roadmap -->
+    <h2 class="section-title">Kaise Shuru Karein? (3-Step Formula)</h2>
+    <p class="section-subtitle">Apni financial growth ko 3 aasaan charanon mein organize karein.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3>Cashflow Banayein</h3>
+        <p>Daily, Weekly ya Monthly income model ke zariye apna regular cashflow aur bachat discipline shuru karein.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3>Goals Tay Karein</h3>
+        <p>Apne har lakshya (Education, Ghar, Retirement) ke liye ek clear amount aur timeline set karein.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3>Portfolio Grow Karein</h3>
+        <p>Sahi diversification aur compounding ke saath apne paison ko surakshit roop se badhayein.</p>
+      </div>
+    </div>
+
+    <!-- Interactive Wealth Estimator -->
+    <section class="calc-section">
+      <div class="calc-inputs">
+        <h2 style="margin-bottom: 8px; color: #ffffff;">Quick Wealth Estimator</h2>
+        <p style="color: #94a3b8; font-size: 0.92rem; margin-bottom: 18px;">Dekhein aapki regular monthly bachat samay ke saath kitni badh sakti hai:</p>
+
+        <label for="monthlyAmt">Monthly Investment (₹):</label>
+        <input type="number" id="monthlyAmt" value="5000" min="500" oninput="calculateWealth()">
+
+        <label for="years">Samay / Duration (Saal):</label>
+        <input type="number" id="years" value="10" min="1" max="40" oninput="calculateWealth()">
+
+        <label for="rate">Expected Annual Return (%):</label>
+        <input type="number" id="rate" value="12" min="1" max="30" oninput="calculateWealth()">
+      </div>
+
+      <div class="calc-result">
+        <span>Estimated Future Value</span>
+        <strong id="futureVal">₹11,61,695</strong>
+        <p id="investedSummary" style="font-size: 0.9rem; color: #cbd5e1;">Total Invested: ₹6,00,000</p>
+        <a href="wealth.html" class="btn" style="margin-top: 16px;">Detailed Goal Planner</a>
+      </div>
+    </section>
+
+    <!-- Core Pillars Cards -->
+    <h2 class="section-title">Explore All Sections</h2>
+    <p class="section-subtitle">Har vishay ki poori jaankari ke liye neeche diye gaye pages dekhein.</p>
 
     <div class="grid">
       <div class="card">
+        <div class="card-icon">💰</div>
         <span class="badge">Cashflow</span>
         <h3>Income</h3>
-        <p>Daily, Weekly aur Monthly income ke sabhi models aur regular cashflow banane ke tareeke.</p>
-        <ul>
-          <li>Daily Income streams</li>
-          <li>Weekly Income & accumulation</li>
-          <li>Monthly passive & active cashflow</li>
-        </ul>
-        <a href="income.html" class="btn">Income Page Kholein</a>
+        <p>Daily, Weekly aur Monthly income streams aur regular earning frameworks ek hi jagah.</p>
+        <a href="income.html" class="btn">Income Page</a>
       </div>
 
       <div class="card">
+        <div class="card-icon">🎯</div>
         <span class="badge">Goal Planner</span>
         <h3>Wealth</h3>
-        <p>Goal-oriented income aur target-based wealth creation—apne har lakshya ke liye clear timeline aur fund plan.</p>
-        <ul>
-          <li>Short, Mid & Long-Term Goal Planner</li>
-          <li>Compounding & capital growth</li>
-          <li>Milestone-based wealth tracking</li>
-        </ul>
-        <a href="wealth.html" class="btn">Wealth Page Kholein</a>
+        <p>Goal-oriented income aur target-based wealth creation se apne sapno ko poora karein.</p>
+        <a href="wealth.html" class="btn">Wealth & Goals</a>
       </div>
 
       <div class="card">
-        <span class="badge">Asset Allocation</span>
+        <div class="card-icon">📊</div>
+        <span class="badge">Diversification</span>
         <h3>Portfolio</h3>
-        <p>Balanced aur safe portfolio banana seekhein—sahi diversification aur risk management ke saath.</p>
-        <ul>
-          <li>Smart diversification</li>
-          <li>Risk management & profit booking</li>
-          <li>Multi-asset portfolio building</li>
-        </ul>
-        <a href="portfolio.html" class="btn">Portfolio Page Kholein</a>
+        <p>Balanced asset allocation, risk management aur profit booking ki sahi रणनीति.</p>
+        <a href="portfolio.html" class="btn">Portfolio Dekhein</a>
       </div>
 
       <div class="card">
+        <div class="card-icon">🎓</div>
         <span class="badge">Future Ready</span>
         <h3>Education</h3>
-        <p>Bachchon ki higher education aur khud ki financial literacy ke liye pehle se mazboot fund taiyar karein.</p>
-        <ul>
-          <li>Child Education Fund planning</li>
-          <li>Inflation-proof savings strategy</li>
-          <li>Financial literacy guides</li>
-        </ul>
-        <a href="education.html" class="btn">Education Page Kholein</a>
+        <p>Higher studies fund aur financial literacy ke liye pehle se mazboot taiyari.</p>
+        <a href="education.html" class="btn">Education Plan</a>
       </div>
 
       <div class="card">
+        <div class="card-icon">🛡️</div>
         <span class="badge">Financial Freedom</span>
         <h3>Retirement</h3>
-        <p>Azaad aur tension-free zindagi ke liye retirement corpus aur regular monthly income plan karein.</p>
-        <ul>
-          <li>Retirement corpus calculation</li>
-          <li>Post-retirement monthly income</li>
-          <li>Long-term financial security</li>
-        </ul>
-        <a href="retirement.html" class="btn">Retirement Page Kholein</a>
+        <p>Tension-free retirement corpus aur regular monthly pension planning.</p>
+        <a href="retirement.html" class="btn">Retirement Plan</a>
       </div>
     </div>
 
@@ -113,6 +159,29 @@
       <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
     </div>
   </footer>
+
+  <!-- Live Calculator Script -->
+  <script>
+    function calculateWealth() {
+      const p = parseFloat(document.getElementById('monthlyAmt').value) || 0;
+      const years = parseFloat(document.getElementById('years').value) || 0;
+      const annualRate = parseFloat(document.getElementById('rate').value) || 0;
+
+      const r = annualRate / 12 / 100;
+      const n = years * 12;
+      let fv = 0;
+
+      if (r > 0 && n > 0) {
+        fv = p * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+      } else {
+        fv = p * n;
+      }
+
+      const invested = p * n;
+      document.getElementById('futureVal').innerText = '₹' + Math.round(fv).toLocaleString('en-IN');
+      document.getElementById('investedSummary').innerText = 'Total Invested: ₹' + Math.round(invested).toLocaleString('en-IN');
+    }
+  </script>
 
 </body>
 </html>
