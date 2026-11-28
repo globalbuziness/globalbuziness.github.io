@@ -124,6 +124,8 @@
     });
  <!-- Google Sheets Form Script -->
   <script>
+    <!-- Google Sheets Form Script -->
+  <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
 
     document.getElementById("clientForm").addEventListener("submit", function(e) {
@@ -134,11 +136,13 @@
       btn.disabled = true;
       btn.innerText = "Save ho raha hai...";
 
+      const formData = new URLSearchParams(new FormData(this));
+
       fetch(SCRIPT_URL, {
         method: "POST",
-        body: new FormData(this)
+        mode: "no-cors",
+        body: formData
       })
-      .then(res => res.text())
       .then(() => {
         status.style.color = "#059669";
         status.innerText = "Dhanyavaad! Aapki details safaltapoorvak save ho gayi hain.";
