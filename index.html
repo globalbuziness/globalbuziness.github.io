@@ -4,159 +4,200 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Global Buziness - Income, Wealth & Financial Freedom</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --primary-navy: #0f172a;
+      --brand-blue: #1d4ed8;
+      --wealth-green: #059669;
+      --wealth-green-dark: #047857;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+
+    header { background: var(--primary-navy); color: #fff; padding: 15px 5%; position: sticky; top: 0; z-index: 1000; }
+    .navbar { max-width: 1150px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 1.45rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .logo span { color: #34d399; }
+
+    nav { display: flex; gap: 14px; flex-wrap: wrap; }
+    nav a { color: #e2e8f0; text-decoration: none; font-size: 0.95rem; padding: 6px 10px; border-radius: 6px; }
+    nav a:hover { background: rgba(255,255,255,0.12); color: #34d399; }
+
+    .container { max-width: 1150px; margin: 0 auto; padding: 35px 5%; }
+
+    .hero { background: linear-gradient(135deg, var(--primary-navy), #1e3a8a); color: #fff; padding: 55px 5%; text-align: center; border-radius: 14px; margin-bottom: 35px; }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
+    .hero p { color: #cbd5e1; max-width: 720px; margin: 0 auto 22px auto; }
+
+    .btn { display: inline-block; background: var(--wealth-green); color: #fff; padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; margin: 4px; }
+    .btn:hover { background: var(--wealth-green-dark); }
+    .btn-outline { background: transparent; border: 2px solid #fff; }
+
+    .section-box { margin-bottom: 45px; padding-top: 15px; }
+    .section-title { font-size: 1.65rem; color: var(--primary-navy); border-left: 5px solid var(--wealth-green); padding-left: 12px; margin-bottom: 8px; }
+    .section-sub { color: var(--text-muted); margin-bottom: 22px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .badge { display: inline-block; background: #ecfdf5; color: var(--wealth-green-dark); font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+    .card h3 { margin-bottom: 8px; color: var(--primary-navy); }
+    .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .calc-box { background: var(--primary-navy); color: #fff; padding: 28px; border-radius: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: center; margin-bottom: 45px; }
+    .calc-box input { width: 100%; padding: 10px; border-radius: 8px; border: none; margin: 6px 0 14px 0; font-size: 1rem; }
+    .result-box { background: rgba(255,255,255,0.08); padding: 22px; border-radius: 12px; text-align: center; }
+    .result-box strong { display: block; font-size: 2rem; color: #34d399; margin: 8px 0; }
+
+    footer { background: var(--primary-navy); color: #94a3b8; text-align: center; padding: 26px 5%; margin-top: 30px; }
+    .social-links { margin-top: 12px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .social-links a { color: #e2e8f0; background: rgba(255,255,255,0.1); padding: 7px 14px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; }
+    .social-links a:hover { background: #34d399; color: var(--primary-navy); }
+  </style>
 </head>
 <body>
 
-  <!-- Top Navigation Bar (नए 7 पेजों के साथ) -->
   <header>
     <div class="navbar">
-      <a href="index.html" class="logo">Global<span>Buziness</span></a>
+      <a href="#" class="logo">Global<span>Buziness</span></a>
       <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="income.html">Income</a>
-        <a href="wealth.html">Wealth</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="education.html">Education</a>
-        <a href="retirement.html">Retirement</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="#income">Income</a>
+        <a href="#wealth">Wealth</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#education">Education</a>
+        <a href="#retirement">Retirement</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <div class="container">
-
-    <!-- Hero Banner -->
     <section class="hero">
       <h1>Smart Income, Goal-Based Wealth & Secure Future</h1>
-      <p>Daily, Weekly aur Monthly income streams se lekar goal-oriented wealth building, portfolio making, education aur retirement planning tak—sab kuch ek hi jagah.</p>
-      <a href="income.html" class="btn">Explore Income</a>
-      <a href="wealth.html" class="btn btn-outline">Wealth & Goals</a>
+      <p>Daily, Weekly aur Monthly income se lekar goal-oriented wealth, portfolio, education aur retirement planning tak—sab kuch ek hi jagah.</p>
+      <a href="#income" class="btn">Income Plans</a>
+      <a href="#wealth" class="btn btn-outline">Wealth & Goals</a>
     </section>
 
-    <!-- Core Pillars Section -->
-    <h2 class="section-title">Hamare Mukhya Stambh (Core Pillars)</h2>
-    <p class="section-subtitle">Apni financial journey ke har padaav ke liye sahi roadmap chunein.</p>
-
-    <div class="grid">
-      <!-- 1. Income -->
-      <div class="card">
-        <span class="badge">Cashflow</span>
-        <h3>Income</h3>
-        <p>Daily, Weekly aur Monthly income ke sabhi models aur regular cashflow banane ke tareeke ek hi page par.</p>
-        <ul>
-          <li>Daily Income streams</li>
-          <li>Weekly Income & accumulation</li>
-          <li>Monthly passive & active cashflow</li>
-        </ul>
-        <a href="income.html" class="btn">Income Page Dekhein</a>
+    <!-- Income Section -->
+    <section id="income" class="section-box">
+      <h2 class="section-title">Income (Daily, Weekly & Monthly)</h2>
+      <p class="section-sub">Apne cashflow aur samay ke hisab se income streams samjhein.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Daily</span>
+          <h3>Daily Income</h3>
+          <p>Rozana cashflow aur chhote-chhote practical targets ko track karne ka model.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Weekly</span>
+          <h3>Weekly Income</h3>
+          <p>Haftawar bachat, systematic weekly buying aur regular review cycle.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Monthly</span>
+          <h3>Monthly Income</h3>
+          <p>Mahine ka niyamit cashflow, recurring streams aur budget planning.</p>
+        </div>
       </div>
+    </section>
 
-      <!-- 2. Wealth (Goal Planner शामिल) -->
-      <div class="card">
-        <span class="badge">Goal Planner</span>
-        <h3>Wealth</h3>
-        <p>Goal-oriented income aur target-based wealth creation—apne har sapne ke liye clear timeline aur fund plan karein.</p>
-        <ul>
-          <li>Short, Mid & Long-Term Goal Planner</li>
-          <li>Compounding & capital growth</li>
-          <li>Milestone-based wealth tracking</li>
-        </ul>
-        <a href="wealth.html" class="btn">Wealth & Goals</a>
+    <!-- Wealth & Goal Planner Section -->
+    <section id="wealth" class="section-box">
+      <h2 class="section-title">Wealth & Goal Planner</h2>
+      <p class="section-sub">Goal-oriented income aur target-based wealth creation.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Short-Term</span>
+          <h3>1–2 Saal Ke Lakshya</h3>
+          <p>Emergency fund, chhote targets aur liquidity ke liye surakshit taiyari.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Long-Term</span>
+          <h3>Wealth Building</h3>
+          <p>Compounding aur disciplined savings se lamba fund taiyar karna.</p>
+        </div>
       </div>
+    </section>
 
-      <!-- 3. Portfolio -->
-      <div class="card">
-        <span class="badge">Asset Allocation</span>
-        <h3>Portfolio</h3>
-        <p>Sirf kamana hi nahi, sahi jagah invest karna bhi zaroori hai. Balanced aur safe portfolio banana seekhein.</p>
-        <ul>
-          <li>Smart diversification</li>
-          <li>Risk management & profit booking</li>
-          <li>Multi-asset portfolio building</li>
-        </ul>
-        <a href="portfolio.html" class="btn">Portfolio Dekhein</a>
+    <!-- Quick Calculator -->
+    <section class="calc-box">
+      <div>
+        <h2>Quick Wealth Estimator</h2>
+        <p style="color:#94a3b8; font-size:0.92rem; margin-bottom:12px;">Monthly bachat aur samay badal kar anuman dekhein:</p>
+        <label>Monthly Investment (₹)</label>
+        <input type="number" id="mAmt" value="5000" min="500" oninput="calc()">
+        <label>Samay (Saal)</label>
+        <input type="number" id="yrs" value="10" min="1" max="40" oninput="calc()">
+        <label>Expected Return (% / saal)</label>
+        <input type="number" id="rtn" value="12" min="1" max="30" oninput="calc()">
       </div>
-
-      <!-- 4. Education -->
-      <div class="card">
-        <span class="badge">Future Ready</span>
-        <h3>Education</h3>
-        <p>Bachchon ki higher education aur khud ki financial literacy ke liye pehle se mazboot fund aur gyan taiyar karein.</p>
-        <ul>
-          <li>Child Education Fund planning</li>
-          <li>Inflation-proof savings strategy</li>
-          <li>Financial literacy & skill guides</li>
-        </ul>
-        <a href="education.html" class="btn">Education Plan</a>
+      <div class="result-box">
+        <span>Estimated Future Value</span>
+        <strong id="fvOut">₹11,61,695</strong>
+        <p id="invOut" style="color:#cbd5e1; font-size:0.9rem;">Total Invested: ₹6,00,000</p>
       </div>
+    </section>
 
-      <!-- 5. Retirement -->
-      <div class="card">
-        <span class="badge">Financial Freedom</span>
-        <h3>Retirement</h3>
-        <p>Azaad aur tension-free zindagi ke liye early retirement corpus aur regular pension-style income plan karein.</p>
-        <ul>
-          <li>Retirement corpus calculation</li>
-          <li>Post-retirement monthly income</li>
-          <li>Long-term security & peace</li>
-        </ul>
-        <a href="retirement.html" class="btn">Retirement Plan</a>
+    <!-- Portfolio, Education & Retirement -->
+    <section id="portfolio" class="section-box">
+      <h2 class="section-title">Portfolio, Education & Retirement</h2>
+      <p class="section-sub">Har zaroorat ke liye balanced aur clear planning.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Portfolio</span>
+          <h3>Portfolio Making</h3>
+          <p>Asset allocation, diversification aur risk control ke saath balanced portfolio.</p>
+        </div>
+        <div id="education" class="card">
+          <span class="badge">Education</span>
+          <h3>Education Planning</h3>
+          <p>Higher studies aur skill development ke liye pehle se fund tayari.</p>
+        </div>
+        <div id="retirement" class="card">
+          <span class="badge">Retirement</span>
+          <h3>Retirement Planning</h3>
+          <p>Azaad aur tension-free retirement ke liye long-term corpus plan.</p>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Summary Table -->
-    <h2 class="section-title">Website Roadmap</h2>
-    <p class="section-subtitle">Kaunse page par aapko kya milega, ek nazar mein dekhein.</p>
-
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>Section / Page</th>
-            <th>Kya Shamil Hai</th>
-            <th>Mukhya Uddeshya</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Income</strong> (`income.html`)</td>
-            <td>Daily, Weekly & Monthly Income</td>
-            <td>Niyamit cashflow aur earning streams</td>
-          </tr>
-          <tr>
-            <td><strong>Wealth</strong> (`wealth.html`)</td>
-            <td>Goal Planner & Wealth Building</td>
-            <td>Target-based savings aur net worth growth</td>
-          </tr>
-          <tr>
-            <td><strong>Portfolio</strong> (`portfolio.html`)</td>
-            <td>Asset Allocation & Diversification</td>
-            <td>Risk control aur balanced investment</td>
-          </tr>
-          <tr>
-            <td><strong>Education</strong> (`education.html`)</td>
-            <td>Education Fund & Financial Learning</td>
-            <td>Higher studies aur gyan ke liye taiyari</td>
-          </tr>
-          <tr>
-            <td><strong>Retirement</strong> (`retirement.html`)</td>
-            <td>Retirement Corpus & Pension Plan</td>
-            <td>Budhape mein aarthik azaadi</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
+    <!-- Contact Section -->
+    <section id="contact" class="section-box">
+      <h2 class="section-title">Contact & Connect</h2>
+      <p class="section-sub">Kisi bhi sawaal ya jaankari ke liye neeche diye gaye mediums se juden.</p>
+      <div class="card">
+        <h3>Global Buziness Support</h3>
+        <p>Apne sawaal ya plan ki jaankari ke liye WhatsApp ya social channels par sampark karein.</p>
+        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="btn">WhatsApp Par Judein</a>
+      </div>
+    </section>
   </div>
 
- <footer>
+  <footer>
     <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
     <div class="social-links">
       <a href="https://wa.me/91XXXXXXXXXX" target="_blank">WhatsApp</a>
       <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
       <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
-      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
     </div>
   </footer>
+
+  <script>
+    function calc() {
+      const p = parseFloat(document.getElementById('mAmt').value) || 0;
+      const y = parseFloat(document.getElementById('yrs').value) || 0;
+      const r = (parseFloat(document.getElementById('rtn').value) || 0) / 12 / 100;
+      const n = y * 12;
+      const fv = r > 0 && n > 0 ? p * ((Math.pow(1 + r, n) - 1) / r) * (1 + r) : p * n;
+      document.getElementById('fvOut').innerText = '₹' + Math.round(fv).toLocaleString('en-IN');
+      document.getElementById('invOut').innerText = 'Total Invested: ₹' + Math.round(p * n).toLocaleString('en-IN');
+    }
+  </script>
+</body>
+</html>
