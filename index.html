@@ -140,6 +140,15 @@
       padding: 20px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
+    .live-desk-line {
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      font-weight: 600;
+      background: #eff6ff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
     .quote-box {
       background: linear-gradient(135deg, #1e293b, #0f172a);
       color: #ffffff;
@@ -375,8 +384,10 @@
     <section class="top-grid">
       <div class="info-box">
         <h3>📰 Aaj Ki Khas News & Updates</h3>
-        <ul style="margin-top: 12px; padding-left: 18px; line-height: 1.75;">
-          <li><strong>Live Market Desk:</strong> BTC, Gold (1g), Silver (1g), SENSEX, NIFTY, DOW aur NASDAQ ke rates seedha Google Sheet se updated hain.</li>
+        <div class="live-desk-line" id="live-market-desk">
+          <strong>Live Market Desk:</strong> BTC, Gold (1g), Silver (1g), SENSEX, NIFTY, DOW aur NASDAQ ke rates Google Sheet se sync ho rahe hain...
+        </div>
+        <ul style="margin-top: 10px; padding-left: 18px; line-height: 1.75;">
           <li><strong>Sigma & Business Community:</strong> Naye members ke liye weekly orientation aur planning slots khule hain.</li>
           <li><strong>Smart Habit:</strong> Emotion ke bajay discipline aur regular tracking se long-term wealth banti hai.</li>
         </ul>
@@ -503,7 +514,7 @@
     </div>
   </footer>
 
-  <!-- Google Sheet Live Ticker & Snapshot Script -->
+  <!-- Google Sheet Live Ticker, Snapshot, News & Quote Script -->
   <script>
     const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
 
@@ -517,9 +528,17 @@
       const tickerTrack = document.querySelector(".ticker-track");
       const marketGrid = document.querySelector(".market-grid");
       const statusBadge = document.getElementById("sheet-status");
+      const deskEl = document.getElementById("live-market-desk");
 
       if (statusBadge) {
         statusBadge.textContent = "● Live from Google Sheet";
+      }
+
+      if (deskEl) {
+        const summary = items
+          .map(item => `${item.asset}: ${item.price} (${item.pct || item.change || "0%"})`)
+          .join(" | ");
+        deskEl.innerHTML = `<strong>Live Market Desk (Sheet Live):</strong> ${summary}`;
       }
 
       if (tickerTrack) {
@@ -557,92 +576,31 @@
       }
     }
 
+    function renderDailyContent(news, quote) {
+      const newsList = document.querySelector(".info-box ul");
+      if (newsList && Array.isArray(news) && news.length > 0) {
+        newsList.innerHTML = news.map(point => `<li>${point}</li>`).join("");
+      }
+
+      const quoteText = document.querySelector(".quote-box p");
+      const quoteAuthor = document.querySelector(".quote-box small");
+      if (quote && quote.quote && quoteText) {
+        quoteText.textContent = `"${quote.quote}"`;
+      }
+      if (quote && quote.author && quoteAuthor) {
+        quoteAuthor.textContent = quote.author;
+      }
+    }
+
     fetch(SHEET_API_URL)
       .then(res => res.json())
       .then(result => {
-        if (result && result.status === "success" && Array.isArray(result.data)) {
-          renderMarketData(result.data);
-        }
+        if (!result || result.status !== "success") return;
+        renderMarketData(result.data);
+        renderDailyContent(result.news, result.quote);
       })
       .catch(() => {});
-  <script>
-  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
-
-  function isNegative(val) {
-    return String(val || "").trim().startsWith("-");
-  }
-
-  function renderMarketData(items) {
-    if (!Array.isArray(items) || items.length === 0) return;
-
-    const tickerTrack = document.querySelector(".ticker-track");
-    const marketGrid = document.querySelector(".market-grid");
-    const statusBadge = document.getElementById("sheet-status");
-
-    if (statusBadge) {
-      statusBadge.textContent = "● Live from Google Sheet";
-    }
-
-    if (tickerTrack) {
-      const tickerHtml = items.map(item => {
-        const pctText = item.pct || item.change || "";
-        const cls = isNegative(pctText) || isNegative(item.change) ? "down" : "up";
-        const sign = (!isNegative(pctText) && !String(pctText).startsWith("+") && pctText !== "" && pctText !== "0.00%") ? "+" : "";
-        const changePart = item.change ? `${item.change} (${sign}${pctText})` : `${sign}${pctText}`;
-        return `<span class="ticker-item"><strong>${item.asset}</strong> ${item.price} <span class="${cls}">${changePart}</span></span>`;
-      }).join("");
-      tickerTrack.innerHTML = tickerHtml + tickerHtml;
-    }
-
-    if (marketGrid) {
-      marketGrid.innerHTML = items.map(item => {
-        const pctText = item.pct || item.change || "0.00%";
-        const cls = isNegative(pctText) || isNegative(item.change) ? "down" : "up";
-        const sign = (!isNegative(pctText) && !String(pctText).startsWith("+") && pctText !== "0.00%") ? "+" : "";
-        const metaLine = (item.change || item.prevPrice)
-          ? `Change: <strong class="${cls}">${item.change || "-"}</strong> | Prev: ${item.prevPrice || "-"}`
-          : `Status: <strong>${item.value || "Active"}</strong>`;
-
-        return `
-          <div class="market-card">
-            <div class="market-top">
-              <span>${item.asset}</span>
-              <span class="${cls}">${sign}${pctText}</span>
-            </div>
-            <div class="market-price">${item.price}</div>
-            <div class="market-meta">${metaLine}</div>
-            <a href="portfolio.html" class="more-link">Click for More →</a>
-          </div>
-        `;
-      }).join("");
-    }
-  }
-
-  function renderDailyContent(news, quote) {
-    const newsList = document.querySelector(".info-box ul");
-    if (newsList && Array.isArray(news) && news.length > 0) {
-      newsList.innerHTML = news.map(point => `<li>${point}</li>`).join("");
-    }
-
-    const quoteText = document.querySelector(".quote-box p");
-    const quoteAuthor = document.querySelector(".quote-box small");
-    if (quote && quote.quote && quoteText) {
-      quoteText.textContent = `"${quote.quote}"`;
-    }
-    if (quote && quote.author && quoteAuthor) {
-      quoteAuthor.textContent = quote.author;
-    }
-  }
-
-  fetch(SHEET_API_URL)
-    .then(res => res.json())
-    .then(result => {
-      if (!result || result.status !== "success") return;
-      renderMarketData(result.data);
-      renderDailyContent(result.news, result.quote);
-    })
-    .catch(() => {});
-</script>
+  </script>
 
 </body>
 </html>
