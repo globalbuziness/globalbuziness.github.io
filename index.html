@@ -245,16 +245,7 @@
     }
     .more-link:hover { text-decoration: underline; }
 
-       <!-- Sigma & Business Community Unique Buttons -->
-    <section class="community-section">
-      <h2>⚡ Sigma &amp; Business Community</h2>
-      <p>Community updates, structured weekly plans, aur member activities se seedha judein:</p>
-      <div class="unique-btn-group">
-        <a href="sigma.html" class="btn-sigma">🚀 Sigma Hub — Click for More</a>
-        <a href="business.html" class="btn-community">🤝 Business Community Plans</a>
-        <a href="about.html" class="btn-more">📌 Community Vision &amp; Rules</a>
-      </div>
-    </section>
+    /* Sigma & Business Community Section */
     .community-section {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -309,6 +300,9 @@
       border-radius: 12px;
       padding: 22px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     .ad-badge {
       display: inline-block;
@@ -351,12 +345,16 @@
       border-radius: 12px;
       padding: 22px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .ad-move-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
     .ad-live-badge {
       display: inline-flex;
@@ -370,17 +368,6 @@
       border-radius: 999px;
       animation: adBadgePulse 2.4s ease-in-out infinite;
     }
-    .ad-float-img {
-      width: 52px;
-      height: 52px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid #bfdbfe;
-      background: #ffffff;
-      padding: 3px;
-      flex-shrink: 0;
-      animation: adFloatMotion 3.2s ease-in-out infinite;
-    }
     .ad-marquee-box {
       overflow: hidden;
       white-space: nowrap;
@@ -388,7 +375,7 @@
       color: #1e3a8a;
       border-radius: 8px;
       padding: 6px 10px;
-      margin: 10px 0 6px 0;
+      margin: 10px 0 12px 0;
       font-size: 0.82rem;
       font-weight: 700;
     }
@@ -400,13 +387,39 @@
     .ad-move-card:hover .ad-marquee-track {
       animation-play-state: paused;
     }
+    .ad-hero-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      margin: 10px 0 14px 0;
+      animation: adFrameFloat 3.4s ease-in-out infinite;
+    }
+    .ad-hero-frame img {
+      width: 100%;
+      height: 210px;
+      display: block;
+      object-fit: cover;
+      transition: opacity 0.35s ease;
+    }
+    .ad-hero-caption {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     @keyframes adTextScroll {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
-    @keyframes adFloatMotion {
+    @keyframes adFrameFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-4px); }
     }
     @keyframes adBadgePulse {
       0%, 100% { transform: scale(1); }
@@ -414,7 +427,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .ad-marquee-track,
-      .ad-float-img,
+      .ad-hero-frame,
       .ad-live-badge {
         animation: none;
         padding-left: 0;
@@ -426,7 +439,7 @@
 
   <!-- Top Live Stock Market Ticker (Google Sheet se auto-update hota hai) -->
   <div class="ticker-wrap" aria-label="Live Market Ticker">
-    <div class="ticker-track">
+    <div class="ticker-track" id="ticker-track">
       <span class="ticker-item"><strong>BTC</strong> ₹55,54,567.28 <span class="up">0.00%</span></span>
       <span class="ticker-item"><strong>GOLD</strong> ₹10,370 <span class="up">+2.71%</span></span>
       <span class="ticker-item"><strong>SILVER</strong> ₹147.55 <span class="up">+4.29%</span></span>
@@ -487,107 +500,111 @@
           <span class="news-sync-tag" id="news-sync-status">Checking Sheet...</span>
         </div>
         <div class="live-desk-line" id="live-market-desk">
-          <strong>Live Market Desk:</strong> BTC, Gold, Silver, SENSEX, NIFTY, DOW aur NASDAQ ke rates Google Sheet se sync ho rahe hain...
+          <strong>Live Market Desk:</strong> BTC, Gold, Silver, SENSEX, NIFTY, DOW aur NASDAQ ke rates Google Sheet se sync ho rahe hain.
         </div>
-        <ul id="daily-news-list" style="margin-top: 10px; padding-left: 18px; line-height: 1.75;">
-          <li><strong>Market Watch:</strong> Pichle session mein Sensex 83,339.26 aur Nifty 25,607.20 ke aas-paas rahe; naye week ke triggers par nazar.</li>
-          <li><strong>Gold & Silver:</strong> Precious metals mein utar-chadhav ke beech long-term allocation aur risk management par dhyan.</li>
-          <li><strong>Community Update:</strong> Sigma &amp; Business Community ke naye weekly sessions aur member registration active hain.</li>
+        <ul id="news-list" style="margin: 10px 0 0 0; padding-left: 18px; line-height: 1.75;">
+          <li><strong>Market Update:</strong> Aaj ke live rates aur badlav upar ticker aur neeche cards mein dekhein.</li>
+          <li><strong>Community Session:</strong> Weekly planning aur growth guidance ke liye members se judein.</li>
+          <li><strong>Long-Term Approach:</strong> Samajhdari, patience aur disciplined allocation par dhyan dein.</li>
         </ul>
-        <a href="education.html" class="more-link">Click for More Updates →</a>
       </div>
 
       <div class="info-box quote-box">
-        <span style="color: #38bdf8; font-weight: 700; font-size: 0.82rem;">✨ TODAY'S SPECIAL QUOTE</span>
-        <p>"Badi kamyabi chhote-chhote sahi kadmon ke rozana dohrane se banti hai—shor ke bajay discipline aur sahi community ko chunein."</p>
-        <small style="color: #cbd5e1;">— Global Buziness Daily Desk</small>
+        <h3>✨ Today's Special Quote</h3>
+        <p id="daily-quote">"Badi safalta ek din mein nahi, balki rozana ki chhoti aur samajhdar aadaton se banti hai."</p>
+        <small id="quote-author" style="color: #93c5fd;">— Global Buziness Motivation Desk</small>
       </div>
     </section>
 
-    <!-- Today's Market Snapshot (Google Sheet Ticker Tab se live) -->
-    <section>
-      <div class="section-head">
-        <h2>📊 Today's Market Snapshot</h2>
-        <span class="live-pill" id="sheet-status">● Google Sheet Connected</span>
+    <!-- Market Cards Grid (Google Sheet se auto-fill hota hai) -->
+    <div class="section-head">
+      <h2 style="margin: 0;">📊 Today's Market Snapshot</h2>
+      <span class="live-pill">● Auto-Synced via Google Sheet</span>
+    </div>
+    <section class="market-grid" id="market-cards">
+      <div class="market-card">
+        <div class="market-top"><span>BTC</span><span class="up">0.00%</span></div>
+        <div class="market-price">₹55,54,567.28</div>
+        <div class="market-meta">Crypto • Live Sheet Rate</div>
+        <a href="portfolio.html" class="more-link">More →</a>
       </div>
-
-      <div class="market-grid">
-        <div class="market-card">
-          <div class="market-top"><span>BTC</span><span class="up">0.00%</span></div>
-          <div class="market-price">₹55,54,567.28</div>
-          <div class="market-meta">Loading live sheet data...</div>
-          <a href="portfolio.html" class="more-link">Click for More →</a>
-        </div>
-        <div class="market-card">
-          <div class="market-top"><span>GOLD</span><span class="up">+2.71%</span></div>
-          <div class="market-price">₹10,370</div>
-          <div class="market-meta">Loading live sheet data...</div>
-          <a href="wealth.html" class="more-link">Click for More →</a>
-        </div>
-        <div class="market-card">
-          <div class="market-top"><span>SILVER</span><span class="up">+4.29%</span></div>
-          <div class="market-price">₹147.55</div>
-          <div class="market-meta">Loading live sheet data...</div>
-          <a href="wealth.html" class="more-link">Click for More →</a>
-        </div>
-        <div class="market-card">
-          <div class="market-top"><span>SENSEX</span><span class="down">-1.17%</span></div>
-          <div class="market-price">83,339.26</div>
-          <div class="market-meta">Loading live sheet data...</div>
-          <a href="income.html" class="more-link">Click for More →</a>
-        </div>
-        <div class="market-card">
-          <div class="market-top"><span>NIFTY</span><span class="down">-1.07%</span></div>
-          <div class="market-price">25,607.20</div>
-          <div class="market-meta">Loading live sheet data...</div>
-          <a href="income.html" class="more-link">Click for More →</a>
-        </div>
-        <div class="market-card">
-          <div class="market-top"><span>DOW JONES</span><span class="up">+1.18%</span></div>
-          <div class="market-price">50,774.94</div>
-          <div class="market-meta">Loading live sheet data...</div>
-          <a href="portfolio.html" class="more-link">Click for More →</a>
-        </div>
-        <div class="market-card">
-          <div class="market-top"><span>NASDAQ</span><span class="up">+2.31%</span></div>
-          <div class="market-price">24,129.50</div>
-          <div class="market-meta">Loading live sheet data...</div>
-          <a href="portfolio.html" class="more-link">Click for More →</a>
-        </div>
+      <div class="market-card">
+        <div class="market-top"><span>GOLD</span><span class="up">+2.71%</span></div>
+        <div class="market-price">₹10,370</div>
+        <div class="market-meta">Bullion • Live Sheet Rate</div>
+        <a href="wealth.html" class="more-link">More →</a>
+      </div>
+      <div class="market-card">
+        <div class="market-top"><span>SILVER</span><span class="up">+4.29%</span></div>
+        <div class="market-price">₹147.55</div>
+        <div class="market-meta">Bullion • Live Sheet Rate</div>
+        <a href="wealth.html" class="more-link">More →</a>
+      </div>
+      <div class="market-card">
+        <div class="market-top"><span>SENSEX</span><span class="down">-1.17%</span></div>
+        <div class="market-price">83,339.26</div>
+        <div class="market-meta">India Equity • Live Sheet Rate</div>
+        <a href="income.html" class="more-link">More →</a>
+      </div>
+      <div class="market-card">
+        <div class="market-top"><span>NIFTY</span><span class="down">-1.07%</span></div>
+        <div class="market-price">25,607.20</div>
+        <div class="market-meta">India Equity • Live Sheet Rate</div>
+        <a href="income.html" class="more-link">More →</a>
+      </div>
+      <div class="market-card">
+        <div class="market-top"><span>DOW JONES</span><span class="up">+1.18%</span></div>
+        <div class="market-price">50,774.94</div>
+        <div class="market-meta">US Market • Live Sheet Rate</div>
+        <a href="education.html" class="more-link">More →</a>
+      </div>
+      <div class="market-card">
+        <div class="market-top"><span>NASDAQ</span><span class="up">+2.31%</span></div>
+        <div class="market-price">24,129.50</div>
+        <div class="market-meta">US Tech • Live Sheet Rate</div>
+        <a href="education.html" class="more-link">More →</a>
       </div>
     </section>
 
     <!-- Sigma & Business Community Unique Buttons -->
     <section class="community-section">
-      <h2>⚡ Sigma & Business Community</h2>
+      <h2>⚡ Sigma &amp; Business Community</h2>
       <p>Community updates, structured weekly plans, aur member activities se seedha judein:</p>
       <div class="unique-btn-group">
-        <a href="contact.html" class="btn-sigma">🚀 Sigma Hub — Click for More</a>
-        <a href="income.html" class="btn-community">🤝 Business Community Plans</a>
-        <a href="about.html" class="btn-more">📌 Community Vision & Rules</a>
+        <a href="sigma.html" class="btn-sigma">🚀 Sigma Hub — Click for More</a>
+        <a href="business.html" class="btn-community">🤝 Business Community Plans</a>
+        <a href="about.html" class="btn-more">📌 Community Vision &amp; Rules</a>
       </div>
     </section>
 
     <!-- Moving Advertisement + Advertisement Space -->
     <section class="mid-banner">
       <div class="ad-move-card">
-        <div class="ad-move-header">
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <div>
+          <div class="ad-move-header">
             <h3 style="margin: 0;">📢 Featured Advertisement</h3>
             <span class="ad-live-badge">🔥 PROMO LIVE</span>
           </div>
-          <img src="community-hero.jpg" alt="Featured Advertisement Visual" class="ad-float-img">
-        </div>
 
-        <div class="ad-marquee-box" aria-label="Moving Advertisement Highlight">
-          <div class="ad-marquee-track">
-            ✦ Sponsor &amp; Partner Spotlight &nbsp;&nbsp;•&nbsp;&nbsp; Weekly Business Sessions Open &nbsp;&nbsp;•&nbsp;&nbsp; Book Your Feature Slot Today
+          <div class="ad-marquee-box" aria-label="Moving Advertisement Highlight">
+            <div class="ad-marquee-track">
+              ✦ Sponsor &amp; Partner Spotlight &nbsp;&nbsp;•&nbsp;&nbsp; Weekly Business Sessions Open &nbsp;&nbsp;•&nbsp;&nbsp; Book Your Feature Slot Today
+            </div>
           </div>
+
+          <div class="ad-hero-frame" id="sigma-ad-rotator">
+            <img id="sigma-slide-img" src="sigma-1.jpg" alt="Sigma Community Banner">
+            <div class="ad-hero-caption">
+              <span id="sigma-slide-label">⚡ Sigma Hub &amp; Community (1/4)</span>
+              <span style="color: #fbbf24; font-weight: 700;">Explore →</span>
+            </div>
+          </div>
+
+          <p style="margin: 6px 0 12px 0; line-height: 1.6;">
+            Apna business, service, ya special event Global Buziness ke active readers ke saamne highlight karein.
+          </p>
         </div>
 
-        <p style="margin: 10px 0 14px 0; line-height: 1.6;">
-          Apna business, service, ya special event Global Buziness ke active readers ke saamne highlight karein.
-        </p>
         <a href="contact.html" class="more-link">Advertise Here — Click for More →</a>
       </div>
 
@@ -604,22 +621,16 @@
     <!-- Monthly Paid Subscription Box -->
     <section class="sub-box">
       <div>
-        <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9;">
-          Monthly Paid Subscription
-        </span>
-        <h2 style="color: #ffffff; margin: 4px 0;">Member Insights & Guided Updates</h2>
-        <p style="margin: 0; opacity: 0.95;">
-          Monthly subscription ke saath regular market notes, priority support, aur community sessions payein.
+        <h3 style="color: #ffffff; margin: 0 0 6px 0;">⭐ Monthly Paid Subscription — Member Insights & Guided Updates</h3>
+        <p style="margin: 0; color: #d1fae5;">
+          Regular market notes, structured planning guides, aur priority community updates ke liye monthly membership lein.
         </p>
       </div>
-      <a href="https://wa.me/919889883193?text=Namaste%20Global%20Buziness%2C%20mujhe%20Monthly%20Paid%20Subscription%20ki%20jankari%20chahiye." target="_blank" class="btn-sub">
-        💳 Join Monthly Subscription
-      </a>
+      <a href="contact.html" class="btn-sub">Subscription Ki Jankari Le →</a>
     </section>
 
   </div>
 
-  <!-- Footer -->
   <footer>
     <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
     <div class="social-links">
@@ -630,192 +641,64 @@
     </div>
   </footer>
 
-  <!-- Google Sheet Live Ticker, Snapshot, News & Quote Script -->
+  <!-- 1. 4-Image Sigma Slider Script -->
   <script>
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
-    const syncController = new AbortController();
+    (function () {
+      const slides = [
+        { src: "sigma-1.jpg", label: "⚡ Sigma Hub & Community (1/4)" },
+        { src: "sigma-2.jpg", label: "📈 Structured Weekly Plans (2/4)" },
+        { src: "sigma-3.jpg", label: "🤝 Active Member Network (3/4)" },
+        { src: "sigma-4.jpg", label: "🚀 Growth & Vision Updates (4/4)" }
+      ];
 
-    window.addEventListener("pagehide", () => {
-      syncController.abort();
-    });
+      const imgEl = document.getElementById("sigma-slide-img");
+      const labelEl = document.getElementById("sigma-slide-label");
+      const frameEl = document.getElementById("sigma-ad-rotator");
+      if (!imgEl || slides.length === 0) return;
 
-    function normalizeAssetName(asset) {
-      const clean = String(asset || "").trim();
-      const upper = clean.toUpperCase();
-      if (upper === "SANSEX") return "SENSEX";
-      if (upper === "DOW ZONE") return "DOW JONES";
-      return clean;
-    }
+      let currentIndex = 0;
+      let isPaused = false;
 
-    function formatPct(rawPct) {
-      const cleaned = String(rawPct ?? "").replace("%", "").trim();
-      if (!cleaned) return "";
-      const num = Number(cleaned);
-      if (Number.isNaN(num)) return cleaned;
-      const fixed = num.toFixed(2);
-      return num > 0 ? `+${fixed}%` : `${fixed}%`;
-    }
-
-    function isNegativeValue(val) {
-      const cleaned = String(val ?? "").replace("%", "").trim();
-      const num = Number(cleaned);
-      if (!Number.isNaN(num)) return num < 0;
-      return cleaned.startsWith("-");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function formatNewsItem(point) {
-      if (typeof point === "string") {
-        const trimmed = point.trim();
-        const colonIdx = trimmed.indexOf(":");
-        if (colonIdx > 0 && colonIdx < 35) {
-          const head = trimmed.slice(0, colonIdx).trim();
-          const rest = trimmed.slice(colonIdx + 1).trim();
-          return `<strong>${escapeHtml(head)}:</strong> ${escapeHtml(rest)}`;
-        }
-        return escapeHtml(trimmed);
-      }
-      if (point && typeof point === "object") {
-        const title = point.title || point.heading || point.topic || "";
-        const body = point.text || point.news || point.description || point.detail || "";
-        if (title && body) {
-          return `<strong>${escapeHtml(title)}:</strong> ${escapeHtml(body)}`;
-        }
-        return escapeHtml(title || body || "");
-      }
-      return "";
-    }
-
-    function renderMarketData(items) {
-      if (!Array.isArray(items) || items.length === 0) return;
-
-      const tickerTrack = document.querySelector(".ticker-track");
-      const marketGrid = document.querySelector(".market-grid");
-      const statusBadge = document.getElementById("sheet-status");
-      const deskEl = document.getElementById("live-market-desk");
-
-      if (statusBadge) {
-        statusBadge.textContent = "● Live from Google Sheet";
+      function showSlide(index) {
+        const slide = slides[index];
+        const tester = new Image();
+        tester.onload = function () {
+          imgEl.src = slide.src;
+          if (labelEl) labelEl.textContent = slide.label;
+        };
+        tester.onerror = function () {
+          for (let step = 1; step < slides.length; step++) {
+            const nextIdx = (index + step) % slides.length;
+            const candidate = slides[nextIdx];
+            const probe = new Image();
+            probe.onload = function () {
+              currentIndex = nextIdx;
+              imgEl.src = candidate.src;
+              if (labelEl) labelEl.textContent = candidate.label;
+            };
+            probe.src = candidate.src;
+            break;
+          }
+        };
+        tester.src = slide.src;
       }
 
-      if (deskEl) {
-        const summary = items.map(item => {
-          const name = normalizeAssetName(item.asset);
-          const pctFormatted = formatPct(item.pct) || formatPct(item.change) || "0.00%";
-          return `${name}: ${item.price} (${pctFormatted})`;
-        }).join(" | ");
-        deskEl.innerHTML = `<strong>Live Market Desk (Sheet Live):</strong> ${escapeHtml(summary)}`;
+      if (frameEl) {
+        frameEl.addEventListener("mouseenter", () => { isPaused = true; });
+        frameEl.addEventListener("mouseleave", () => { isPaused = false; });
       }
 
-      if (tickerTrack) {
-        const tickerHtml = items.map(item => {
-          const name = normalizeAssetName(item.asset);
-          const pctFormatted = formatPct(item.pct) || formatPct(item.change) || "0.00%";
-          const cls = (isNegativeValue(item.pct) || isNegativeValue(item.change)) ? "down" : "up";
-          return `<span class="ticker-item"><strong>${escapeHtml(name)}</strong> ${escapeHtml(item.price)} <span class="${cls}">${escapeHtml(pctFormatted)}</span></span>`;
-        }).join("");
-        tickerTrack.innerHTML = tickerHtml + tickerHtml;
-      }
+      showSlide(0);
 
-      if (marketGrid) {
-        marketGrid.innerHTML = items.map(item => {
-          const name = normalizeAssetName(item.asset);
-          const pctFormatted = formatPct(item.pct) || formatPct(item.change) || "0.00%";
-          const cls = (isNegativeValue(item.pct) || isNegativeValue(item.change)) ? "down" : "up";
-          const metaLine = (item.change || item.prevPrice)
-            ? `Change: <strong class="${cls}">${escapeHtml(item.change || "-")}</strong> | Prev: ${escapeHtml(item.prevPrice || "-")}`
-            : `Status: <strong>${escapeHtml(item.value || "Active")}</strong>`;
-
-          return `
-            <div class="market-card">
-              <div class="market-top">
-                <span>${escapeHtml(name)}</span>
-                <span class="${cls}">${escapeHtml(pctFormatted)}</span>
-              </div>
-              <div class="market-price">${escapeHtml(item.price)}</div>
-              <div class="market-meta">${metaLine}</div>
-              <a href="portfolio.html" class="more-link">Click for More →</a>
-            </div>
-          `;
-        }).join("");
-      }
-    }
-
-    function renderDailyContent(news, quote) {
-      const newsList = document.getElementById("daily-news-list");
-      const newsStatus = document.getElementById("news-sync-status");
-
-      let normalizedNews = [];
-      if (Array.isArray(news)) {
-        normalizedNews = news.map(formatNewsItem).filter(Boolean);
-      } else if (typeof news === "string" && news.trim()) {
-        normalizedNews = news.split(/\r?\n|\s*\|\s*/).map(formatNewsItem).filter(Boolean);
-      }
-
-      if (newsList && normalizedNews.length > 0) {
-        newsList.innerHTML = normalizedNews.map(itemHtml => `<li>${itemHtml}</li>`).join("");
-        if (newsStatus) {
-          newsStatus.textContent = "● News Updated";
-          newsStatus.classList.add("synced");
-        }
-      } else if (newsStatus) {
-        newsStatus.textContent = "Default News";
-      }
-
-      const quoteText = document.querySelector(".quote-box p");
-      const quoteAuthor = document.querySelector(".quote-box small");
-      if (quote && quote.quote && quoteText) {
-        quoteText.textContent = `"${quote.quote}"`;
-      }
-      if (quote && quote.author && quoteAuthor) {
-        quoteAuthor.textContent = `— ${quote.author}`;
-      }
-    }
-
-    async function syncSheetHub() {
-      const newsStatus = document.getElementById("news-sync-status");
-      const sheetStatus = document.getElementById("sheet-status");
-      const cacheBusterUrl = `${SHEET_API_URL}${SHEET_API_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
-
-      try {
-        const res = await fetch(cacheBusterUrl, {
-          method: "GET",
-          cache: "no-store",
-          signal: syncController.signal
-        });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        const result = await res.json();
-        console.log("Sheet API Response:", result);
-
-        if (!result || result.status !== "success") {
-          throw new Error("API status is not success");
-        }
-
-        renderMarketData(result.data);
-        renderDailyContent(result.news, result.quote);
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-        console.error("Failed to sync from Google Sheet:", err);
-        if (sheetStatus) {
-          sheetStatus.textContent = "● Fallback / Check Sheet";
-        }
-        if (newsStatus) {
-          newsStatus.textContent = "Fallback News";
-        }
-      }
-    }
-
-    syncSheetHub();
+      setInterval(() => {
+        if (isPaused) return;
+        currentIndex = (currentIndex + 1) % slides.length;
+        showSlide(currentIndex);
+      }, 3500);
+    })();
   </script>
 
-</body>
-</html>
+  <!-- 2. Google Sheet Live Sync Script -->
+  <script>
+    (function () {
+      const SHEET_API_URL = "
