@@ -256,6 +256,131 @@
       font-weight: 800;
     }
 
+    /* New Only-Sigma Calculator (Royal Teal & Rose Gold Theme) */
+    .sigma-teal-calc {
+      background: linear-gradient(155deg, #062229 0%, #0d3b46 55%, #19243d 100%);
+      color: #ffffff;
+      border: 1px solid rgba(244, 162, 140, 0.45);
+      box-shadow: 0 16px 36px rgba(6, 34, 41, 0.22);
+    }
+
+    .sigma-teal-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sigma-teal-head h2 {
+      margin: 0;
+      color: #f9b5a6;
+    }
+
+    .teal-pill {
+      background: rgba(244, 162, 140, 0.16);
+      border: 1px solid rgba(244, 162, 140, 0.5);
+      color: #fbc4b7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .teal-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .teal-preset-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fbc4b7;
+      border: 1px solid rgba(244, 162, 140, 0.4);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .teal-preset-btn:hover {
+      background: rgba(244, 162, 140, 0.22);
+    }
+
+    .teal-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .teal-inputs label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e2f1f5;
+      font-size: 0.92rem;
+    }
+
+    .teal-num-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 162, 140, 0.55);
+      background: #05181d;
+      color: #f9b5a6;
+      font-size: 1rem;
+      font-weight: 800;
+      box-sizing: border-box;
+    }
+
+    .teal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .teal-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .teal-card small {
+      display: block;
+      color: #bae6fd;
+      font-weight: 700;
+    }
+
+    .teal-card strong {
+      display: block;
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin: 4px 0;
+    }
+
+    .teal-card span {
+      display: block;
+      font-size: 0.84rem;
+      color: #f9b5a6;
+      font-weight: 800;
+    }
+
+    .teal-card.cap-box {
+      background: linear-gradient(135deg, rgba(244, 162, 140, 0.24), rgba(225, 112, 85, 0.14));
+      border: 1px solid rgba(244, 162, 140, 0.65);
+      border-top: 3px solid #f9b5a6;
+    }
+
+    .teal-card.cap-box strong {
+      color: #fbc4b7;
+    }
+
     /* Synergy Section: Sigma + Business Pool */
     .synergy-grid {
       display: grid;
@@ -520,6 +645,64 @@
       </div>
     </section>
 
+    <!-- Only Sigma Calculator (₹1 Lakh to ₹1 Crore • Mon-Fri 5 Days @ ₹500/Lakh = 0.50%/day) -->
+    <section class="panel sigma-teal-calc">
+      <div class="sigma-teal-head">
+        <h2>💎 Only Sigma Return Calculator (₹1 Lakh – ₹1 Crore)</h2>
+        <span class="teal-pill">Only Sigma • 5 Days (Mon–Fri) • ₹500/Lakh Daily (0.50%)</span>
+      </div>
+
+      <div class="teal-presets">
+        <button type="button" class="teal-preset-btn" onclick="setOnlySigmaAmt(100000)">₹1 Lakh</button>
+        <button type="button" class="teal-preset-btn" onclick="setOnlySigmaAmt(500000)">₹5 Lakh</button>
+        <button type="button" class="teal-preset-btn" onclick="setOnlySigmaAmt(1000000)">₹10 Lakh</button>
+        <button type="button" class="teal-preset-btn" onclick="setOnlySigmaAmt(2500000)">₹25 Lakh</button>
+        <button type="button" class="teal-preset-btn" onclick="setOnlySigmaAmt(5000000)">₹50 Lakh</button>
+        <button type="button" class="teal-preset-btn" onclick="setOnlySigmaAmt(10000000)">₹1 Crore</button>
+      </div>
+
+      <div class="teal-inputs">
+        <div>
+          <label for="onlySigmaSlider">रकम स्लाइडर (₹1,00,000 से ₹1,00,00,000):</label>
+          <input id="onlySigmaSlider" type="range" min="100000" max="10000000" step="50000" value="100000" oninput="syncOnlySigmaSlider()" style="width: 100%; accent-color: #f9b5a6; cursor: pointer;">
+        </div>
+        <div>
+          <label for="onlySigmaInput">सीधे रकम दर्ज करें (₹):</label>
+          <input id="onlySigmaInput" class="teal-num-input" type="number" min="100000" max="10000000" step="10000" value="100000" oninput="syncOnlySigmaInput()">
+        </div>
+      </div>
+
+      <div class="teal-grid">
+        <div class="teal-card" style="border-top: 3px solid #7dd3fc;">
+          <small>Daily (Mon–Fri)</small>
+          <strong id="onlySigmaDaily">₹500</strong>
+          <span>0.50% / day (₹500 per ₹1L)</span>
+        </div>
+
+        <div class="teal-card" style="border-top: 3px solid #6ee7b7;">
+          <small>Weekly (5 Days • Mon–Fri)</small>
+          <strong id="onlySigmaWeekly">₹2,500</strong>
+          <span>2.50% / week (5 days)</span>
+        </div>
+
+        <div class="teal-card" style="border-top: 3px solid #fcd34d;">
+          <small>Monthly (4 Weeks • 20 Days)</small>
+          <strong id="onlySigmaMonthly">₹10,000</strong>
+          <span>10.00% / month</span>
+        </div>
+
+        <div class="teal-card cap-box">
+          <small style="color: #fbc4b7;">80 Weeks Total (2x Cap)</small>
+          <strong id="onlySigma2x">₹2,00,000</strong>
+          <span>200.00% (2x Cap • 80 Weeks)</span>
+        </div>
+      </div>
+
+      <p id="onlySigmaSummary" style="margin: 14px 0 0 0; font-size: 0.88rem; color: #cbd5e1;">
+        राशि: <strong>₹1,00,000 (1 Lakh)</strong> • Daily: 0.50% (₹500) | Weekly (5 days): 2.50% (₹2,500) | Monthly: 10.00% (₹10,000) | 2x Cap (80 Weeks): 200.00% (₹2,00,000)
+      </p>
+    </section>
+
     <!-- Sigma vs Business Pool Comparison + Live Synergy Simulator -->
     <section class="synergy-grid">
       <div class="panel" style="margin: 0;">
@@ -657,6 +840,56 @@
     }
 
     calcSigmaSynergy();
+
+    // Only Sigma Calculator (₹1L - ₹1Cr • Mon-Fri 5 Days @ ₹500/Lakh = 0.50%/day)
+    function formatUnitLabel(amt) {
+      if (amt >= 10000000) {
+        return (amt / 10000000).toFixed(2).replace(/\.00$/, "") + " Crore";
+      }
+      return (amt / 100000).toFixed(2).replace(/\.00$/, "") + " Lakh";
+    }
+
+    function updateOnlySigmaCalc(rawAmt) {
+      const amt = Math.max(100000, Math.min(10000000, Number(rawAmt) || 100000));
+      const daily = amt * 0.005;      // 0.50% per active day (Mon-Fri)
+      const weekly = daily * 5;       // 2.50% for 5 active days
+      const monthly = weekly * 4;     // 10.00% for 4 weeks (20 active days)
+      const maxCap2x = weekly * 80;   // 200.00% (2x cap over 80 weeks)
+
+      document.getElementById("onlySigmaDaily").textContent = "₹" + Math.round(daily).toLocaleString("en-IN");
+      document.getElementById("onlySigmaWeekly").textContent = "₹" + Math.round(weekly).toLocaleString("en-IN");
+      document.getElementById("onlySigmaMonthly").textContent = "₹" + Math.round(monthly).toLocaleString("en-IN");
+      document.getElementById("onlySigma2x").textContent = "₹" + Math.round(maxCap2x).toLocaleString("en-IN");
+
+      document.getElementById("onlySigmaSummary").innerHTML =
+        "राशि: <strong>₹" + amt.toLocaleString("en-IN") + " (" + formatUnitLabel(amt) + ")</strong> • " +
+        "Daily: 0.50% (₹" + Math.round(daily).toLocaleString("en-IN") + ") | " +
+        "Weekly (5 days): 2.50% (₹" + Math.round(weekly).toLocaleString("en-IN") + ") | " +
+        "Monthly: 10.00% (₹" + Math.round(monthly).toLocaleString("en-IN") + ") | " +
+        "2x Cap (80 Weeks): 200.00% (₹" + Math.round(maxCap2x).toLocaleString("en-IN") + ")";
+    }
+
+    function setOnlySigmaAmt(val) {
+      document.getElementById("onlySigmaSlider").value = val;
+      document.getElementById("onlySigmaInput").value = val;
+      updateOnlySigmaCalc(val);
+    }
+
+    function syncOnlySigmaSlider() {
+      const val = Number(document.getElementById("onlySigmaSlider").value);
+      document.getElementById("onlySigmaInput").value = val;
+      updateOnlySigmaCalc(val);
+    }
+
+    function syncOnlySigmaInput() {
+      let val = Number(document.getElementById("onlySigmaInput").value);
+      if (!val || val < 100000) val = 100000;
+      if (val > 10000000) val = 10000000;
+      document.getElementById("onlySigmaSlider").value = val;
+      updateOnlySigmaCalc(val);
+    }
+
+    updateOnlySigmaCalc(100000);
   </script>
 
 </body>
