@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6 Wealth Pillars - Global Buziness</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Hero Banner matching Home Page */
+    .page-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .page-hero p {
+      margin: 0 0 18px;
+      color: #e2e8f0;
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-gold {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .btn-light-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+    .blue-pill {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 6 Pillars Cards Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+    }
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .pillar-tag {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pillar-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+    .pillar-summary {
+      margin: 0 0 12px;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+    .pillar-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .pillar-list li {
+      margin-bottom: 6px;
+    }
+    .pillar-list li strong {
+      color: #0f172a;
+    }
+
+    /* Comparison Table */
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+    }
+    th, td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Bottom CTA Banner matching Home Page */
+    .bottom-cta {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.18);
+    }
+    .bottom-cta h3 {
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+    .bottom-cta p {
+      margin: 0;
+      color: #d1fae5;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      border-top: 2px solid #2563eb;
+    }
+    footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar (Same as index.html) -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">Global<span>Buziness</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="income.html">Income</a>
+        <a href="wealth.html" class="active">Wealth</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="education.html">Education</a>
+        <a href="retirement.html">Retirement</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section class="page-hero">
+      <span class="hero-badge">GLOBAL WEALTH • 6 WEALTH PILLARS</span>
+      <h1>6 Wealth Pillars — Complete Details</h1>
+      <p>
+        Global Financial Freedom framework ke tahat 6 foundational Wealth Pillars (Capital Appreciation, Wealth Creation, Financial Security, Dreams Fulfilment, Early Retirement, Financial Freedom) jo net worth aur long-term stability ko mazboot banate hain.
+      </p>
+      <div class="hero-cta-row">
+        <a href="index.html#gb-framework-section" class="btn-gold">← Framework Overview</a>
+        <a href="retirement.html" class="btn-light-outline">Next: Retirement Page →</a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>🏛️ 6 Wealth Pillars Breakdown</h2>
+      <span class="blue-pill">Growth • Security • Dreams • Freedom</span>
+    </div>
+
+    <section class="pillars-grid">
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-top">
+            <span class="pillar-tag">PILLAR 01</span>
+          </div>
+          <h3>Capital Appreciation</h3>
+          <p class="pillar-summary">Core assets ki underlying value ko samay ke saath badhana taaki aapka capital base strong ho.</p>
+        </div>
+        <ul class="pillar-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Growth-oriented assets (equities/indices, strategic real estate/land, bullion, ya long-term ventures) mein structured positioning se asset value grow hoti hai.</li>
+          <li><strong>Role:</strong> Inflation ko beat karke net worth ki asli buying power badhata hai.</li>
+          <li><strong>Focus:</strong> Asset quality, patience, aur long-term compounding discipline.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-top">
+            <span class="pillar-tag">PILLAR 02</span>
+          </div>
+          <h3>Wealth Creation</h3>
+          <p class="pillar-summary">Surplus income aur productive activities se systematically net wealth ka nirmaan karna.</p>
+        </div>
+        <ul class="pillar-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Regular savings, business/community surpluses, aur smart reinvestment cycles ko jor kar total assets ko expand kiya jaata hai.</li>
+          <li><strong>Role:</strong> Sirf income kamane se aage badhkar lasting asset ownership create karta hai.</li>
+          <li><strong>Focus:</strong> Consistent surplus generation, reinvestment rules, aur scalable value creation.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-top">
+            <span class="pillar-tag">PILLAR 03</span>
+          </div>
+          <h3>Financial Security</h3>
+          <p class="pillar-summary">Unforeseen emergencies, income interruptions, ya market fluctuations ke khilaf strong safety net aur downside protection banana.</p>
+        </div>
+        <ul class="pillar-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Liquid emergency reserves, risk diversification, debt/liability control, aur protective planning ke zariye essential needs ko surakshit rakha jaata hai.</li>
+          <li><strong>Role:</strong> Aapke wealth plan ko tootne se bachata hai jab baahar halat uncertain hon.</li>
+          <li><strong>Focus:</strong> Liquidity buffer, risk containment, aur essential stability.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-top">
+            <span class="pillar-tag">PILLAR 04</span>
+          </div>
+          <h3>Dreams Fulfilment</h3>
+          <p class="pillar-summary">Apne aur parivar ke important milestones, aspirations, aur lifestyle goals ko bina core stability bigade poora karna.</p>
+        </div>
+        <ul class="pillar-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Goal-specific buckets aur planned cashflow/milestones ke zariye home/property goals, education, travel, ya family commitments ko fund kiya jaata hai.</li>
+          <li><strong>Role:</strong> Wealth building ko sirf numbers tak simit na rakhkar real life purpose aur khushi se jorta hai.</li>
+          <li><strong>Focus:</strong> Clear goal timelines, dedicated allocation, aur balanced spending.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-top">
+            <span class="pillar-tag">PILLAR 05</span>
+          </div>
+          <h3>Early Retirement</h3>
+          <p class="pillar-summary">Structured assets aur multiple income streams ke sahare traditional retirement age se pehle active kaam ko optional banana.</p>
+        </div>
+        <ul class="pillar-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Regular cashflow streams (Rental, Portfolio, Royalty, Business systems) aur accumulated wealth ko is level tak pahunchaya jaata hai ki ongoing expenses unse cover ho sakein.</li>
+          <li><strong>Role:</strong> Samay aur energy par aapka control jaldi laata hai.</li>
+          <li><strong>Focus:</strong> Recurring cashflow readiness, expense clarity, aur early compounding milestones.</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-top">
+            <span class="pillar-tag">PILLAR 06</span>
+          </div>
+          <h3>Financial Freedom</h3>
+          <p class="pillar-summary">Aisi sustainable financial independence jahan aapke paas apne samay, kaam, aur lifestyle ko apni marzi se chunne ki poori azadi ho.</p>
+        </div>
+        <ul class="pillar-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Strong net worth, resilient multi-stream cashflow, aur disciplined risk management ke combination se wealth khud ko sustain karta hai.</li>
+          <li><strong>Role:</strong> 6 • 6 • 6 framework ka sabse bada long-term parinaam—lasting freedom aur peace of mind.</li>
+          <li><strong>Focus:</strong> Sustainability, autonomy, aur long-term/generational continuity.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>📋 6 Wealth Pillars Comparison Matrix</h2>
+      <span class="blue-pill">Quick Reference</span>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Wealth Pillar</th>
+            <th>Core Focus</th>
+            <th>Time Horizon</th>
+            <th>Primary Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Capital Appreciation</strong></td><td>Asset value growth</td><td>Medium to Long Term</td><td>Higher principal &amp; inflation protection</td></tr>
+          <tr><td>2</td><td><strong>Wealth Creation</strong></td><td>Surplus to net-worth build</td><td>Ongoing / Multi-Year</td><td>Expanding total asset base</td></tr>
+          <tr><td>3</td><td><strong>Financial Security</strong></td><td>Safety net &amp; downside protection</td><td>Immediate &amp; Continuous</td><td>Resilience during uncertainties</td></tr>
+          <tr><td>4</td><td><strong>Dreams Fulfilment</strong></td><td>Life &amp; family milestones</td><td>Short to Medium Term</td><td>Goal completion without stress</td></tr>
+          <tr><td>5</td><td><strong>Early Retirement</strong></td><td>Early cashflow independence</td><td>Milestone-Driven</td><td>Work-optional stage ahead of time</td></tr>
+          <tr><td>6</td><td><strong>Financial Freedom</strong></td><td>Lasting autonomy &amp; sustainability</td><td>Long-Term / Generational</td><td>Complete choice &amp; peace of mind</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="bottom-cta">
+      <div>
+        <h3>Agla Kadam: Retirement &amp; Freedom Roadmap Dekhein</h3>
+        <p>Early Retirement aur long-term Financial Freedom ke 6 key points dekhne ke liye Retirement page par jayein.</p>
+      </div>
+      <a href="retirement.html" class="btn-gold">Explore Retirement Page →</a>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="retirement.html">Retirement</a>
+    </div>
+  </footer>
+
+</body>
+</html>
