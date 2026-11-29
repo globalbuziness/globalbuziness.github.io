@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retirement & Financial Freedom - Global Buziness</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Hero Banner matching Home Page */
+    .page-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .page-hero p {
+      margin: 0 0 18px;
+      color: #e2e8f0;
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-gold {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .btn-light-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+    .blue-pill {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 6 Retirement Points Cards Grid */
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .point-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .point-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+    }
+    .point-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .point-tag {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .point-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+    .point-summary {
+      margin: 0 0 12px;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+    .point-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .point-list li {
+      margin-bottom: 6px;
+    }
+    .point-list li strong {
+      color: #0f172a;
+    }
+
+    /* Planning Stages Table */
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+    }
+    th, td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Bottom CTA Banner matching Home Page */
+    .bottom-cta {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.18);
+    }
+    .bottom-cta h3 {
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+    .bottom-cta p {
+      margin: 0;
+      color: #d1fae5;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      border-top: 2px solid #2563eb;
+    }
+    footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar (Same as index.html) -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">Global<span>Buziness</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="income.html">Income</a>
+        <a href="wealth.html">Wealth</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="education.html">Education</a>
+        <a href="retirement.html" class="active">Retirement</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section class="page-hero">
+      <span class="hero-badge">GLOBAL FREEDOM • EARLY RETIREMENT ROADMAP</span>
+      <h1>Retirement &amp; Financial Freedom — Complete Details</h1>
+      <p>
+        Retirement ka asli matlab sirf umar mein kaam rokna nahi, balki aisi stage banana hai jahan kaam aapki majboori nahi, choice ho—structured cashflow, security, aur long-term freedom ke saath.
+      </p>
+      <div class="hero-cta-row">
+        <a href="index.html#gb-framework-section" class="btn-gold">← Framework Overview</a>
+        <a href="contact.html" class="btn-light-outline">Join Community &amp; Plan →</a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>🌅 Retirement Ke 6 Main Points</h2>
+      <span class="blue-pill">Early Retirement • Cashflow • Security • Freedom</span>
+    </div>
+
+    <section class="points-grid">
+      <div class="point-card">
+        <div>
+          <div class="point-top">
+            <span class="point-tag">POINT 01</span>
+          </div>
+          <h3>Early Retirement</h3>
+          <p class="point-summary">Structured assets aur multiple income streams ke sahare traditional umar se pehle work-optional stage banana.</p>
+        </div>
+        <ul class="point-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Active growth years mein cashflow assets aur reserves build karke kaam ko optional banaya jaata hai.</li>
+          <li><strong>Role:</strong> Samay aur energy par aapka control jaldi laata hai.</li>
+          <li><strong>Focus:</strong> Recurring cashflow readiness aur early compounding milestones.</li>
+        </ul>
+      </div>
+
+      <div class="point-card">
+        <div>
+          <div class="point-top">
+            <span class="point-tag">POINT 02</span>
+          </div>
+          <h3>Financial Freedom</h3>
+          <p class="point-summary">Aisi sustainable financial independence jahan apne samay, kaam, aur lifestyle ko chunne ki poori azadi ho.</p>
+        </div>
+        <ul class="point-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Resilient multi-stream cashflow aur disciplined risk management se wealth khud ko sustain karta hai.</li>
+          <li><strong>Role:</strong> 6 • 6 • 6 framework ka sabse bada long-term parinaam.</li>
+          <li><strong>Focus:</strong> Sustainability, autonomy, aur peace of mind.</li>
+        </ul>
+      </div>
+
+      <div class="point-card">
+        <div>
+          <div class="point-top">
+            <span class="point-tag">POINT 03</span>
+          </div>
+          <h3>Financial Security</h3>
+          <p class="point-summary">Emergencies, income gaps, ya market fluctuations ke khilaf strong safety net aur downside protection banana.</p>
+        </div>
+        <ul class="point-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Liquid emergency reserves, risk diversification, aur liability control se essential needs surakshit rakhi jaati hain.</li>
+          <li><strong>Role:</strong> Retirement plan ko unexpected jhatkon se bachata hai.</li>
+          <li><strong>Focus:</strong> Liquidity buffer, risk containment, aur stability.</li>
+        </ul>
+      </div>
+
+      <div class="point-card">
+        <div>
+          <div class="point-top">
+            <span class="point-tag">POINT 04</span>
+          </div>
+          <h3>Multi-Stream Cashflow</h3>
+          <p class="point-summary">Sirf ek source ke bajaye Portfolio, Rental, Royalty, aur Business systems se regular/periodic inflows align karna.</p>
+        </div>
+        <ul class="point-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Alag-alag streams se aane wale cashflow ko combine karke ongoing needs aur goals ko support kiya jaata hai.</li>
+          <li><strong>Role:</strong> Kisi ek source ke slow hone par bhi cashflow stability banaye rakhta hai.</li>
+          <li><strong>Focus:</strong> Diversification, predictability, aur income continuity.</li>
+        </ul>
+      </div>
+
+      <div class="point-card">
+        <div>
+          <div class="point-top">
+            <span class="point-tag">POINT 05</span>
+          </div>
+          <h3>Inflation &amp; Growth Buffer</h3>
+          <p class="point-summary">Lamba post-retirement horizon dhyan mein rakhte hue growth assets aur capital appreciation ko balance mein rakhna.</p>
+        </div>
+        <ul class="point-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Safe reserves ke saath quality growth assets rakhe jaate hain taaki mehangai ke saath buying power kam na ho.</li>
+          <li><strong>Role:</strong> 20–30+ saal ke lambe daur mein fund ki taqat barkarar rakhta hai.</li>
+          <li><strong>Focus:</strong> Real return, asset balance, aur periodic review.</li>
+        </ul>
+      </div>
+
+      <div class="point-card">
+        <div>
+          <div class="point-top">
+            <span class="point-tag">POINT 06</span>
+          </div>
+          <h3>Dreams &amp; Legacy Readiness</h3>
+          <p class="point-summary">Personal aur family sapnon ko jeene ke saath-saath long-term asset clarity aur legacy ko vyavasthit rakhna.</p>
+        </div>
+        <ul class="point-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Lifestyle goals aur family/generational continuity ke liye clear structure aur documentation rakha jaata hai.</li>
+          <li><strong>Role:</strong> Retirement ko meaningful life aur smooth handover se jorta hai.</li>
+          <li><strong>Focus:</strong> Goal fulfillment, clarity, aur long-term continuity.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>📊 Retirement Planning Stages Matrix</h2>
+      <span class="blue-pill">Step-by-Step Progression</span>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Primary Focus</th>
+            <th>Key Priority</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Foundation Stage</strong></td><td>Earning momentum &amp; discipline</td><td>6 Income Streams build karna aur surplus nikalna</td></tr>
+          <tr><td><strong>Acceleration Stage</strong></td><td>Wealth creation &amp; appreciation</td><td>Assets badhana, risk diversify karna, aur cashflow streams jorna</td></tr>
+          <tr><td><strong>Transition / Early Retirement</strong></td><td>Income replacement</td><td>Regular inflows se monthly &amp; goal needs match karna</td></tr>
+          <tr><td><strong>Freedom &amp; Legacy Stage</strong></td><td>Sustainability &amp; peace of mind</td><td>Capital protection, inflation buffer, aur long-term continuity</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="bottom-cta">
+      <div>
+        <h3>Apna Roadmap Shuru Karna Chahte Hain?</h3>
+        <p>Global Buziness community se judein aur step-by-step planning ke liye contact page par aayein.</p>
+      </div>
+      <a href="contact.html" class="btn-gold">Contact &amp; Join Now →</a>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="retirement.html">Retirement</a>
+    </div>
+  </footer>
+
+</body>
+</html>
