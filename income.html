@@ -1,186 +1,422 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>6 Income Streams | Global Business (6 • 6 • 6)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6 Income Streams - Global Buziness</title>
+  <link rel="stylesheet" href="style.css">
   <style>
-    :root {
-      --bg: #0c0e12;
-      --card: #151820;
-      --gold: #d4af37;
-      --gold-light: #f3d06b;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --border: rgba(212, 175, 55, 0.28);
-    }
-    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
       line-height: 1.6;
     }
-    .container { max-width: 1140px; margin: 0 auto; padding: 32px 18px 64px; }
-    .nav {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
-      align-items: center; margin-bottom: 28px; padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+
+    /* Top Bar */
+    .top-bar {
+      background: #0f172a;
+      color: #f8fafc;
+      border-bottom: 2px solid #2563eb;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      text-decoration: none; color: var(--text); background: var(--card);
-      border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px;
-      font-size: 14px; font-weight: 600; transition: 0.2s;
+    .top-bar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
-    .btn:hover, .btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
-    .hero h1 { margin: 8px 0 8px; font-size: 32px; color: var(--gold-light); }
-    .hero p { margin: 0 0 28px; color: var(--muted); max-width: 780px; }
-    h2 { font-size: 22px; margin: 38px 0 16px; color: var(--gold-light); }
-    .grid-6 {
+    .brand-title {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+    }
+    .brand-title span {
+      color: #fbbf24;
+    }
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btn {
+      text-decoration: none;
+      color: #e2e8f0;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+    .nav-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Hero Banner matching Home Page */
+    .page-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .page-hero p {
+      margin: 0 0 18px;
+      color: #e2e8f0;
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-gold {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .btn-light-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+    .blue-pill {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 6 Streams Cards Grid */
+    .streams-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
     }
-    .point-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .stream-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
       border-radius: 12px;
       padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .num {
-      display: inline-block; font-size: 12px; font-weight: 800;
-      color: var(--gold-light); background: rgba(212, 175, 55, 0.14);
-      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+    .stream-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
     }
-    .point-card h3 { margin: 0 0 8px; font-size: 19px; color: #ffffff; }
-    .point-card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
-    .detail-list {
+    .stream-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .stream-tag {
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .stream-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+    .stream-summary {
+      margin: 0 0 12px;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+    .stream-list {
       margin: 0;
       padding-left: 18px;
-      font-size: 13.5px;
-      color: #e5e7eb;
+      font-size: 0.88rem;
+      color: #475569;
     }
-    .detail-list li { margin-bottom: 6px; }
-    .detail-list li:last-child { margin-bottom: 0; }
-    .table-wrap {
-      overflow-x: auto; background: var(--card);
-      border: 1px solid var(--border); border-radius: 12px; margin-top: 12px;
+    .stream-list li {
+      margin-bottom: 6px;
     }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .stream-list li strong {
+      color: #0f172a;
+    }
+
+    /* Comparison & Cycles Tables */
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+    }
     th, td {
-      text-align: left; padding: 13px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 14px;
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
     }
-    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-    @media (max-width: 900px) { .grid-6 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 580px) { .grid-6 { grid-template-columns: 1fr; } .hero h1 { font-size: 25px; } }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Bottom CTA Banner matching Home Page */
+    .bottom-cta {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.18);
+    }
+    .bottom-cta h3 {
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+    .bottom-cta p {
+      margin: 0;
+      color: #d1fae5;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      border-top: 2px solid #2563eb;
+    }
+    footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="nav">
-      <strong>GLOBAL BUSINESS • 6 INCOME STREAMS</strong>
-      <div class="nav-links">
-        <a href="index.html" class="btn">Home</a>
-        <a href="income.html" class="btn active">Income</a>
-        <a href="wealth.html" class="btn">Wealth</a>
-        <a href="retirement.html" class="btn">Retirement</a>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="brand-title">Global<span>Buziness</span></a>
+      <div class="nav-group">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="income.html" class="nav-btn active">Income</a>
+        <a href="wealth.html" class="nav-btn">Wealth</a>
+        <a href="retirement.html" class="nav-btn">Retirement</a>
+        <a href="contact.html" class="nav-btn">Contact</a>
       </div>
     </div>
+  </div>
 
-    <div class="hero">
-      <h1>Global Income — 6 Income Streams</h1>
-      <p>Global Financial Freedom framework ke tahat 6 distinct income streams jo strong core momentum, smart systems, active business growth, aur long-term compounding ko support karte hain.</p>
+  <div class="container">
+
+    <section class="page-hero">
+      <span class="hero-badge">GLOBAL INCOME • 6 STREAMS &amp; 6 CYCLES</span>
+      <h1>6 Income Streams — Complete Details</h1>
+      <p>
+        Global Financial Freedom framework ke tahat 6 structured income streams (Golden, Smart, Business, Portfolio, Rental, Royalty) jo cashflow momentum, efficiency, aur long-term compounding ko support karte hain.
+      </p>
+      <div class="hero-cta-row">
+        <a href="index.html#gb-framework-section" class="btn-gold">← Framework Overview</a>
+        <a href="wealth.html" class="btn-light-outline">Next: Wealth Pillars →</a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>💼 6 Income Streams Breakdown</h2>
+      <span class="blue-pill">Golden • Smart • Business • Portfolio • Rental • Royalty</span>
     </div>
 
-    <div class="grid-6">
-      <div class="point-card">
+    <section class="streams-grid">
+      <div class="stream-card">
         <div>
-          <span class="num">STREAM 01</span>
+          <div class="stream-top">
+            <span class="stream-tag">STREAM 01</span>
+          </div>
           <h3>Golden Income</h3>
-          <p>High-impact flagship earning stream jo initial momentum aur core cashflow ka base banati hai.</p>
+          <p class="stream-summary">High-impact flagship earning stream jo initial momentum aur core cashflow ka base banati hai.</p>
         </div>
-        <ul class="detail-list">
+        <ul class="stream-list">
           <li><strong>Kaise Kaam Karta Hai:</strong> Focused effort aur high-value core opportunities se clear return deta hai.</li>
           <li><strong>Role:</strong> Baaki income streams ko fund aur support karne ki primary line.</li>
           <li><strong>Focus:</strong> Execution quality, clear targets, aur consistent conversion.</li>
         </ul>
       </div>
 
-      <div class="point-card">
+      <div class="stream-card">
         <div>
-          <span class="num">STREAM 02</span>
+          <div class="stream-top">
+            <span class="stream-tag">STREAM 02</span>
+          </div>
           <h3>Smart Income</h3>
-          <p>System-driven aur efficiency-led earning jo kam manual friction ke saath repeatable result deti hai.</p>
+          <p class="stream-summary">System-driven aur efficiency-led earning jo kam manual friction ke saath repeatable result deti hai.</p>
         </div>
-        <ul class="detail-list">
+        <ul class="stream-list">
           <li><strong>Kaise Kaam Karta Hai:</strong> Smart tools, digital workflows, templates, aur structured rules se output optimize karta hai.</li>
           <li><strong>Role:</strong> Har kaam zero se karne ke bajaye leverage aur speed badhata hai.</li>
           <li><strong>Focus:</strong> Automation, SOPs/systems, aur repeatable execution.</li>
         </ul>
       </div>
 
-      <div class="point-card">
+      <div class="stream-card">
         <div>
-          <span class="num">STREAM 03</span>
+          <div class="stream-top">
+            <span class="stream-tag">STREAM 03</span>
+          </div>
           <h3>Business Income</h3>
-          <p>Active enterprise, community initiatives, services, ya commercial operations se aane wali operational income.</p>
+          <p class="stream-summary">Active enterprise, community initiatives, services, ya commercial operations se aane wali operational income.</p>
         </div>
-        <ul class="detail-list">
+        <ul class="stream-list">
           <li><strong>Kaise Kaam Karta Hai:</strong> Value delivery, client onboarding, community expansion, aur team coordination se generate hoti hai.</li>
           <li><strong>Role:</strong> Active growth engine jo scale hone par revenue aur reach badhata hai.</li>
           <li><strong>Focus:</strong> Member/client value, cashflow discipline, aur scalable operations.</li>
         </ul>
       </div>
 
-      <div class="point-card">
+      <div class="stream-card">
         <div>
-          <span class="num">STREAM 04</span>
+          <div class="stream-top">
+            <span class="stream-tag">STREAM 04</span>
+          </div>
           <h3>Portfolio Income</h3>
-          <p>Financial assets aur market allocations se milne wale returns jo paisa ko kaam par lagate hain.</p>
+          <p class="stream-summary">Financial assets aur market allocations se milne wale returns jo paisa ko kaam par lagate hain.</p>
         </div>
-        <ul class="detail-list">
+        <ul class="stream-list">
           <li><strong>Kaise Kaam Karta Hai:</strong> Equities, indices, bullion, digital assets, ya diversified instruments mein structured allocation se return banata hai.</li>
           <li><strong>Role:</strong> Growth ko active kaam ke hours se aage le jaata hai.</li>
           <li><strong>Focus:</strong> Diversification, risk management, aur compounding.</li>
         </ul>
       </div>
 
-      <div class="point-card">
+      <div class="stream-card">
         <div>
-          <span class="num">STREAM 05</span>
+          <div class="stream-top">
+            <span class="stream-tag">STREAM 05</span>
+          </div>
           <h3>Rental Income</h3>
-          <p>Property, commercial space, equipment, ya productive physical assets ko lease/rent par dene se aane wali periodic cashflow.</p>
+          <p class="stream-summary">Property, commercial space, equipment, ya productive physical assets ko lease/rent par dene se aane wali periodic cashflow.</p>
         </div>
-        <ul class="detail-list">
+        <ul class="stream-list">
           <li><strong>Kaise Kaam Karta Hai:</strong> Asset ownership ya structured rights ke badle regular/periodic rent inflow create karta hai.</li>
           <li><strong>Role:</strong> Predictable cashflow deta hai jo monthly expenses aur stability ko sahara deta hai.</li>
           <li><strong>Focus:</strong> Asset quality, utilization, aur yield vs. maintenance balance.</li>
         </ul>
       </div>
 
-      <div class="point-card">
+      <div class="stream-card">
         <div>
-          <span class="num">STREAM 06</span>
+          <div class="stream-top">
+            <span class="stream-tag">STREAM 06</span>
+          </div>
           <h3>Royalty Income</h3>
-          <p>Ek baar banaye gaye system, IP, content, brand, ya foundational asset se milne wale ongoing/recurring rewards.</p>
+          <p class="stream-summary">Ek baar banaye gaye system, IP, content, brand, ya foundational asset se milne wale ongoing/recurring rewards.</p>
         </div>
-        <ul class="detail-list">
+        <ul class="stream-list">
           <li><strong>Kaise Kaam Karta Hai:</strong> Jab koi system, asset, ya framework repeat use ya ongoing expansion mein aata hai, to continuous value/royalty deta hai.</li>
           <li><strong>Role:</strong> Long-term leverage aur continuity deta hai jahan past foundational work aage bhi kaam aata hai.</li>
           <li><strong>Focus:</strong> Quality asset creation, clear rules, aur durability.</li>
         </ul>
       </div>
-    </div>
+    </section>
 
-    <h2>6 Income Streams Comparison Table</h2>
-    <div class="table-wrap">
+    <div class="section-head">
+      <h2>📋 6 Income Streams Comparison Table</h2>
+      <span class="blue-pill">Quick Reference</span>
+    </div>
+    <div class="table-card">
       <table>
         <thead>
           <tr>
@@ -202,8 +438,11 @@
       </table>
     </div>
 
-    <h2>6 Earning Cycles Breakdown</h2>
-    <div class="table-wrap">
+    <div class="section-head">
+      <h2>⏱️ 6 Earning Cycles Breakdown</h2>
+      <span class="blue-pill">Daily to Yearly</span>
+    </div>
+    <div class="table-card">
       <table>
         <thead>
           <tr>
@@ -223,6 +462,26 @@
         </tbody>
       </table>
     </div>
+
+    <section class="bottom-cta">
+      <div>
+        <h3>Agla Kadam: 6 Wealth Pillars Dekhein</h3>
+        <p>Income streams ko long-term net worth aur financial security mein badalne ke liye Wealth page par jayein.</p>
+      </div>
+      <a href="wealth.html" class="btn-gold">Explore Wealth Page →</a>
+    </section>
+
   </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="retirement.html">Retirement</a>
+    </div>
+  </footer>
+
 </body>
 </html>
