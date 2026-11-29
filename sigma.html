@@ -565,6 +565,118 @@
           </button>
         </div>
 
+        <!-- Custom Sigma Buy & Burn Calculator (₹1 Lakh to ₹1 Crore) -->
+<section class="panel" style="background: linear-gradient(160deg, #070d19 0%, #101e38 100%); color: #ffffff; border: 1px solid rgba(245, 185, 33, 0.4);">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+    <h2 style="margin: 0; color: #ffd454;">📊 Sigma Return Calculator (₹1 Lakh – ₹1 Crore)</h2>
+    <span style="background: rgba(245, 185, 33, 0.16); border: 1px solid rgba(245, 185, 33, 0.45); color: #ffd454; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">
+      Mon–Fri Only (5 Active Days @ 0.50%/day)
+    </span>
+  </div>
+
+  <!-- Quick Preset Buttons -->
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+    <button type="button" onclick="setSigmaAmt(100000)" style="background:#1e293b; color:#ffd454; border:1px solid rgba(245,185,33,0.4); padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">₹1 Lakh</button>
+    <button type="button" onclick="setSigmaAmt(500000)" style="background:#1e293b; color:#ffd454; border:1px solid rgba(245,185,33,0.4); padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">₹5 Lakh</button>
+    <button type="button" onclick="setSigmaAmt(1000000)" style="background:#1e293b; color:#ffd454; border:1px solid rgba(245,185,33,0.4); padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">₹10 Lakh</button>
+    <button type="button" onclick="setSigmaAmt(2500000)" style="background:#1e293b; color:#ffd454; border:1px solid rgba(245,185,33,0.4); padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">₹25 Lakh</button>
+    <button type="button" onclick="setSigmaAmt(5000000)" style="background:#1e293b; color:#ffd454; border:1px solid rgba(245,185,33,0.4); padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">₹50 Lakh</button>
+    <button type="button" onclick="setSigmaAmt(10000000)" style="background:#1e293b; color:#ffd454; border:1px solid rgba(245,185,33,0.4); padding:6px 12px; border-radius:8px; font-weight:700; cursor:pointer;">₹1 Crore</button>
+  </div>
+
+  <!-- Slider + Manual Number Input -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: center; margin-bottom: 18px;">
+    <div>
+      <label for="sigmaAmtRange" style="display: block; font-weight: 700; margin-bottom: 6px; color: #e2e8f0;">
+        रकम चुनें (₹1,00,000 से ₹1,00,00,000):
+      </label>
+      <input id="sigmaAmtRange" type="range" min="100000" max="10000000" step="50000" value="100000" oninput="syncSigmaFromSlider()" style="width: 100%; accent-color: #f5b921; cursor: pointer;">
+    </div>
+    <div>
+      <label for="sigmaAmtInput" style="display: block; font-weight: 700; margin-bottom: 6px; color: #e2e8f0;">
+        या सीधे रकम लिखें (₹):
+      </label>
+      <input id="sigmaAmtInput" type="number" min="100000" max="10000000" step="10000" value="100000" oninput="syncSigmaFromInput()" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(245,185,33,0.5); background: #0f172a; color: #ffd454; font-size: 1rem; font-weight: 800; box-sizing: border-box;">
+    </div>
+  </div>
+
+  <!-- 4 Output Cards: Daily, Weekly, Monthly, 80-Week 2x -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
+    <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-top: 3px solid #38bdf8; border-radius: 12px; padding: 14px;">
+      <small style="display: block; color: #94a3b8; font-weight: 700;">Daily (Mon–Fri)</small>
+      <strong id="outDaily" style="display: block; font-size: 1.35rem; color: #ffffff; margin: 4px 0;">₹500</strong>
+      <span style="font-size: 0.82rem; color: #38bdf8; font-weight: 700;">0.50% प्रति दिन</span>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-top: 3px solid #10b981; border-radius: 12px; padding: 14px;">
+      <small style="display: block; color: #94a3b8; font-weight: 700;">Weekly (5 Active Days)</small>
+      <strong id="outWeekly" style="display: block; font-size: 1.35rem; color: #ffffff; margin: 4px 0;">₹2,500</strong>
+      <span style="font-size: 0.82rem; color: #34d399; font-weight: 700;">2.50% प्रति हफ्ता</span>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-top: 3px solid #f59e0b; border-radius: 12px; padding: 14px;">
+      <small style="display: block; color: #94a3b8; font-weight: 700;">Monthly (4 Weeks / 20 Days)</small>
+      <strong id="outMonthly" style="display: block; font-size: 1.35rem; color: #ffffff; margin: 4px 0;">₹10,000</strong>
+      <span style="font-size: 0.82rem; color: #fbbf24; font-weight: 700;">10.00% प्रति महीना</span>
+    </div>
+
+    <div style="background: linear-gradient(135deg, rgba(245,185,33,0.22), rgba(245,158,11,0.12)); border: 1px solid rgba(245,185,33,0.55); border-top: 3px solid #ffd454; border-radius: 12px; padding: 14px;">
+      <small style="display: block; color: #fde68a; font-weight: 700;">80 Weeks Total (2x Cap)</small>
+      <strong id="outTotal2x" style="display: block; font-size: 1.35rem; color: #ffd454; margin: 4px 0;">₹2,00,000</strong>
+      <span style="font-size: 0.82rem; color: #fef08a; font-weight: 700;">200% कुल रिटर्न (80 हफ्ते)</span>
+    </div>
+  </div>
+
+  <p id="sigmaAmtWords" style="margin: 14px 0 0 0; font-size: 0.88rem; color: #cbd5e1;">
+    चुनी गई रकम: <strong>₹1,00,000 (1 Lakh)</strong> • ₹1,00,000 पर ₹500/दिन (Mon–Fri) के हिसाब से गणना।
+  </p>
+</section>
+
+<script>
+  function formatLacCr(val) {
+    if (val >= 10000000) {
+      return (val / 10000000).toFixed(2).replace(/\.00$/, "") + " Crore";
+    }
+    return (val / 100000).toFixed(2).replace(/\.00$/, "") + " Lakh";
+  }
+
+  function renderSigmaCalc(amount) {
+    const cleanAmt = Math.max(100000, Math.min(10000000, Number(amount) || 100000));
+    const daily = cleanAmt * 0.005;      // 0.50% Mon-Fri
+    const weekly = daily * 5;            // 2.50% (5 active days)
+    const monthly = weekly * 4;          // 10.00% (20 active days / 4 weeks)
+    const total80Weeks = weekly * 80;    // 200% (2x cap)
+
+    document.getElementById("outDaily").textContent = "₹" + Math.round(daily).toLocaleString("en-IN");
+    document.getElementById("outWeekly").textContent = "₹" + Math.round(weekly).toLocaleString("en-IN");
+    document.getElementById("outMonthly").textContent = "₹" + Math.round(monthly).toLocaleString("en-IN");
+    document.getElementById("outTotal2x").textContent = "₹" + Math.round(total80Weeks).toLocaleString("en-IN");
+    document.getElementById("sigmaAmtWords").innerHTML =
+      "चुनी गई रकम: <strong>₹" + cleanAmt.toLocaleString("en-IN") + " (" + formatLacCr(cleanAmt) + ")</strong> • केवल Mon–Fri (5 active days) @ 0.50%/day के आधार पर।";
+  }
+
+  function setSigmaAmt(val) {
+    document.getElementById("sigmaAmtRange").value = val;
+    document.getElementById("sigmaAmtInput").value = val;
+    renderSigmaCalc(val);
+  }
+
+  function syncSigmaFromSlider() {
+    const val = Number(document.getElementById("sigmaAmtRange").value);
+    document.getElementById("sigmaAmtInput").value = val;
+    renderSigmaCalc(val);
+  }
+
+  function syncSigmaFromInput() {
+    let val = Number(document.getElementById("sigmaAmtInput").value);
+    if (!val || val < 100000) val = 100000;
+    if (val > 10000000) val = 10000000;
+    document.getElementById("sigmaAmtRange").value = val;
+    renderSigmaCalc(val);
+  }
+
+  renderSigmaCalc(100000);
+</script>
         <div class="slider-head">
           <label for="sigmaBidRange">Pool बिड प्रतिशत चुनें (1% – 30%):</label>
           <span class="badge-gold" id="sigmaBidLabel">10%</span>
