@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio & Wealth Roadmap - Global Buziness</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Hero Banner matching Home Page */
+    .page-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .page-hero p {
+      margin: 0 0 18px;
+      color: #e2e8f0;
+      max-width: 860px;
+      font-size: 0.98rem;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-gold {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .btn-light-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+    .blue-pill {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 3-Column Integrated Dashboard matching Slide24.JPG */
+    .dashboard-3col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    .dash-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dash-panel-dark {
+      background: linear-gradient(160deg, #0f172a 0%, #172554 100%);
+      color: #ffffff;
+      border-top: 4px solid #fbbf24;
+      border-color: rgba(147, 197, 253, 0.35);
+    }
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .dash-panel-dark .panel-title {
+      color: #fbbf24;
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+      text-align: center;
+    }
+
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .num-badge {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #1e3a8a;
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .num-badge-gold {
+      background: #0f172a;
+      color: #fbbf24;
+      border: 1px solid #fbbf24;
+    }
+
+    .center-chart-wrap {
+      text-align: center;
+      padding: 6px 0 10px;
+    }
+    .center-chart-wrap svg {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .alloc-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+    .leg-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e2e8f0;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* Explanation Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .card-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: #0f172a;
+    }
+    .info-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.18);
+    }
+    .bottom-cta h3 {
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+    .bottom-cta p {
+      margin: 0;
+      color: #d1fae5;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      border-top: 2px solid #2563eb;
+    }
+    footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar (Same as index.html) -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">Global<span>Buziness</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="income.html">Income</a>
+        <a href="wealth.html">Wealth</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="education.html">Education</a>
+        <a href="retirement.html">Retirement</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section class="page-hero">
+      <span class="hero-badge">INTEGRATED FINANCIAL DASHBOARD &amp; WEALTH ROADMAP</span>
+      <h1>Portfolio &amp; Wealth Roadmap — Aasan Hindi Mein</h1>
+      <p>
+        Portfolio ka matlab aasan shabdon mein aapke sabhi investments aur suraksha ke sadhanon ka kul sangrah hai—jisme shares, mutual funds, gold/silver, insurance, aur zindagi ke zaroori goals (ghar, car, emergency fund, legacy) sab ek jagah plan kiye jaate hain.
+      </p>
+      <div class="hero-cta-row">
+        <a href="index.html#gb-framework-section" class="btn-gold">← 6-6-6 Framework Dekhein</a>
+        <a href="wealth.html" class="btn-light-outline">Wealth Pillars Dekhein →</a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>📊 Integrated Financial Dashboard &amp; Wealth Roadmap</h2>
+      <span class="blue-pill">Portfolio • Asset Allocation • Goals</span>
+    </div>
+
+    <!-- 3-Column Visual Layout matching Slide24.JPG -->
+    <section class="dashboard-3col">
+
+      <!-- Left Column: Investment Portfolio (1-9) -->
+      <div class="dash-panel">
+        <div>
+          <h3 class="panel-title">Investment Portfolio (1–9)</h3>
+          <ul class="item-list">
+            <li class="item-row"><span class="num-badge">1</span><span>INDIAN SHARE</span></li>
+            <li class="item-row"><span class="num-badge">2</span><span>INTERNATIONAL SHARE</span></li>
+            <li class="item-row"><span class="num-badge">3</span><span>CRYPTO CURRENCY</span></li>
+            <li class="item-row"><span class="num-badge">4</span><span>ETF</span></li>
+            <li class="item-row"><span class="num-badge">5</span><span>GOLD &amp; SILVER</span></li>
+            <li class="item-row"><span class="num-badge">6</span><span>MUTUAL FUND</span></li>
+            <li class="item-row"><span class="num-badge">7</span><span>TERM INSURANCE</span></li>
+            <li class="item-row"><span class="num-badge">8</span><span>MEDICAL INSURANCE</span></li>
+            <li class="item-row"><span class="num-badge">9</span><span>VEHICLE INSURANCE</span></li>
+          </ul>
+        </div>
+        <p style="margin: 12px 0 0; font-size: 0.82rem; color: #475569;">
+          <strong>Saral Baat:</strong> Investments ke saath-saath Insurance (Term, Medical, Vehicle) bhi zaroori hai taaki achanak aaye kharch se bachat ho.
+        </p>
+      </div>
+
+      <!-- Center Column: Asset Allocation Pie Chart -->
+      <div class="dash-panel dash-panel-dark">
+        <div>
+          <h3 class="panel-title">Asset Allocation (Sample %)</h3>
+          <div class="center-chart-wrap">
+            <svg viewBox="0 0 240 240" role="img" aria-label="Asset Allocation Chart">
+              <circle cx="120" cy="120" r="92" fill="none" stroke="#10b981" stroke-width="34"
+                stroke-dasharray="289 578" stroke-dashoffset="0" transform="rotate(-90 120 120)" />
+              <circle cx="120" cy="120" r="92" fill="none" stroke="#fbbf24" stroke-width="34"
+                stroke-dasharray="57.8 578" stroke-dashoffset="-289" transform="rotate(-90 120 120)" />
+              <circle cx="120" cy="120" r="92" fill="none" stroke="#a855f7" stroke-width="34"
+                stroke-dasharray="57.8 578" stroke-dashoffset="-346.8" transform="rotate(-90 120 120)" />
+              <circle cx="120" cy="120" r="92" fill="none" stroke="#3b82f6" stroke-width="34"
+                stroke-dasharray="57.8 578" stroke-dashoffset="-404.6" transform="rotate(-90 120 120)" />
+              <circle cx="120" cy="120" r="92" fill="none" stroke="#38bdf8" stroke-width="34"
+                stroke-dasharray="57.8 578" stroke-dashoffset="-462.4" transform="rotate(-90 120 120)" />
+              <circle cx="120" cy="120" r="92" fill="none" stroke="#f97316" stroke-width="34"
+                stroke-dasharray="57.8 578" stroke-dashoffset="-520.2" transform="rotate(-90 120 120)" />
+              <circle cx="120" cy="120" r="54" fill="#0f172a" />
+              <text x="120" y="114" fill="#fbbf24" font-size="11" font-weight="800" text-anchor="middle">ASSET MIX</text>
+              <text x="120" y="131" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">100% PLAN</text>
+            </svg>
+          </div>
+
+          <div class="alloc-legend">
+            <div class="leg-item"><span><span class="dot" style="background:#10b981;"></span>Sigma Six</span><strong>50%</strong></div>
+            <div class="leg-item"><span><span class="dot" style="background:#fbbf24;"></span>Gold &amp; Silver</span><strong>10%</strong></div>
+            <div class="leg-item"><span><span class="dot" style="background:#a855f7;"></span>Crypto</span><strong>10%</strong></div>
+            <div class="leg-item"><span><span class="dot" style="background:#3b82f6;"></span>ETF</span><strong>10%</strong></div>
+            <div class="leg-item"><span><span class="dot" style="background:#38bdf8;"></span>National Share</span><strong>10%</strong></div>
+            <div class="leg-item"><span><span class="dot" style="background:#f97316;"></span>Intl. Share</span><strong>10%</strong></div>
+          </div>
+        </div>
+        <p style="margin: 12px 0 0; font-size: 0.78rem; color: #cbd5e1; text-align: center;">
+          *Sample allocation visual—har vyakti ka ratio uske goal aur risk ke hisaab se alag hota hai.
+        </p>
+      </div>
+
+      <!-- Right Column: Financial Items & Goals (1-15) -->
+      <div class="dash-panel">
+        <div>
+          <h3 class="panel-title">Financial Items &amp; Goals (1–15)</h3>
+          <ul class="item-list">
+            <li class="item-row"><span class="num-badge num-badge-gold">1</span><span>CASH FLOW</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">2</span><span>BANK BALANCE</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">3</span><span>EMERGENCY FUND</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">4</span><span>INSURANCE</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">5</span><span>PORTFOLIO</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">6</span><span>CAR</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">7</span><span>GHAR</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">8</span><span>OFFICE</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">9</span><span>FARM HOUSE</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">10</span><span>NATIONAL TOUR</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">11</span><span>INTERNATIONAL TOUR</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">12</span><span>RESPONSIBILITY</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">13</span><span>WEALTH BUILDING</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">14</span><span>LEGACY</span></li>
+            <li class="item-row"><span class="num-badge num-badge-gold">15</span><span>RETAINMENT PLAN</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="section-head">
+      <h2>💡 Aasan Hindi Mein Samjhein</h2>
+      <span class="blue-pill">Saral Samjhaav</span>
+    </div>
+
+    <section class="cards-grid">
+      <div class="info-card">
+        <span class="card-tag">HISA 01 • INVESTMENTS</span>
+        <h3>Shares, ETF, Mutual Fund &amp; Crypto</h3>
+        <p>Ye sab alag-alag growth aur market options hain. Paisa ek jagah ke bajaye baant kar rakhne se utaar-chadhav ka asar kam hota hai.</p>
+      </div>
+
+      <div class="info-card">
+        <span class="card-tag">HISA 02 • SURAKSHA</span>
+        <h3>Emergency Fund &amp; Insurance</h3>
+        <p>Bank balance, emergency fund, aur term/medical/vehicle insurance achanak aane wali zarooraton mein aapke bachat ke paison ko bachate hain.</p>
+      </div>
+
+      <div class="info-card">
+        <span class="card-tag">HISA 03 • SAPNE &amp; GHAR</span>
+        <h3>Cash Flow, Ghar, Car &amp; Tours</h3>
+        <p>Sahi cash flow aur planning ke saath ghar, car, office, farm house, aur national/international tours jaise sapne step-by-step poore kiye ja sakte hain.</p>
+      </div>
+
+      <div class="info-card">
+        <span class="card-tag">HISA 04 • AAGE KI SOCH</span>
+        <h3>Responsibility, Legacy &amp; Retainment</h3>
+        <p>Parivar ki zimmedariyan nibhate hue wealth building, legacy (virasat/continuity), aur retainment plan par dhyan dene se aage ka safar surakshit rehta hai.</p>
+      </div>
+    </section>
+
+    <section class="bottom-cta">
+      <div>
+        <h3>Apna Portfolio &amp; Roadmap Aage Badhayein</h3>
+        <p>Step-by-step planning aur community updates ke liye Global Buziness se judein.</p>
+      </div>
+      <a href="contact.html" class="btn-gold">Contact &amp; Join Now →</a>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="retirement.html">Retirement</a>
+    </div>
+  </footer>
+
+</body>
+</html>
