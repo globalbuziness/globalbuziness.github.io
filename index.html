@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Global Buziness - Market Hub & Business Community</title>
+  <title>Global Buziness - Live Market Hub & Business Community</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Market Ticker Bar */
+    /* Top Live Stock Market Ticker */
     .ticker-wrap {
       width: 100%;
       overflow: hidden;
@@ -15,12 +15,15 @@
       border-bottom: 2px solid #2563eb;
       padding: 10px 0;
       white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
     }
     .ticker-track {
       display: inline-flex;
-      gap: 28px;
+      gap: 32px;
       padding-left: 100%;
-      animation: tickerScroll 28s linear infinite;
+      animation: tickerScroll 30s linear infinite;
     }
     .ticker-wrap:hover .ticker-track {
       animation-play-state: paused;
@@ -38,7 +41,92 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Top Grid: News + Today's Special Quote */
+    /* Hero Section with Community Photo */
+    .hero-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      margin: 22px 0;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+    .hero-showcase h1 {
+      color: #ffffff;
+      font-size: 1.9rem;
+      line-height: 1.25;
+      margin: 0 0 12px 0;
+    }
+    .hero-showcase p {
+      color: #e2e8f0;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-join-primary {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 13px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(251, 191, 36, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .btn-join-primary:hover { transform: translateY(-2px); }
+    .btn-join-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .hero-image-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .hero-image-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+    .hero-img-caption {
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* News + Today's Special Quote */
     .top-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -53,23 +141,39 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
     .quote-box {
-      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      background: linear-gradient(135deg, #1e293b, #0f172a);
       color: #ffffff;
-      border: none;
+      border: 1px solid #334155;
     }
     .quote-box p {
-      font-size: 1.05rem;
-      line-height: 1.6;
+      font-size: 1.06rem;
+      line-height: 1.65;
       font-style: italic;
       margin: 10px 0;
     }
 
     /* Market Cards Grid */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .live-pill {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
     .market-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
-      margin: 20px 0 30px 0;
+      margin: 16px 0 30px 0;
     }
     .market-card {
       background: #ffffff;
@@ -79,29 +183,41 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .market-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
     }
     .market-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
+      color: #1e293b;
     }
     .market-price {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: #0f172a;
+    }
+    .market-meta {
+      font-size: 0.83rem;
+      color: #475569;
     }
     .more-link {
       display: inline-block;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #2563eb;
       text-decoration: none;
+      margin-top: 4px;
     }
     .more-link:hover { text-decoration: underline; }
 
-    /* Unique Community Buttons */
+    /* Sigma & Business Community Unique Buttons */
     .community-section {
       background: #f8fafc;
       border: 1px solid #cbd5e1;
@@ -118,7 +234,7 @@
     .btn-sigma {
       background: linear-gradient(90deg, #1d4ed8, #4f46e5);
       color: #fff;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 999px;
       text-decoration: none;
       font-weight: 700;
@@ -127,7 +243,7 @@
     .btn-community {
       background: #0f172a;
       color: #f8fafc;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 10px;
       border: 2px solid #38bdf8;
       text-decoration: none;
@@ -136,32 +252,31 @@
     .btn-more {
       background: #ffffff;
       color: #0f172a;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 10px;
       border: 1px solid #94a3b8;
       text-decoration: none;
       font-weight: 700;
     }
 
-    /* Motivation + Ad + Subscription */
+    /* Motivation + Advertisement Space */
     .mid-banner {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
       margin: 28px 0;
-      align-items: center;
     }
     .motive-card {
       background: #eff6ff;
       border-left: 5px solid #2563eb;
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px;
     }
     .ad-box {
       background: #fffbeb;
       border: 2px dashed #f59e0b;
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px;
       text-align: center;
     }
     .ad-badge {
@@ -174,6 +289,8 @@
       border-radius: 6px;
       margin-bottom: 8px;
     }
+
+    /* Monthly Paid Subscription Box */
     .sub-box {
       background: linear-gradient(135deg, #065f46, #047857);
       color: #ffffff;
@@ -185,6 +302,7 @@
       align-items: center;
       gap: 16px;
       margin: 28px 0;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.2);
     }
     .btn-sub {
       background: #fbbf24;
@@ -198,16 +316,16 @@
 </head>
 <body>
 
-  <!-- Top Stock Market Ticker -->
-  <div class="ticker-wrap" aria-label="Market Ticker">
+  <!-- Top Live Stock Market Ticker (Google Sheet se auto-update hota hai) -->
+  <div class="ticker-wrap" aria-label="Live Market Ticker">
     <div class="ticker-track">
-      <span class="ticker-item"><strong>BTC</strong> $91,450 <span class="up">+2.15%</span></span>
-      <span class="ticker-item"><strong>GOLD (24K/10g)</strong> ₹77,850 <span class="up">+0.64%</span></span>
-      <span class="ticker-item"><strong>SILVER (1kg)</strong> ₹91,200 <span class="down">-0.35%</span></span>
-      <span class="ticker-item"><strong>SENSEX</strong> 81,420 <span class="up">+310 (+0.38%)</span></span>
-      <span class="ticker-item"><strong>NIFTY 50</strong> 24,680 <span class="up">+94 (+0.38%)</span></span>
-      <span class="ticker-item"><strong>DOW</strong> 44,190 <span class="down">-112 (-0.25%)</span></span>
-      <span class="ticker-item"><strong>NASDAQ</strong> 19,240 <span class="up">+148 (+0.78%)</span></span>
+      <span class="ticker-item"><strong>BTC</strong> ₹54,47,851 <span class="up">+1.85%</span></span>
+      <span class="ticker-item"><strong>GOLD (1g)</strong> ₹10,370 <span class="up">+0.62%</span></span>
+      <span class="ticker-item"><strong>SILVER (1g)</strong> ₹147.55 <span class="down">-0.30%</span></span>
+      <span class="ticker-item"><strong>SENSEX</strong> 83,339.26 <span class="up">+0.42%</span></span>
+      <span class="ticker-item"><strong>NIFTY</strong> 25,607.20 <span class="up">+0.38%</span></span>
+      <span class="ticker-item"><strong>DOW JONES</strong> 50,774.94 <span class="up">+0.25%</span></span>
+      <span class="ticker-item"><strong>NASDAQ</strong> 24,129.50 <span class="up">+0.74%</span></span>
     </div>
   </div>
 
@@ -230,71 +348,105 @@
 
   <div class="container">
 
+    <!-- Inspiring Community Hero Showcase -->
+    <section class="hero-showcase">
+      <div>
+        <span class="hero-badge">GROWING BUSINESS & WEALTH NETWORK</span>
+        <h1>Sahi Jankari, Disciplined Planning Aur Ek Mazboot Business Community</h1>
+        <p>
+          Global Buziness ke saath rozana ke live market updates, structured growth plans, aur ek aise network ka hissa banein jahan har member ek saath aage badhta hai.
+        </p>
+        <div class="hero-cta-row">
+          <a href="contact.html" class="btn-join-primary">🚀 Abhi Community Join Karein</a>
+          <a href="https://wa.me/919889883193?text=Namaste%20Global%20Buziness%2C%20mujhe%20community%20join%20karne%20ki%20jankari%20chahiye." target="_blank" class="btn-join-outline">📲 WhatsApp Par Baat Karein</a>
+        </div>
+      </div>
+
+      <div class="hero-image-card">
+        <img src="community-hero.jpg" alt="Global Buziness Community Members">
+        <div class="hero-img-caption">
+          <span>🤝 Trusted Community & Weekly Planning</span>
+          <span style="color: #fbbf24; font-weight: 700;">Join Today →</span>
+        </div>
+      </div>
+    </section>
+
     <!-- News Box & Today's Special Quote -->
     <section class="top-grid">
       <div class="info-box">
         <h3>📰 Aaj Ki Khas News & Updates</h3>
-        <ul style="margin-top: 12px; padding-left: 18px; line-height: 1.7;">
-          <li><strong>Market Pulse:</strong> Indian indices aur global equities mein mixed-to-positive sentiment dekha ja raha hai.</li>
-          <li><strong>Community Update:</strong> Naye weekly discussion aur planning sessions ke liye registration khula hai.</li>
-          <li><strong>Portfolio Tip:</strong> Har naye nivesh se pehle risk aur time horizon zaroor check karein.</li>
+        <ul style="margin-top: 12px; padding-left: 18px; line-height: 1.75;">
+          <li><strong>Live Market Desk:</strong> BTC, Gold (1g), Silver (1g), SENSEX, NIFTY, DOW aur NASDAQ ke rates seedha Google Sheet se updated hain.</li>
+          <li><strong>Sigma & Business Community:</strong> Naye members ke liye weekly orientation aur planning slots khule hain.</li>
+          <li><strong>Smart Habit:</strong> Emotion ke bajay discipline aur regular tracking se long-term wealth banti hai.</li>
         </ul>
-        <a href="education.html" class="more-link" style="margin-top: 10px;">Click for More Updates →</a>
+        <a href="education.html" class="more-link">Click for More Updates →</a>
       </div>
 
       <div class="info-box quote-box">
-        <span>✨ TODAY'S SPECIAL QUOTE</span>
-        <p>"Badi kamyabi chhote-chhote sahi kadmon ke rozana dohrane se banti hai—shor ke bajay discipline ko chunein."</p>
-        <small>— Global Buziness Daily Desk</small>
+        <span style="color: #38bdf8; font-weight: 700; font-size: 0.82rem;">✨ TODAY'S SPECIAL QUOTE</span>
+        <p>"Badi kamyabi chhote-chhote sahi kadmon ke rozana dohrane se banti hai—shor ke bajay discipline aur sahi community ko chunein."</p>
+        <small style="color: #cbd5e1;">— Global Buziness Daily Desk</small>
       </div>
     </section>
 
-    <!-- Today's Market Prices & Change -->
+    <!-- Today's Market Snapshot (Google Sheet Ticker Tab se live) -->
     <section>
-      <h2>📊 Today's Market Snapshot</h2>
+      <div class="section-head">
+        <h2>📊 Today's Market Snapshot</h2>
+        <span class="live-pill" id="sheet-status">● Google Sheet Connected</span>
+      </div>
+
       <div class="market-grid">
         <div class="market-card">
-          <div class="market-top"><span>BTC</span><span class="up">+2.15%</span></div>
-          <div class="market-price">$91,450</div>
+          <div class="market-top"><span>BTC</span><span class="up">+1.85%</span></div>
+          <div class="market-price">₹54,47,851</div>
+          <div class="market-meta">Loading live sheet data...</div>
           <a href="portfolio.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>GOLD</span><span class="up">+0.64%</span></div>
-          <div class="market-price">₹77,850 / 10g</div>
+          <div class="market-top"><span>GOLD (1g)</span><span class="up">+0.62%</span></div>
+          <div class="market-price">₹10,370</div>
+          <div class="market-meta">Loading live sheet data...</div>
           <a href="wealth.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>SILVER</span><span class="down">-0.35%</span></div>
-          <div class="market-price">₹91,200 / kg</div>
+          <div class="market-top"><span>SILVER (1g)</span><span class="down">-0.30%</span></div>
+          <div class="market-price">₹147.55</div>
+          <div class="market-meta">Loading live sheet data...</div>
           <a href="wealth.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>SENSEX</span><span class="up">+310 (+0.38%)</span></div>
-          <div class="market-price">81,420</div>
+          <div class="market-top"><span>SENSEX</span><span class="up">+0.42%</span></div>
+          <div class="market-price">83,339.26</div>
+          <div class="market-meta">Loading live sheet data...</div>
           <a href="income.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>NIFTY</span><span class="up">+94 (+0.38%)</span></div>
-          <div class="market-price">24,680</div>
+          <div class="market-top"><span>NIFTY</span><span class="up">+0.38%</span></div>
+          <div class="market-price">25,607.20</div>
+          <div class="market-meta">Loading live sheet data...</div>
           <a href="income.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>DOW</span><span class="down">-112 (-0.25%)</span></div>
-          <div class="market-price">44,190</div>
+          <div class="market-top"><span>DOW JONES</span><span class="up">+0.25%</span></div>
+          <div class="market-price">50,774.94</div>
+          <div class="market-meta">Loading live sheet data...</div>
           <a href="portfolio.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>NASDAQ</span><span class="up">+148 (+0.78%)</span></div>
-          <div class="market-price">19,240</div>
+          <div class="market-top"><span>NASDAQ</span><span class="up">+0.74%</span></div>
+          <div class="market-price">24,129.50</div>
+          <div class="market-meta">Loading live sheet data...</div>
           <a href="portfolio.html" class="more-link">Click for More →</a>
         </div>
       </div>
     </section>
 
-    <!-- Sigma & Business Community Buttons -->
+    <!-- Sigma & Business Community Unique Buttons -->
     <section class="community-section">
       <h2>⚡ Sigma & Business Community</h2>
-      <p>Community updates, structured plans, aur member activities se seedha judein:</p>
+      <p>Community updates, structured weekly plans, aur member activities se seedha judein:</p>
       <div class="unique-btn-group">
         <a href="contact.html" class="btn-sigma">🚀 Sigma Hub — Click for More</a>
         <a href="income.html" class="btn-community">🤝 Business Community Plans</a>
@@ -302,12 +454,12 @@
       </div>
     </section>
 
-    <!-- Motivation Visual & Advertisement Space -->
+    <!-- Motivation & Advertisement Space -->
     <section class="mid-banner">
       <div class="motive-card">
         <h3>🔥 Daily Motivation</h3>
-        <p style="margin: 8px 0 12px 0;">
-          "Aaj ka ek samajhdar faisla aane wale saalon ki azaadi tai kar sakta hai."
+        <p style="margin: 10px 0 14px 0; line-height: 1.6;">
+          "Aaj ka ek samajhdar faisla aur sahi team ka saath aane wale saalon ki azaadi tai kar sakta hai."
         </p>
         <a href="retirement.html" class="more-link">Long-Term Vision Dekhein →</a>
       </div>
@@ -350,6 +502,70 @@
       <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
     </div>
   </footer>
+
+  <!-- Google Sheet Live Ticker & Snapshot Script -->
+  <script>
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
+
+    function isNegative(val) {
+      return String(val || "").trim().startsWith("-");
+    }
+
+    function renderMarketData(items) {
+      if (!Array.isArray(items) || items.length === 0) return;
+
+      const tickerTrack = document.querySelector(".ticker-track");
+      const marketGrid = document.querySelector(".market-grid");
+      const statusBadge = document.getElementById("sheet-status");
+
+      if (statusBadge) {
+        statusBadge.textContent = "● Live from Google Sheet";
+      }
+
+      if (tickerTrack) {
+        const tickerHtml = items.map(item => {
+          const pctText = item.pct || item.change || "";
+          const cls = isNegative(pctText) || isNegative(item.change) ? "down" : "up";
+          const sign = (!isNegative(pctText) && !String(pctText).startsWith("+") && pctText !== "" && pctText !== "0.00%") ? "+" : "";
+          const changePart = item.change ? `${item.change} (${sign}${pctText})` : `${sign}${pctText}`;
+          return `<span class="ticker-item"><strong>${item.asset}</strong> ${item.price} <span class="${cls}">${changePart}</span></span>`;
+        }).join("");
+        tickerTrack.innerHTML = tickerHtml + tickerHtml;
+      }
+
+      if (marketGrid) {
+        marketGrid.innerHTML = items.map(item => {
+          const pctText = item.pct || item.change || "0.00%";
+          const cls = isNegative(pctText) || isNegative(item.change) ? "down" : "up";
+          const sign = (!isNegative(pctText) && !String(pctText).startsWith("+") && pctText !== "0.00%") ? "+" : "";
+          const metaLine = (item.change || item.prevPrice)
+            ? `Change: <strong class="${cls}">${item.change || "-"}</strong> | Prev: ${item.prevPrice || "-"}`
+            : `Status: <strong>${item.value || "Active"}</strong>`;
+
+          return `
+            <div class="market-card">
+              <div class="market-top">
+                <span>${item.asset}</span>
+                <span class="${cls}">${sign}${pctText}</span>
+              </div>
+              <div class="market-price">${item.price}</div>
+              <div class="market-meta">${metaLine}</div>
+              <a href="portfolio.html" class="more-link">Click for More →</a>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    fetch(SHEET_API_URL)
+      .then(res => res.json())
+      .then(result => {
+        if (result && result.status === "success" && Array.isArray(result.data)) {
+          renderMarketData(result.data);
+        }
+      })
+      .catch(() => {});
+  </script>
 
 </body>
 </html>
