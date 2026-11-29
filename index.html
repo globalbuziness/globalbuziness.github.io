@@ -565,7 +565,84 @@
         }
       })
       .catch(() => {});
-  </script>
+  <script>
+  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
+
+  function isNegative(val) {
+    return String(val || "").trim().startsWith("-");
+  }
+
+  function renderMarketData(items) {
+    if (!Array.isArray(items) || items.length === 0) return;
+
+    const tickerTrack = document.querySelector(".ticker-track");
+    const marketGrid = document.querySelector(".market-grid");
+    const statusBadge = document.getElementById("sheet-status");
+
+    if (statusBadge) {
+      statusBadge.textContent = "● Live from Google Sheet";
+    }
+
+    if (tickerTrack) {
+      const tickerHtml = items.map(item => {
+        const pctText = item.pct || item.change || "";
+        const cls = isNegative(pctText) || isNegative(item.change) ? "down" : "up";
+        const sign = (!isNegative(pctText) && !String(pctText).startsWith("+") && pctText !== "" && pctText !== "0.00%") ? "+" : "";
+        const changePart = item.change ? `${item.change} (${sign}${pctText})` : `${sign}${pctText}`;
+        return `<span class="ticker-item"><strong>${item.asset}</strong> ${item.price} <span class="${cls}">${changePart}</span></span>`;
+      }).join("");
+      tickerTrack.innerHTML = tickerHtml + tickerHtml;
+    }
+
+    if (marketGrid) {
+      marketGrid.innerHTML = items.map(item => {
+        const pctText = item.pct || item.change || "0.00%";
+        const cls = isNegative(pctText) || isNegative(item.change) ? "down" : "up";
+        const sign = (!isNegative(pctText) && !String(pctText).startsWith("+") && pctText !== "0.00%") ? "+" : "";
+        const metaLine = (item.change || item.prevPrice)
+          ? `Change: <strong class="${cls}">${item.change || "-"}</strong> | Prev: ${item.prevPrice || "-"}`
+          : `Status: <strong>${item.value || "Active"}</strong>`;
+
+        return `
+          <div class="market-card">
+            <div class="market-top">
+              <span>${item.asset}</span>
+              <span class="${cls}">${sign}${pctText}</span>
+            </div>
+            <div class="market-price">${item.price}</div>
+            <div class="market-meta">${metaLine}</div>
+            <a href="portfolio.html" class="more-link">Click for More →</a>
+          </div>
+        `;
+      }).join("");
+    }
+  }
+
+  function renderDailyContent(news, quote) {
+    const newsList = document.querySelector(".info-box ul");
+    if (newsList && Array.isArray(news) && news.length > 0) {
+      newsList.innerHTML = news.map(point => `<li>${point}</li>`).join("");
+    }
+
+    const quoteText = document.querySelector(".quote-box p");
+    const quoteAuthor = document.querySelector(".quote-box small");
+    if (quote && quote.quote && quoteText) {
+      quoteText.textContent = `"${quote.quote}"`;
+    }
+    if (quote && quote.author && quoteAuthor) {
+      quoteAuthor.textContent = quote.author;
+    }
+  }
+
+  fetch(SHEET_API_URL)
+    .then(res => res.json())
+    .then(result => {
+      if (!result || result.status !== "success") return;
+      renderMarketData(result.data);
+      renderDailyContent(result.news, result.quote);
+    })
+    .catch(() => {});
+</script>
 
 </body>
 </html>
