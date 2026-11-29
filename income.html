@@ -1,112 +1,228 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Income Plans (Daily, Weekly, Monthly) - Global Buziness</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6 Income Streams | Global Business (6 • 6 • 6)</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --card: #151820;
+      --gold: #d4af37;
+      --gold-light: #f3d06b;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 32px 18px 64px; }
+    .nav {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
+      align-items: center; margin-bottom: 28px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      text-decoration: none; color: var(--text); background: var(--card);
+      border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; transition: 0.2s;
+    }
+    .btn:hover, .btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .hero h1 { margin: 8px 0 8px; font-size: 32px; color: var(--gold-light); }
+    .hero p { margin: 0 0 28px; color: var(--muted); max-width: 780px; }
+    h2 { font-size: 22px; margin: 38px 0 16px; color: var(--gold-light); }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .point-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .num {
+      display: inline-block; font-size: 12px; font-weight: 800;
+      color: var(--gold-light); background: rgba(212, 175, 55, 0.14);
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .point-card h3 { margin: 0 0 8px; font-size: 19px; color: #ffffff; }
+    .point-card p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #e5e7eb;
+    }
+    .detail-list li { margin-bottom: 6px; }
+    .detail-list li:last-child { margin-bottom: 0; }
+    .table-wrap {
+      overflow-x: auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px; margin-top: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td {
+      text-align: left; padding: 13px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 14px;
+    }
+    th { background: rgba(212, 175, 55, 0.12); color: var(--gold-light); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    @media (max-width: 900px) { .grid-6 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .grid-6 { grid-template-columns: 1fr; } .hero h1 { font-size: 25px; } }
+  </style>
 </head>
 <body>
-
-  <header>
-    <div class="navbar">
-      <a href="index.html" class="logo">Global<span>Buziness</span></a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="income.html" class="active">Income</a>
-        <a href="wealth.html">Wealth</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="education.html">Education</a>
-        <a href="retirement.html">Retirement</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
   <div class="container">
-    <section class="hero">
-      <h1>Daily, Weekly & Monthly Income Frameworks</h1>
-      <p>Apne cashflow aur zaroorat ke hisab se sahi income cycle chunein aur niyamit aamdani ka system banayein.</p>
-    </section>
+    <div class="nav">
+      <strong>GLOBAL BUSINESS • 6 INCOME STREAMS</strong>
+      <div class="nav-links">
+        <a href="index.html" class="btn">Home</a>
+        <a href="income.html" class="btn active">Income</a>
+        <a href="wealth.html" class="btn">Wealth</a>
+        <a href="retirement.html" class="btn">Retirement</a>
+      </div>
+    </div>
 
-    <h2 class="section-title">Income Models</h2>
-    <p class="section-subtitle">Teeno income cycles ki mukhya visheshtayein aur kaam karne ka tareeka:</p>
+    <div class="hero">
+      <h1>Global Income — 6 Income Streams</h1>
+      <p>Global Financial Freedom framework ke tahat 6 distinct income streams jo strong core momentum, smart systems, active business growth, aur long-term compounding ko support karte hain.</p>
+    </div>
 
-    <div class="grid">
-      <div class="card">
-        <span class="badge">Cycle 1</span>
-        <h3>Daily Income</h3>
-        <p>Rozana ke kharch aur chhote targets ko turant manage karne ke liye daily cashflow model.</p>
-        <ul>
-          <li>Rozana earning aur tracking</li>
-          <li>Daily liquidity aur cash control</li>
-          <li>Short-cycle discipline</li>
+    <div class="grid-6">
+      <div class="point-card">
+        <div>
+          <span class="num">STREAM 01</span>
+          <h3>Golden Income</h3>
+          <p>High-impact flagship earning stream jo initial momentum aur core cashflow ka base banati hai.</p>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Focused effort aur high-value core opportunities se clear return deta hai.</li>
+          <li><strong>Role:</strong> Baaki income streams ko fund aur support karne ki primary line.</li>
+          <li><strong>Focus:</strong> Execution quality, clear targets, aur consistent conversion.</li>
         </ul>
       </div>
 
-      <div class="card">
-        <span class="badge">Cycle 2</span>
-        <h3>Weekly Income</h3>
-        <p>Haftawar payout aur Systematic Weekly Buying / accumulation ke zariye steady growth.</p>
-        <ul>
-          <li>Har hafte niyamit bachat/nivesh</li>
-          <li>Weekly performance review</li>
-          <li>Market उतार-चढ़ाव se suraksha</li>
+      <div class="point-card">
+        <div>
+          <span class="num">STREAM 02</span>
+          <h3>Smart Income</h3>
+          <p>System-driven aur efficiency-led earning jo kam manual friction ke saath repeatable result deti hai.</p>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Smart tools, digital workflows, templates, aur structured rules se output optimize karta hai.</li>
+          <li><strong>Role:</strong> Har kaam zero se karne ke bajaye leverage aur speed badhata hai.</li>
+          <li><strong>Focus:</strong> Automation, SOPs/systems, aur repeatable execution.</li>
         </ul>
       </div>
 
-      <div class="card">
-        <span class="badge">Cycle 3</span>
-        <h3>Monthly Income</h3>
-        <p>Mahine ki fixed zarooraton aur passive cashflow ke liye predictable monthly structure.</p>
-        <ul>
-          <li>Regular monthly cashflow</li>
-          <li>Ghar aur EMI planning mein madad</li>
-          <li>Surplus ko wealth mein badalna</li>
+      <div class="point-card">
+        <div>
+          <span class="num">STREAM 03</span>
+          <h3>Business Income</h3>
+          <p>Active enterprise, community initiatives, services, ya commercial operations se aane wali operational income.</p>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Value delivery, client onboarding, community expansion, aur team coordination se generate hoti hai.</li>
+          <li><strong>Role:</strong> Active growth engine jo scale hone par revenue aur reach badhata hai.</li>
+          <li><strong>Focus:</strong> Member/client value, cashflow discipline, aur scalable operations.</li>
+        </ul>
+      </div>
+
+      <div class="point-card">
+        <div>
+          <span class="num">STREAM 04</span>
+          <h3>Portfolio Income</h3>
+          <p>Financial assets aur market allocations se milne wale returns jo paisa ko kaam par lagate hain.</p>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Equities, indices, bullion, digital assets, ya diversified instruments mein structured allocation se return banata hai.</li>
+          <li><strong>Role:</strong> Growth ko active kaam ke hours se aage le jaata hai.</li>
+          <li><strong>Focus:</strong> Diversification, risk management, aur compounding.</li>
+        </ul>
+      </div>
+
+      <div class="point-card">
+        <div>
+          <span class="num">STREAM 05</span>
+          <h3>Rental Income</h3>
+          <p>Property, commercial space, equipment, ya productive physical assets ko lease/rent par dene se aane wali periodic cashflow.</p>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Asset ownership ya structured rights ke badle regular/periodic rent inflow create karta hai.</li>
+          <li><strong>Role:</strong> Predictable cashflow deta hai jo monthly expenses aur stability ko sahara deta hai.</li>
+          <li><strong>Focus:</strong> Asset quality, utilization, aur yield vs. maintenance balance.</li>
+        </ul>
+      </div>
+
+      <div class="point-card">
+        <div>
+          <span class="num">STREAM 06</span>
+          <h3>Royalty Income</h3>
+          <p>Ek baar banaye gaye system, IP, content, brand, ya foundational asset se milne wale ongoing/recurring rewards.</p>
+        </div>
+        <ul class="detail-list">
+          <li><strong>Kaise Kaam Karta Hai:</strong> Jab koi system, asset, ya framework repeat use ya ongoing expansion mein aata hai, to continuous value/royalty deta hai.</li>
+          <li><strong>Role:</strong> Long-term leverage aur continuity deta hai jahan past foundational work aage bhi kaam aata hai.</li>
+          <li><strong>Focus:</strong> Quality asset creation, clear rules, aur durability.</li>
         </ul>
       </div>
     </div>
 
-    <div class="table-wrapper">
+    <h2>6 Income Streams Comparison Table</h2>
+    <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Income Type</th>
-            <th>Payout / Review Cycle</th>
-            <th>Kiske Liye Best Hai</th>
+            <th>#</th>
+            <th>Income Stream</th>
+            <th>Nature of Effort</th>
+            <th>Cashflow Pattern</th>
+            <th>Primary Strength</th>
           </tr>
         </thead>
         <tbody>
+          <tr><td>1</td><td><strong>Golden</strong></td><td>High-focus core execution</td><td>Milestone / Core inflow</td><td>Strong starting &amp; flagship momentum</td></tr>
+          <tr><td>2</td><td><strong>Smart</strong></td><td>System &amp; process driven</td><td>Repeatable / Efficient</td><td>Time &amp; effort leverage</td></tr>
+          <tr><td>3</td><td><strong>Business</strong></td><td>Active operations &amp; growth</td><td>Ongoing / Scalable</td><td>Revenue expansion &amp; network scale</td></tr>
+          <tr><td>4</td><td><strong>Portfolio</strong></td><td>Capital &amp; allocation driven</td><td>Periodic / Growth-linked</td><td>Compounding &amp; diversification</td></tr>
+          <tr><td>5</td><td><strong>Rental</strong></td><td>Asset-backed leasing</td><td>Regular / Periodic</td><td>Predictable cashflow support</td></tr>
+          <tr><td>6</td><td><strong>Royalty</strong></td><td>Foundational / IP / System</td><td>Recurring / Long-tail</td><td>Sustained long-term leverage</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>6 Earning Cycles Breakdown</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td><strong>Daily Income</strong></td>
-            <td>Har Din (24 Hours)</td>
-            <td>Daily cashflow aur active traders/earners</td>
+            <th>#</th>
+            <th>Earning Cycle</th>
+            <th>Primary Role in Cashflow</th>
+            <th>Recommended Tracking</th>
           </tr>
-          <tr>
-            <td><strong>Weekly Income</strong></td>
-            <td>Har Hafte (7 Days)</td>
-            <td>Systematic weekly accumulation aur regular growth</td>
-          </tr>
-          <tr>
-            <td><strong>Monthly Income</strong></td>
-            <td>Har Mahine (30 Days)</td>
-            <td>Passive income aur stable family budgeting</td>
-          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Daily</strong></td><td>Immediate liquidity &amp; daily discipline</td><td>Daily cashflow &amp; activity log</td></tr>
+          <tr><td>2</td><td><strong>Weekly</strong></td><td>Short-term targets &amp; consistent momentum</td><td>Weekly review &amp; pool/payout check</td></tr>
+          <tr><td>3</td><td><strong>Monthly</strong></td><td>Core expense cover &amp; monthly surplus</td><td>Monthly income vs. budget sheet</td></tr>
+          <tr><td>4</td><td><strong>Quarterly</strong></td><td>Milestone review &amp; tactical rebalancing</td><td>90-day performance &amp; allocation</td></tr>
+          <tr><td>5</td><td><strong>Half-Yearly</strong></td><td>Mid-year expansion &amp; reserve boost</td><td>6-month growth &amp; risk audit</td></tr>
+          <tr><td>6</td><td><strong>Yearly</strong></td><td>Annual compounding &amp; long-term scaling</td><td>Annual net-worth &amp; goal audit</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-
-  <footer>
-    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
-    <div class="social-links">
-      <a href="https://wa.me/91XXXXXXXXXX" target="_blank">WhatsApp</a>
-      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
-      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
-      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
-    </div>
-  </footer>
-
 </body>
 </html>
