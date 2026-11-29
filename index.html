@@ -140,6 +140,25 @@
       padding: 20px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
+    .info-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .news-sync-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .news-sync-tag.synced {
+      background: #dcfce7;
+      color: #166534;
+    }
     .live-desk-line {
       font-size: 0.9rem;
       color: #1e3a8a;
@@ -328,13 +347,13 @@
   <!-- Top Live Stock Market Ticker (Google Sheet se auto-update hota hai) -->
   <div class="ticker-wrap" aria-label="Live Market Ticker">
     <div class="ticker-track">
-      <span class="ticker-item"><strong>BTC</strong> ₹54,47,851 <span class="up">+1.85%</span></span>
-      <span class="ticker-item"><strong>GOLD (1g)</strong> ₹10,370 <span class="up">+0.62%</span></span>
-      <span class="ticker-item"><strong>SILVER (1g)</strong> ₹147.55 <span class="down">-0.30%</span></span>
-      <span class="ticker-item"><strong>SENSEX</strong> 83,339.26 <span class="up">+0.42%</span></span>
-      <span class="ticker-item"><strong>NIFTY</strong> 25,607.20 <span class="up">+0.38%</span></span>
-      <span class="ticker-item"><strong>DOW JONES</strong> 50,774.94 <span class="up">+0.25%</span></span>
-      <span class="ticker-item"><strong>NASDAQ</strong> 24,129.50 <span class="up">+0.74%</span></span>
+      <span class="ticker-item"><strong>BTC</strong> ₹55,54,567.28 <span class="up">0.00%</span></span>
+      <span class="ticker-item"><strong>GOLD</strong> ₹10,370 <span class="up">+2.71%</span></span>
+      <span class="ticker-item"><strong>SILVER</strong> ₹147.55 <span class="up">+4.29%</span></span>
+      <span class="ticker-item"><strong>SENSEX</strong> 83,339.26 <span class="down">-1.17%</span></span>
+      <span class="ticker-item"><strong>NIFTY</strong> 25,607.20 <span class="down">-1.07%</span></span>
+      <span class="ticker-item"><strong>DOW JONES</strong> 50,774.94 <span class="up">+1.18%</span></span>
+      <span class="ticker-item"><strong>NASDAQ</strong> 24,129.50 <span class="up">+2.31%</span></span>
     </div>
   </div>
 
@@ -383,13 +402,17 @@
     <!-- News Box & Today's Special Quote -->
     <section class="top-grid">
       <div class="info-box">
-        <h3>📰 Aaj Ki Khas News & Updates</h3>
-        <div class="live-desk-line" id="live-market-desk">
-          <strong>Live Market Desk:</strong> BTC, Gold (1g), Silver (1g), SENSEX, NIFTY, DOW aur NASDAQ ke rates Google Sheet se sync ho rahe hain...
+        <div class="info-header">
+          <h3>📰 Aaj Ki Khas News & Updates</h3>
+          <span class="news-sync-tag" id="news-sync-status">Checking Sheet...</span>
         </div>
-        <ul style="margin-top: 10px; padding-left: 18px; line-height: 1.75;">
-          <li><strong>Sigma & Business Community:</strong> Naye members ke liye weekly orientation aur planning slots khule hain.</li>
-          <li><strong>Smart Habit:</strong> Emotion ke bajay discipline aur regular tracking se long-term wealth banti hai.</li>
+        <div class="live-desk-line" id="live-market-desk">
+          <strong>Live Market Desk:</strong> BTC, Gold, Silver, SENSEX, NIFTY, DOW aur NASDAQ ke rates Google Sheet se sync ho rahe hain...
+        </div>
+        <ul id="daily-news-list" style="margin-top: 10px; padding-left: 18px; line-height: 1.75;">
+          <li><strong>Market Watch:</strong> Pichle session mein Sensex 83,339.26 aur Nifty 25,607.20 ke aas-paas rahe; naye week ke triggers par nazar.</li>
+          <li><strong>Gold & Silver:</strong> Precious metals mein utar-chadhav ke beech long-term allocation aur risk management par dhyan.</li>
+          <li><strong>Community Update:</strong> Sigma &amp; Business Community ke naye weekly sessions aur member registration active hain.</li>
         </ul>
         <a href="education.html" class="more-link">Click for More Updates →</a>
       </div>
@@ -410,43 +433,43 @@
 
       <div class="market-grid">
         <div class="market-card">
-          <div class="market-top"><span>BTC</span><span class="up">+1.85%</span></div>
-          <div class="market-price">₹54,47,851</div>
+          <div class="market-top"><span>BTC</span><span class="up">0.00%</span></div>
+          <div class="market-price">₹55,54,567.28</div>
           <div class="market-meta">Loading live sheet data...</div>
           <a href="portfolio.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>GOLD (1g)</span><span class="up">+0.62%</span></div>
+          <div class="market-top"><span>GOLD</span><span class="up">+2.71%</span></div>
           <div class="market-price">₹10,370</div>
           <div class="market-meta">Loading live sheet data...</div>
           <a href="wealth.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>SILVER (1g)</span><span class="down">-0.30%</span></div>
+          <div class="market-top"><span>SILVER</span><span class="up">+4.29%</span></div>
           <div class="market-price">₹147.55</div>
           <div class="market-meta">Loading live sheet data...</div>
           <a href="wealth.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>SENSEX</span><span class="up">+0.42%</span></div>
+          <div class="market-top"><span>SENSEX</span><span class="down">-1.17%</span></div>
           <div class="market-price">83,339.26</div>
           <div class="market-meta">Loading live sheet data...</div>
           <a href="income.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>NIFTY</span><span class="up">+0.38%</span></div>
+          <div class="market-top"><span>NIFTY</span><span class="down">-1.07%</span></div>
           <div class="market-price">25,607.20</div>
           <div class="market-meta">Loading live sheet data...</div>
           <a href="income.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>DOW JONES</span><span class="up">+0.25%</span></div>
+          <div class="market-top"><span>DOW JONES</span><span class="up">+1.18%</span></div>
           <div class="market-price">50,774.94</div>
           <div class="market-meta">Loading live sheet data...</div>
           <a href="portfolio.html" class="more-link">Click for More →</a>
         </div>
         <div class="market-card">
-          <div class="market-top"><span>NASDAQ</span><span class="up">+0.74%</span></div>
+          <div class="market-top"><span>NASDAQ</span><span class="up">+2.31%</span></div>
           <div class="market-price">24,129.50</div>
           <div class="market-meta">Loading live sheet data...</div>
           <a href="portfolio.html" class="more-link">Click for More →</a>
@@ -517,9 +540,64 @@
   <!-- Google Sheet Live Ticker, Snapshot, News & Quote Script -->
   <script>
     const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
+    const syncController = new AbortController();
 
-    function isNegative(val) {
-      return String(val || "").trim().startsWith("-");
+    window.addEventListener("pagehide", () => {
+      syncController.abort();
+    });
+
+    function normalizeAssetName(asset) {
+      const clean = String(asset || "").trim();
+      const upper = clean.toUpperCase();
+      if (upper === "SANSEX") return "SENSEX";
+      if (upper === "DOW ZONE") return "DOW JONES";
+      return clean;
+    }
+
+    function formatPct(rawPct) {
+      const cleaned = String(rawPct ?? "").replace("%", "").trim();
+      if (!cleaned) return "";
+      const num = Number(cleaned);
+      if (Number.isNaN(num)) return cleaned;
+      const fixed = num.toFixed(2);
+      return num > 0 ? `+${fixed}%` : `${fixed}%`;
+    }
+
+    function isNegativeValue(val) {
+      const cleaned = String(val ?? "").replace("%", "").trim();
+      const num = Number(cleaned);
+      if (!Number.isNaN(num)) return num < 0;
+      return cleaned.startsWith("-");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatNewsItem(point) {
+      if (typeof point === "string") {
+        const trimmed = point.trim();
+        const colonIdx = trimmed.indexOf(":");
+        if (colonIdx > 0 && colonIdx < 35) {
+          const head = trimmed.slice(0, colonIdx).trim();
+          const rest = trimmed.slice(colonIdx + 1).trim();
+          return `<strong>${escapeHtml(head)}:</strong> ${escapeHtml(rest)}`;
+        }
+        return escapeHtml(trimmed);
+      }
+      if (point && typeof point === "object") {
+        const title = point.title || point.heading || point.topic || "";
+        const body = point.text || point.news || point.description || point.detail || "";
+        if (title && body) {
+          return `<strong>${escapeHtml(title)}:</strong> ${escapeHtml(body)}`;
+        }
+        return escapeHtml(title || body || "");
+      }
+      return "";
     }
 
     function renderMarketData(items) {
@@ -535,39 +613,40 @@
       }
 
       if (deskEl) {
-        const summary = items
-          .map(item => `${item.asset}: ${item.price} (${item.pct || item.change || "0%"})`)
-          .join(" | ");
-        deskEl.innerHTML = `<strong>Live Market Desk (Sheet Live):</strong> ${summary}`;
+        const summary = items.map(item => {
+          const name = normalizeAssetName(item.asset);
+          const pctFormatted = formatPct(item.pct) || formatPct(item.change) || "0.00%";
+          return `${name}: ${item.price} (${pctFormatted})`;
+        }).join(" | ");
+        deskEl.innerHTML = `<strong>Live Market Desk (Sheet Live):</strong> ${escapeHtml(summary)}`;
       }
 
       if (tickerTrack) {
         const tickerHtml = items.map(item => {
-          const pctText = item.pct || item.change || "";
-          const cls = isNegative(pctText) || isNegative(item.change) ? "down" : "up";
-          const sign = (!isNegative(pctText) && !String(pctText).startsWith("+") && pctText !== "" && pctText !== "0.00%") ? "+" : "";
-          const changePart = item.change ? `${item.change} (${sign}${pctText})` : `${sign}${pctText}`;
-          return `<span class="ticker-item"><strong>${item.asset}</strong> ${item.price} <span class="${cls}">${changePart}</span></span>`;
+          const name = normalizeAssetName(item.asset);
+          const pctFormatted = formatPct(item.pct) || formatPct(item.change) || "0.00%";
+          const cls = (isNegativeValue(item.pct) || isNegativeValue(item.change)) ? "down" : "up";
+          return `<span class="ticker-item"><strong>${escapeHtml(name)}</strong> ${escapeHtml(item.price)} <span class="${cls}">${escapeHtml(pctFormatted)}</span></span>`;
         }).join("");
         tickerTrack.innerHTML = tickerHtml + tickerHtml;
       }
 
       if (marketGrid) {
         marketGrid.innerHTML = items.map(item => {
-          const pctText = item.pct || item.change || "0.00%";
-          const cls = isNegative(pctText) || isNegative(item.change) ? "down" : "up";
-          const sign = (!isNegative(pctText) && !String(pctText).startsWith("+") && pctText !== "0.00%") ? "+" : "";
+          const name = normalizeAssetName(item.asset);
+          const pctFormatted = formatPct(item.pct) || formatPct(item.change) || "0.00%";
+          const cls = (isNegativeValue(item.pct) || isNegativeValue(item.change)) ? "down" : "up";
           const metaLine = (item.change || item.prevPrice)
-            ? `Change: <strong class="${cls}">${item.change || "-"}</strong> | Prev: ${item.prevPrice || "-"}`
-            : `Status: <strong>${item.value || "Active"}</strong>`;
+            ? `Change: <strong class="${cls}">${escapeHtml(item.change || "-")}</strong> | Prev: ${escapeHtml(item.prevPrice || "-")}`
+            : `Status: <strong>${escapeHtml(item.value || "Active")}</strong>`;
 
           return `
             <div class="market-card">
               <div class="market-top">
-                <span>${item.asset}</span>
-                <span class="${cls}">${sign}${pctText}</span>
+                <span>${escapeHtml(name)}</span>
+                <span class="${cls}">${escapeHtml(pctFormatted)}</span>
               </div>
-              <div class="market-price">${item.price}</div>
+              <div class="market-price">${escapeHtml(item.price)}</div>
               <div class="market-meta">${metaLine}</div>
               <a href="portfolio.html" class="more-link">Click for More →</a>
             </div>
@@ -577,9 +656,24 @@
     }
 
     function renderDailyContent(news, quote) {
-      const newsList = document.querySelector(".info-box ul");
-      if (newsList && Array.isArray(news) && news.length > 0) {
-        newsList.innerHTML = news.map(point => `<li>${point}</li>`).join("");
+      const newsList = document.getElementById("daily-news-list");
+      const newsStatus = document.getElementById("news-sync-status");
+
+      let normalizedNews = [];
+      if (Array.isArray(news)) {
+        normalizedNews = news.map(formatNewsItem).filter(Boolean);
+      } else if (typeof news === "string" && news.trim()) {
+        normalizedNews = news.split(/\r?\n|\s*\|\s*/).map(formatNewsItem).filter(Boolean);
+      }
+
+      if (newsList && normalizedNews.length > 0) {
+        newsList.innerHTML = normalizedNews.map(itemHtml => `<li>${itemHtml}</li>`).join("");
+        if (newsStatus) {
+          newsStatus.textContent = "● News Updated";
+          newsStatus.classList.add("synced");
+        }
+      } else if (newsStatus) {
+        newsStatus.textContent = "Default News";
       }
 
       const quoteText = document.querySelector(".quote-box p");
@@ -588,18 +682,46 @@
         quoteText.textContent = `"${quote.quote}"`;
       }
       if (quote && quote.author && quoteAuthor) {
-        quoteAuthor.textContent = quote.author;
+        quoteAuthor.textContent = `— ${quote.author}`;
       }
     }
 
-    fetch(SHEET_API_URL)
-      .then(res => res.json())
-      .then(result => {
-        if (!result || result.status !== "success") return;
+    async function syncSheetHub() {
+      const newsStatus = document.getElementById("news-sync-status");
+      const sheetStatus = document.getElementById("sheet-status");
+      const cacheBusterUrl = `${SHEET_API_URL}${SHEET_API_URL.includes("?") ? "&" : "?"}_t=${Date.now()}`;
+
+      try {
+        const res = await fetch(cacheBusterUrl, {
+          method: "GET",
+          cache: "no-store",
+          signal: syncController.signal
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const result = await res.json();
+        console.log("Sheet API Response:", result);
+
+        if (!result || result.status !== "success") {
+          throw new Error("API status is not success");
+        }
+
         renderMarketData(result.data);
         renderDailyContent(result.news, result.quote);
-      })
-      .catch(() => {});
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        console.error("Failed to sync from Google Sheet:", err);
+        if (sheetStatus) {
+          sheetStatus.textContent = "● Fallback / Check Sheet";
+        }
+        if (newsStatus) {
+          newsStatus.textContent = "Fallback News";
+        }
+      }
+    }
+
+    syncSheetHub();
   </script>
 
 </body>
