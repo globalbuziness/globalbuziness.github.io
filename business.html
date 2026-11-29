@@ -3,169 +3,421 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sigma Business Community - 80 हफ्ते का पूल प्लान | Global Buziness</title>
+  <title>Sigma Business Community — 80 हफ्ते का पूल प्लान | Global Buziness</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .bc-hero {
+    :root {
+      --bg-obsidian: #070b14;
+      --bg-surface: #ffffff;
+      --bg-soft: #f8fafc;
+      --gold: #f5b921;
+      --gold-bright: #ffd454;
+      --emerald: #10b981;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+    }
+
+    body {
+      background: var(--bg-soft);
+      color: var(--text-dark);
+      margin: 0;
+    }
+
+    /* Unique Signature Hero */
+    .bc-unique-hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(245, 185, 33, 0.22), transparent 42%),
+        radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.16), transparent 45%),
+        linear-gradient(135deg, #060a13 0%, #0f1c36 55%, #162447 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 34px 28px;
+      margin: 24px 0;
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      box-shadow: 0 20px 45px rgba(7, 11, 20, 0.22);
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
+      gap: 28px;
       align-items: center;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 28px;
-      margin: 24px 0;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
     }
-    .bc-badge {
-      display: inline-block;
-      background: rgba(251, 191, 36, 0.18);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      padding: 5px 12px;
+
+    .bc-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 185, 33, 0.14);
+      border: 1px solid rgba(245, 185, 33, 0.45);
+      color: var(--gold-bright);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
     }
-    .bc-hero h1 {
+
+    .bc-unique-hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      margin: 0 0 14px 0;
       color: #ffffff;
-      font-size: 1.9rem;
-      line-height: 1.25;
-      margin: 0 0 12px 0;
     }
-    .bc-hero p {
-      color: #e2e8f0;
+
+    .bc-unique-hero h1 span {
+      background: linear-gradient(90deg, #ffd454, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bc-unique-hero p {
+      color: #cbd5e1;
       font-size: 1rem;
-      line-height: 1.65;
-      margin-bottom: 20px;
+      line-height: 1.7;
+      margin: 0 0 22px 0;
     }
-    .bc-cta-row {
+
+    .bc-btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .btn-bc-gold {
-      background: #fbbf24;
-      color: #0f172a;
+
+    .btn-gold-glow {
+      background: linear-gradient(135deg, #ffd454, #f59e0b);
+      color: #070b14;
       padding: 12px 20px;
-      border-radius: 10px;
-      text-decoration: none;
+      border-radius: 12px;
       font-weight: 800;
-    }
-    .btn-bc-light {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border: 1.5px solid #93c5fd;
-      padding: 11px 18px;
-      border-radius: 10px;
       text-decoration: none;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-gold-glow:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-glass {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 11px 18px;
+      border-radius: 12px;
       font-weight: 700;
+      text-decoration: none;
     }
-    .bc-poster-box {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid rgba(251, 191, 36, 0.45);
-      background: #090d16;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+
+    /* Visual Poster Frame with Safe Fallback */
+    .bc-visual-frame {
+      background: #0b1120;
+      border-radius: 16px;
+      padding: 10px;
+      border: 1px solid rgba(245, 185, 33, 0.4);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     }
-    .bc-poster-box img {
+
+    .bc-visual-frame img {
       width: 100%;
-      height: auto;
+      border-radius: 10px;
       display: block;
     }
-    .bc-poster-foot {
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      color: #f8fafc;
-      background: rgba(15, 23, 42, 0.92);
+
+    .bc-poster-fallback {
+      display: none;
+      background: linear-gradient(145deg, #111c33, #0a101d);
+      border: 1px dashed rgba(245, 185, 33, 0.5);
+      border-radius: 10px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .bc-poster-fallback strong {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .bc-poster-fallback span {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .bc-frame-caption {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 10px 6px 4px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
     }
 
-    .plan-grid {
+    /* 4-Stat Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .kpi-box small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .kpi-box strong {
+      font-size: 1.25rem;
+      color: var(--text-dark);
+    }
+
+    /* Two Column Blueprint & Interactive Calculator */
+    .bc-two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 20px;
       margin: 24px 0;
     }
-    .plan-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+
+    .card-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
-    .plan-card h2 {
+
+    .card-panel h2 {
       margin: 0 0 14px 0;
       font-size: 1.2rem;
-      color: #0f172a;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 8px;
+      color: var(--text-dark);
     }
-    .detail-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
     }
-    .detail-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 9px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 0.95rem;
-      color: #1e293b;
+
+    .spec-table tr {
+      border-bottom: 1px solid #edf2f7;
     }
-    .detail-list li:last-child {
+
+    .spec-table tr:last-child {
       border-bottom: none;
     }
-    .highlight-win {
-      background: #fef3c7;
-      color: #92400e;
+
+    .spec-table td {
+      padding: 10px 4px;
+      font-size: 0.95rem;
+    }
+
+    .spec-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* Interactive Bid Simulator */
+    .sim-box {
+      background: linear-gradient(160deg, #0b1324 0%, #132240 100%);
+      color: #ffffff;
+      border: 1px solid rgba(245, 185, 33, 0.35);
+    }
+
+    .sim-box h2,
+    .sim-box label {
+      color: #ffffff;
+    }
+
+    .sim-slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 6px;
+      font-weight: 700;
+    }
+
+    .sim-pct-badge {
+      background: var(--gold);
+      color: #070b14;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.9rem;
       font-weight: 800;
-      padding: 12px;
-      border-radius: 10px;
-      margin-top: 12px;
-      font-size: 1rem;
+    }
+
+    input[type="range"].bid-range {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+      margin: 8px 0 16px;
+    }
+
+    .sim-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .sim-winner-banner {
+      margin-top: 14px;
+      background: linear-gradient(90deg, #ffd454, #f59e0b);
+      color: #070b14;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.12rem;
+    }
+
+    .sim-member-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #86efac;
       text-align: center;
     }
 
-    .rules-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid #1d4ed8;
-      border-radius: 14px;
-      padding: 24px;
+    /* Rules Grid */
+    .rules-section {
       margin: 26px 0;
     }
-    .rules-box h2 {
-      margin: 0 0 12px 0;
-      color: #0f172a;
-    }
-    .rules-list {
-      margin: 0;
-      padding-left: 20px;
-      line-height: 1.85;
-      color: #1e293b;
-    }
-    .rules-list li {
-      margin-bottom: 6px;
+
+    .rules-section h2 {
+      margin: 0 0 14px 0;
+      font-size: 1.3rem;
     }
 
-    .bc-bottom-cta {
-      background: linear-gradient(135deg, #065f46, #047857);
-      color: #ffffff;
-      border-radius: 14px;
+    .rules-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .rule-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid #1d4ed8;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .rule-num {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .rule-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
       padding: 24px;
+      margin: 26px 0;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .faq-section h2 {
+      margin: 0 0 16px 0;
+      font-size: 1.25rem;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .faq-item h3 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    .faq-item p {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* Closing Banner */
+    .bc-closing {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px;
+      margin: 28px 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin: 28px 0;
+    }
+
+    .bc-closing h3 {
+      margin: 0 0 6px 0;
+      color: #ffffff;
+      font-size: 1.25rem;
+    }
+
+    .bc-closing p {
+      margin: 0;
+      color: #d1fae5;
+    }
+
+    .bc-closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
   </style>
 </head>
@@ -190,79 +442,182 @@
 
   <div class="container">
 
-    <!-- Hero Section -->
-    <section class="bc-hero">
+    <!-- Unique Hero -->
+    <section class="bc-unique-hero">
       <div>
-        <span class="bc-badge">SIGMA BUSINESS COMMUNITY • 80 हफ्ते का पूल प्लान</span>
-        <h1>बिज़नेस की तुरंत ज़रूरत और बचत के लिए पारदर्शी साप्ताहिक फंड प्लान</h1>
+        <div class="bc-tag">SIGMA BUSINESS COMMUNITY • 80 WEEKS POOL MODEL</div>
+        <h1>बिज़नेस की तुरंत ज़रूरत और बचत के लिए <span>80 हफ्ते का पूल प्लान</span></h1>
         <p>
-          80 सदस्यों के साथ हर शनिवार ₹2,000 की नियमित बचत और साप्ताहिक पूल प्रणाली—ताकि ज़रूरत के समय सहयोग मिल सके और हर सदस्य का हिसाब स्पष्ट रहे।
+          80 सदस्यों के साथ हर शनिवार ₹2,000 की अनुशासित साप्ताहिक बचत, पारदर्शी बिडिंग सिस्टम, और साप्ताहिक लेज़र रिपोर्टिंग—ताकि ज़रूरत के समय ठोस पूंजी उपलब्ध हो सके।
         </p>
-        <div class="bc-cta-row">
-          <a href="contact.html" class="btn-bc-gold">🤝 प्लान में जुड़ने के लिए संपर्क करें</a>
-          <a href="sigma.html" class="btn-bc-light">⚡ Sigma Hub</a>
-          <a href="index.html" class="btn-bc-light">← Home</a>
+        <div class="bc-btn-row">
+          <a href="https://wa.me/919889883193?text=Namaste%2C%20mujhe%20Sigma%20Business%20Community%20ke%2080%20hafte%20ke%20pool%20plan%20ki%20jankari%20chahiye." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Judein</a>
+          <a href="contact.html" class="btn-gold-glow">📝 Form Bharein</a>
+          <a href="sigma.html" class="btn-outline-glass">⚡ Sigma Hub</a>
         </div>
       </div>
 
-      <div class="bc-poster-box">
-        <img src="sigma-4.jpg" alt="Sigma Business Community 80 हफ्ते का पूल प्लान">
-        <div class="bc-poster-foot">
+      <div class="bc-visual-frame">
+        <img
+          src="sigma-4.jpg"
+          alt="Sigma Business Community - 80 हफ्ते का पूल प्लान"
+          onerror="this.style.display='none'; document.getElementById('sigma4Fallback').style.display='block';"
+        >
+        <div id="sigma4Fallback" class="bc-poster-fallback">
+          <strong>Sigma Business Community</strong>
+          <span>80 हफ्ते का पूल प्लान • ₹2,000 / शनिवार • ₹1,60,000 साप्ताहिक पूल</span>
+        </div>
+        <div class="bc-frame-caption">
           <span>Together We Grow...</span>
-          <strong style="color: #fbbf24;">80 Weeks Pool Plan</strong>
+          <strong style="color: var(--gold-bright);">Sigma Community</strong>
         </div>
       </div>
     </section>
 
-    <!-- Key Details & 10% Bid Example -->
-    <section class="plan-grid">
-      <div class="plan-card">
-        <h2>📢 प्लान की मुख्य बातें</h2>
-        <ul class="detail-list">
-          <li><span>कुल सदस्य</span><strong>80</strong></li>
-          <li><span>साप्ताहिक जमा</span><strong>₹2,000 (हर शनिवार फिक्स)</strong></li>
-          <li><span>कुल अवधि</span><strong>80 हफ्ते</strong></li>
-          <li><span>कुल पूल राशि</span><strong>₹1,60,000 / हफ्ता</strong></li>
-          <li><span>बिड (Bid)</span><strong>1% से 30%</strong></li>
-          <li><span>ऑर्गनाइज़र फीस | रिज़र्व फंड</span><strong>3% | 3%</strong></li>
-        </ul>
+    <!-- 4 Quick KPIs -->
+    <section class="kpi-strip">
+      <div class="kpi-box">
+        <small>कुल सदस्य</small>
+        <strong>80 Members</strong>
+      </div>
+      <div class="kpi-box">
+        <small>साप्ताहिक जमा (हर शनिवार)</small>
+        <strong>₹2,000</strong>
+      </div>
+      <div class="kpi-box">
+        <small>कुल पूल / हफ्ता</small>
+        <strong>₹1,60,000</strong>
+      </div>
+      <div class="kpi-box">
+        <small>कुल अवधि व बिड रेंज</small>
+        <strong>80 हफ्ते • 1%–30%</strong>
+      </div>
+    </section>
+
+    <!-- Plan Structure + Interactive Bid Simulator -->
+    <section class="bc-two-col">
+      <div class="card-panel">
+        <h2>📌 प्लान की मुख्य बातें</h2>
+        <table class="spec-table">
+          <tr>
+            <td>कुल सदस्य</td>
+            <td>80</td>
+          </tr>
+          <tr>
+            <td>साप्ताहिक जमा</td>
+            <td>₹2,000 (हर शनिवार को फिक्स)</td>
+          </tr>
+          <tr>
+            <td>कुल अवधि</td>
+            <td>80 हफ्ते</td>
+          </tr>
+          <tr>
+            <td>कुल पूल राशि</td>
+            <td>₹1,60,000 / हफ्ता</td>
+          </tr>
+          <tr>
+            <td>बिड (Bid) सीमा</td>
+            <td>1% से 30%</td>
+          </tr>
+          <tr>
+            <td>ऑर्गनाइज़र फीस | रिज़र्व फंड</td>
+            <td>3% | 3%</td>
+          </tr>
+        </table>
       </div>
 
-      <div class="plan-card">
-        <h2>💡 उदाहरण (10% बिड पर)</h2>
-        <ul class="detail-list">
-          <li><span>कुल पूल</span><strong>₹1,60,000</strong></li>
-          <li><span>10% बिड कटौती</span><strong>₹16,000 → शेष ₹1,44,000</strong></li>
-          <li><span>फीस (3%) + रिज़र्व (3%)</span><strong>₹4,320 + ₹4,320</strong></li>
-          <li><span>बिड बचत (₹16,000) का वितरण</span><strong>शेष सदस्यों में (79 पर ~₹202/सदस्य)</strong></li>
-        </ul>
-        <div class="highlight-win">
+      <div class="card-panel sim-box">
+        <h2>🧮 Bid Payout Simulator (Default: 10% बिड)</h2>
+        <div class="sim-slider-row">
+          <label for="bidSlider">बिड प्रतिशत चुनें (1% – 30%):</label>
+          <span class="sim-pct-badge" id="bidPctLabel">10%</span>
+        </div>
+        <input id="bidSlider" class="bid-range" type="range" min="1" max="30" value="10" oninput="updateBidSim()">
+
+        <div class="sim-line">
+          <span>कुल पूल</span>
+          <span>₹1,60,000</span>
+        </div>
+        <div class="sim-line">
+          <span>बिड कटौती (<span id="simBidText">10%</span>)</span>
+          <span id="simBidAmt">₹16,000 → शेष ₹1,44,000</span>
+        </div>
+        <div class="sim-line">
+          <span>फीस (3%) + रिज़र्व (3%)</span>
+          <span id="simFeesAmt">₹4,320 + ₹4,320</span>
+        </div>
+
+        <div class="sim-winner-banner" id="simWinnerAmt">
           विजेता को मिलने वाली राशि: ₹1,35,360
+        </div>
+        <div class="sim-member-note" id="simMemberShare">
+          बिड बचत (₹16,000): विजेता को छोड़कर 79 सदस्यों में बाँटी जाएगी (~₹202 प्रति सदस्य)
         </div>
       </div>
     </section>
 
     <!-- Rules & Conditions -->
-    <section class="rules-box">
+    <section class="rules-section">
       <h2>📋 ज़रूरी नियम व शर्तें</h2>
-      <ol class="rules-list">
-        <li>हर शनिवार तय समय तक पूरे <strong>₹2,000</strong> जमा करना अनिवार्य है।</li>
-        <li>बिड की बचत विजेता को छोड़कर शेष सदस्यों में बाँटी जाएगी।</li>
-        <li>समय पर भुगतान न करने पर <strong>₹100 प्रति दिन</strong> जुर्माना लगेगा।</li>
-        <li>पूल मिलने के बाद सदस्य दोबारा बिड नहीं कर सकेगा।</li>
-        <li>हर हफ्ते का हिसाब (लेज़र) ग्रुप में साझा किया जाएगा।</li>
-      </ol>
+      <div class="rules-cards">
+        <div class="rule-item">
+          <span class="rule-num">नियम 01</span>
+          <p>हर शनिवार तय समय तक पूरे <strong>₹2,000</strong> जमा करना अनिवार्य है।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 02</span>
+          <p>बिड की बचत विजेता को छोड़कर शेष सदस्यों में बाँटी जाएगी।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 03</span>
+          <p>समय पर भुगतान न करने पर <strong>₹100 प्रति दिन</strong> जुर्माना लगेगा।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 04</span>
+          <p>पूल मिलने के बाद सदस्य दोबारा बिड नहीं कर सकेगा।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 05</span>
+          <p>हर हफ्ते का हिसाब (लेज़र) ग्रुप में साझा किया जाएगा।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical FAQ -->
+    <section class="faq-section">
+      <h2>❓ अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+
+      <div class="faq-item">
+        <h3>1. साप्ताहिक राशि कब और कितनी जमा करनी होती है?</h3>
+        <p>हर शनिवार तय समय तक सभी 80 सदस्यों को ₹2,000 जमा करना अनिवार्य है, जिससे हर हफ्ते ₹1,60,000 का पूल बनता है।</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>2. समय पर जमा न करने पर क्या नियम है?</h3>
+        <p>तय समय पर भुगतान न करने पर ₹100 प्रति दिन के हिसाब से जुर्माना लागू होगा।</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>3. बिड की बचत का फायदा बाकी सदस्यों को कैसे मिलता है?</h3>
+        <p>बिड कटौती की राशि विजेता को छोड़कर शेष सदस्यों में बाँटी जाती है (उदाहरण के लिए 10% बिड पर ₹16,000 की बचत 79 सदस्यों पर लगभग ₹202 प्रति सदस्य बैठती है)।</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>4. क्या एक बार पूल मिलने के बाद दोबारा बिड की जा सकती है?</h3>
+        <p>नहीं, जिस सदस्य को पूल मिल जाता है, वह दोबारा बिड नहीं कर सकता, और हर हफ्ते का लेज़र ग्रुप में साझा किया जाता है।</p>
+      </div>
     </section>
 
     <!-- Bottom CTA -->
-    <section class="bc-bottom-cta">
+    <section class="bc-closing">
       <div>
-        <h3 style="color: #ffffff; margin: 0 0 6px 0;">Together We Grow... Sigma Business Community</h3>
-        <p style="margin: 0; color: #d1fae5;">
-          सीट उपलब्धता, शनिवार जमा समय, और लेज़र प्रक्रिया की पूरी जानकारी के लिए आज ही बात करें।
-        </p>
+        <h3>Together We Grow... Sigma Business Community</h3>
+        <p>सीट उपलब्धता, शनिवार जमा समय, और लेज़र प्रक्रिया की पूरी जानकारी के लिए आज ही संपर्क करें।</p>
       </div>
-      <a href="contact.html" class="btn-bc-gold">अभी जानकारी लें →</a>
+      <div class="bc-closing-actions">
+        <a href="https://wa.me/919889883193?text=Namaste%2C%2080%20hafte%20ke%20pool%20plan%20me%20judne%20ke%20liye%20details%20bhejiye." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Baat Karein</a>
+        <a href="contact.html" class="btn-gold-glow">Contact Page →</a>
+      </div>
     </section>
 
   </div>
@@ -276,6 +631,37 @@
       <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
     </div>
   </footer>
+
+  <script>
+    function formatINR(num) {
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    function updateBidSim() {
+      const pct = Number(document.getElementById("bidSlider").value) || 10;
+      const totalPool = 160000;
+      const bidCut = Math.round(totalPool * (pct / 100));
+      const remainingAfterBid = totalPool - bidCut;
+      const orgFee = Math.round(remainingAfterBid * 0.03);
+      const reserveFund = Math.round(remainingAfterBid * 0.03);
+      const winnerPayout = remainingAfterBid - orgFee - reserveFund;
+      const perMemberApprox = Math.round(bidCut / 79);
+
+      document.getElementById("bidPctLabel").textContent = pct + "%";
+      document.getElementById("simBidText").textContent = pct + "%";
+      document.getElementById("simBidAmt").textContent =
+        formatINR(bidCut) + " → शेष " + formatINR(remainingAfterBid);
+      document.getElementById("simFeesAmt").textContent =
+        formatINR(orgFee) + " + " + formatINR(reserveFund);
+      document.getElementById("simWinnerAmt").textContent =
+        "विजेता को मिलने वाली राशि: " + formatINR(winnerPayout);
+      document.getElementById("simMemberShare").textContent =
+        "बिड बचत (" + formatINR(bidCut) + "): विजेता को छोड़कर 79 सदस्यों में बाँटी जाएगी (~" +
+        formatINR(perMemberApprox) + " प्रति सदस्य)";
+    }
+
+    updateBidSim();
+  </script>
 
 </body>
 </html>
