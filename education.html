@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Education & Cash Flow to Financial Freedom - Global Buziness</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Hero Banner matching Home Page */
+    .page-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .page-hero p {
+      margin: 0 0 18px;
+      color: #e2e8f0;
+      max-width: 860px;
+      font-size: 0.98rem;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-gold {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .btn-light-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid #93c5fd;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Spotlight Banner: Cash Flow to Financial Freedom */
+    .cf-freedom-spotlight {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0f766e 100%);
+      color: #ffffff;
+      border: 2px solid #fbbf24;
+      border-radius: 16px;
+      padding: 26px;
+      margin: 24px 0 28px;
+      box-shadow: 0 14px 30px rgba(6, 78, 59, 0.24);
+    }
+    .cf-pill {
+      display: inline-block;
+      background: #fbbf24;
+      color: #0f172a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .cf-freedom-spotlight h2 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .cf-freedom-spotlight h2 span {
+      color: #fde68a;
+    }
+    .cf-quote {
+      background: rgba(15, 23, 42, 0.35);
+      border-left: 4px solid #fbbf24;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0 16px;
+      font-size: 1rem;
+      color: #f0fdf4;
+    }
+    .cf-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .cf-step-box {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .cf-step-box strong {
+      display: block;
+      color: #fde68a;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+    .cf-step-box span {
+      font-size: 0.87rem;
+      color: #ecfdf5;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+    .blue-pill {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 5 Pillars Cards Grid */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .edu-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .edu-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+    }
+    .edu-tag {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .edu-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      color: #0f172a;
+    }
+    .edu-card p {
+      margin: 0 0 12px;
+      font-size: 0.93rem;
+      color: #334155;
+    }
+    .edu-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .edu-list li {
+      margin-bottom: 6px;
+    }
+    .edu-list li strong {
+      color: #0f172a;
+    }
+
+    /* Summary Table */
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+    th, td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .highlight-row td {
+      background: #fef9c3 !important;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* Unique Closing Note */
+    .closing-note {
+      margin: 28px 0;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #312e81 0%, #5b21b6 60%, #6d28d9 100%);
+      color: #ffffff;
+      border: 1px solid rgba(233, 213, 255, 0.45);
+      box-shadow: 0 12px 26px rgba(91, 33, 182, 0.22);
+    }
+    .closing-note h3 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: #f5d0fe;
+    }
+    .closing-note p {
+      margin: 0;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    /* Bottom CTA */
+    .bottom-cta {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .bottom-cta h3 {
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+    .bottom-cta p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      border-top: 2px solid #2563eb;
+    }
+    footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar (Same as index.html) -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">Global<span>Buziness</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="income.html">Income</a>
+        <a href="wealth.html">Wealth</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="education.html" class="active">Education</a>
+        <a href="retirement.html">Retirement</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section class="page-hero">
+      <span class="hero-badge">FINANCE EDUCATION • EARNING • INCOME • SAVING • WEALTH</span>
+      <h1>Paise Ki Asli Bhasha: Finance Education Se Freedom Tak</h1>
+      <p>
+        Har ek safar ki ek saaf bhasha hoti hai, aur paise ki duniya mein wo bhasha Finance Education hai. Jab aap Earning, Income, Saving, Wealth aur Finance ko ek saath samajhte hain, tab paise ka har kadam ek maksad ke saath chalta hai.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#cash-flow-spotlight" class="btn-gold">⚡ Cash Flow → Financial Freedom Dekhein</a>
+        <a href="income.html" class="btn-light-outline">6 Income Streams Dekhein →</a>
+      </div>
+    </section>
+
+    <!-- Highlighted Core Section: Cash Flow to Financial Freedom -->
+    <section id="cash-flow-spotlight" class="cf-freedom-spotlight">
+      <span class="cf-pill">⭐ Sabse Zaroori Kadi</span>
+      <h2>Cash Flow <span>→</span> Financial Freedom</h2>
+      <div class="cf-quote">
+        <strong>Asli baazi "Net Worth" ke kagazi hisab mein nahi, balki "Cash Flow" ke asli pravah mein hoti hai.</strong>
+        Jab aapka Cash Flow itna mazboot, saaf, aur niyamit ho jaaye ki wo aapki zarooraton, sapno, aur suraksha ko bina aapke har pal ki majboori ke sambhal sake—wahin se Financial Freedom shuru hoti hai.
+      </div>
+      <div class="cf-steps">
+        <div class="cf-step-box">
+          <strong>1. Earning &amp; Income</strong>
+          <span>Aamad ka engine chalu karke surplus nikalna.</span>
+        </div>
+        <div class="cf-step-box">
+          <strong>2. Saving</strong>
+          <span>Surplus ko surakshit rakhkar bachat aur discipline banana.</span>
+        </div>
+        <div class="cf-step-box">
+          <strong>3. Wealth &amp; Assets</strong>
+          <span>Finance samajh kar paisa ko productive assets mein lagana.</span>
+        </div>
+        <div class="cf-step-box">
+          <strong>4. Recurring Cash Flow → Freedom</strong>
+          <span>Niyamit pravah se kaam ko choice aur zindagi ko azad banana.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>📚 Finance, Wealth, Saving, Earning &amp; Income</h2>
+      <span class="blue-pill">Aasan Hindi Samjhaav</span>
+    </div>
+
+    <section class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <span class="edu-tag">PEHLU 01 • SHURUAAT</span>
+          <h3>Earning (Kamai Ki Daud)</h3>
+          <p>Earning aapki shuruati mehnat, hunar, waqt, aur rozana ki sakriya koshish se paida hone wali kamai hai.</p>
+        </div>
+        <ul class="edu-list">
+          <li><strong>Kaam:</strong> Aamad ke engine ko chalu karna.</li>
+          <li><strong>Dhyan:</strong> Hunar, consistency, aur sahi mauke par kaam karna.</li>
+        </ul>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <span class="edu-tag">PEHLU 02 • AAMAD</span>
+          <h3>Income (Aamad Ka Phal)</h3>
+          <p>Income wo aamad hai jo active kaam ya smart systems, business, portfolio, rental, aur royalty se aati hai.</p>
+        </div>
+        <ul class="edu-list">
+          <li><strong>Kaam:</strong> Rozana aur niyamit aamad dena.</li>
+          <li><strong>Dhyan:</strong> Sirf zyada kamana nahi, aamad ki stability aur quality.</li>
+        </ul>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <span class="edu-tag">PEHLU 03 • PEHLI DHAAL</span>
+          <h3>Saving (Bachat Ki Suraksha)</h3>
+          <p>Saving ka matlab aamad mein se wo hissa alag rakhna hai jo turant kharch nahi hota.</p>
+        </div>
+        <ul class="edu-list">
+          <li><strong>Kaam:</strong> Emergency aur discipline ka sahara banana.</li>
+          <li><strong>Dhyan:</strong> Sirf bachat aage nahi le jaati—usko sahi flow aur allocation mein rakhna zaroori hai.</li>
+        </ul>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <span class="edu-tag">PEHLU 04 • NIRMAAN</span>
+          <h3>Wealth (Kul Taqat Aur Assets)</h3>
+          <p>Wealth wo kul taqat aur asset base hai jo samay, discipline, aur sahi allocation ke saath banta hai.</p>
+        </div>
+        <ul class="edu-list">
+          <li><strong>Kaam:</strong> Lambe samay ki taqat aur bharosa dena.</li>
+          <li><strong>Dhyan:</strong> Surplus ko aise assets mein badalna jo waqt ke saath grow karein.</li>
+        </ul>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <span class="edu-tag">PEHLU 05 • SAMAJH</span>
+          <h3>Finance Education (Paise Ki Vidya)</h3>
+          <p>Finance Education aapko sikhata hai ki paisa kaise kaam karta hai, risk aur return ka santulan kya hai, aur galat faislon se kaise bachna hai.</p>
+        </div>
+        <ul class="edu-list">
+          <li><strong>Kaam:</strong> Galat kadam rokna aur sahi raasta dikhana.</li>
+          <li><strong>Dhyan:</strong> Samajhdari, patience, aur disciplined decision-making.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>📋 Ek Nazar Mein: Paise Ke Rang</h2>
+      <span class="blue-pill">Cash Flow Highlighted</span>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Pehlu</th>
+            <th>Aasan Matlab</th>
+            <th>Asli Kaam</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Earning</strong></td><td>Mehnat aur kaam se paida hone wali shuruat</td><td>Engine ko chalu karna</td></tr>
+          <tr><td><strong>Income</strong></td><td>Alag-alag sroton se aane wali aamad</td><td>Rozana aur niyamit aamad dena</td></tr>
+          <tr><td><strong>Saving</strong></td><td>Kharch ke baad bacha hua surakshit hissa</td><td>Emergency aur discipline ka sahara</td></tr>
+          <tr><td><strong>Wealth</strong></td><td>Assets aur net value ka ban-na</td><td>Lambe samay ki taqat aur bharosa</td></tr>
+          <tr><td><strong>Finance</strong></td><td>Paise ko samajhne aur sambhalne ki vidya</td><td>Galat kadam rokna aur sahi raasta dikhana</td></tr>
+          <tr class="highlight-row"><td><strong>Cash Flow → Financial Freedom</strong></td><td><strong>Niyamit aamad ka pravah jo azadi de</strong></td><td><strong>Samay aur zindagi par aapka haq</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="closing-note">
+      <h3>✨ Ek Aakhiri Baat</h3>
+      <p>
+        Paisa ek achha sevak tab banta hai jab uska <strong>Cash Flow</strong> aapke niyam se chale. Jab aap seekhte hain, bachate hain, aur aamad ko sahi disha dete hain, to <strong>Financial Freedom</strong> koi door ka sapna nahi rehti—wo aapki rozana ki samajhdari ka nateeja ban jaati hai.
+      </p>
+    </section>
+
+    <section class="bottom-cta">
+      <div>
+        <h3>Agla Kadam: Retirement &amp; Freedom Roadmap</h3>
+        <p>Cash flow aur wealth ko long-term freedom mein badalne ke liye Retirement page dekhein.</p>
+      </div>
+      <a href="retirement.html" class="btn-gold">Explore Retirement Page →</a>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="retirement.html">Retirement</a>
+    </div>
+  </footer>
+
+</body>
+</html>
