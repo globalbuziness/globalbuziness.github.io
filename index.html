@@ -245,6 +245,102 @@
     }
     .more-link:hover { text-decoration: underline; }
 
+    /* 6-6-6 Framework Section (Image + 3 Clickable Cards) */
+    .gb-fw-section {
+      background: linear-gradient(145deg, #0f172a 0%, #172554 100%);
+      color: #ffffff;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 26px;
+      margin: 28px 0;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+    .gb-fw-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .gb-fw-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .gb-fw-head h2 {
+      margin: 10px 0 6px;
+      font-size: 1.65rem;
+      color: #ffffff;
+    }
+    .gb-fw-head p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .gb-fw-img-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+    .gb-fw-img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+    .gb-fw-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .gb-fw-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gb-fw-card:hover {
+      transform: translateY(-3px);
+      border-color: #fbbf24;
+      box-shadow: 0 10px 22px rgba(251, 191, 36, 0.16);
+    }
+    .gb-fw-card-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .gb-fw-card h3 {
+      margin: 8px 0 6px;
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+    .gb-fw-card p {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .gb-fw-card-cta {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
     /* Sigma & Business Community Section */
     .community-section {
       background: #f8fafc;
@@ -566,6 +662,48 @@
       </div>
     </section>
 
+    <!-- Added Section: 6-6-6 Framework Image + 3 Clickable Cards -->
+    <section id="gb-framework-section" class="gb-fw-section">
+      <div class="gb-fw-head">
+        <span class="gb-fw-badge">Global Business • 6 • 6 • 6 Framework</span>
+        <h2>Global Financial Freedom</h2>
+        <p>Global Income • Global Wealth • Global Freedom — A Complete Wealth Building Framework</p>
+      </div>
+
+      <div class="gb-fw-img-box">
+        <img src="framework-666.jpg" alt="Global Business 6-6-6 Global Financial Freedom Framework" loading="lazy">
+      </div>
+
+      <div class="gb-fw-cards">
+        <a href="income.html" class="gb-fw-card">
+          <div>
+            <span class="gb-fw-card-tag">Pillar 01 • 6 Streams &amp; 6 Cycles</span>
+            <h3>Income</h3>
+            <p>Golden, Smart, Business, Portfolio, Rental &amp; Royalty streams across Daily to Yearly cycles.</p>
+          </div>
+          <span class="gb-fw-card-cta">Explore Income Framework →</span>
+        </a>
+
+        <a href="wealth.html" class="gb-fw-card">
+          <div>
+            <span class="gb-fw-card-tag">Pillar 02 • 6 Wealth Pillars</span>
+            <h3>Wealth</h3>
+            <p>Capital Appreciation, Wealth Creation, Financial Security, Dreams Fulfilment &amp; more.</p>
+          </div>
+          <span class="gb-fw-card-cta">Explore Wealth Framework →</span>
+        </a>
+
+        <a href="retirement.html" class="gb-fw-card">
+          <div>
+            <span class="gb-fw-card-tag">Pillar 03 • Freedom Roadmap</span>
+            <h3>Retirement</h3>
+            <p>Structured path toward Early Retirement and sustainable long-term Financial Freedom.</p>
+          </div>
+          <span class="gb-fw-card-cta">Explore Retirement Framework →</span>
+        </a>
+      </div>
+    </section>
+
     <!-- Sigma & Business Community Unique Buttons -->
     <section class="community-section">
       <h2>⚡ Sigma &amp; Business Community</h2>
@@ -701,4 +839,11 @@
   <!-- 2. Google Sheet Live Sync Script -->
   <script>
     (function () {
-      const SHEET_API_URL = "
+      const SHEET_API_URL = "";
+      if (!SHEET_API_URL) return;
+      // Aapka existing Google Sheet sync logic yahan chalega
+    })();
+  </script>
+
+</body>
+</html>
