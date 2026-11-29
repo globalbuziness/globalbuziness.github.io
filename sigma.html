@@ -1,10 +1,11 @@
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sigma Hub - Global Buziness</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sigma Buy & Burn (Plan A vs Plan B) + Business Pool Synergy | Global Buziness</title>
-<link rel="stylesheet" href="style.css">
-<style>
+  <link rel="stylesheet" href="style.css">
+  <style>
     :root {
       --obsidian: #060a13;
       --navy-card: #0f172a;
@@ -25,17 +26,12 @@
     }
 
     /* Hero Section */
-.sigma-hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+    .sigma-hero {
       background:
         radial-gradient(circle at 85% 20%, rgba(245, 185, 33, 0.22), transparent 45%),
         radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.18), transparent 45%),
         linear-gradient(135deg, #060a13 0%, #101d38 55%, #172554 100%);
-color: #ffffff;
-      border-radius: 16px;
-      padding: 28px;
-      margin: 22px 0;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      color: #ffffff;
       border-radius: 20px;
       padding: 34px 28px;
       margin: 24px 0;
@@ -45,36 +41,27 @@ color: #ffffff;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 28px;
       align-items: center;
-}
+    }
 
-.sigma-badge {
-display: inline-block;
-      background: rgba(251, 191, 36, 0.18);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      padding: 5px 12px;
+    .sigma-badge {
+      display: inline-block;
       background: rgba(245, 185, 33, 0.15);
       border: 1px solid rgba(245, 185, 33, 0.45);
       color: var(--gold-bright);
       padding: 6px 14px;
-border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.4px;
       margin-bottom: 14px;
-}
+    }
 
-.sigma-hero h1 {
+    .sigma-hero h1 {
       font-size: clamp(1.75rem, 3.2vw, 2.45rem);
       line-height: 1.22;
       margin: 0 0 14px 0;
-color: #ffffff;
-      margin: 0 0 10px 0;
-      font-size: 1.85rem;
-}
+      color: #ffffff;
+    }
 
     .sigma-hero h1 span {
       background: linear-gradient(90deg, #ffd454, #f59e0b);
@@ -82,7 +69,7 @@ color: #ffffff;
       -webkit-text-fill-color: transparent;
     }
 
-.sigma-hero p {
+    .sigma-hero p {
       color: #cbd5e1;
       font-size: 1rem;
       line-height: 1.7;
@@ -166,15 +153,8 @@ color: #ffffff;
       align-items: center;
       padding: 10px 6px 4px;
       font-size: 0.84rem;
-color: #e2e8f0;
-      margin: 0;
-      line-height: 1.65;
-      max-width: 780px;
-}
-    .sigma-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      color: #e2e8f0;
+    }
 
     /* Intro Section */
     .intro-box {
@@ -183,11 +163,9 @@ color: #e2e8f0;
       border-left: 5px solid var(--gold);
       border-radius: 16px;
       padding: 26px;
-margin: 24px 0;
+      margin: 24px 0;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-}
-    .sigma-card {
-      background: #ffffff;
+    }
 
     .intro-box h2 {
       margin: 0 0 10px 0;
@@ -210,20 +188,14 @@ margin: 24px 0;
 
     .pillar-item {
       background: #f8fafc;
-border: 1px solid #e2e8f0;
-      border-top: 5px solid #4f46e5;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
       padding: 14px 16px;
-}
-    .sigma-card h3 {
-      margin: 0 0 8px 0;
+    }
 
     .pillar-item strong {
       display: block;
-color: #0f172a;
+      color: #0f172a;
       font-size: 0.98rem;
       margin-bottom: 4px;
     }
@@ -247,8 +219,7 @@ color: #0f172a;
     .panel h2 {
       margin: 0 0 14px 0;
       font-size: 1.25rem;
-}
-    .sigma-card p, .sigma-card ul {
+    }
 
     .table-wrap {
       overflow-x: auto;
@@ -317,12 +288,8 @@ color: #0f172a;
       background: linear-gradient(160deg, #0b1324 0%, #132240 100%);
       color: #ffffff;
       border: 1px solid rgba(245, 185, 33, 0.35);
-margin: 0;
-      color: #334155;
-      line-height: 1.7;
-}
-    .sigma-card ul {
-      padding-left: 18px;
+      margin: 0;
+    }
 
     .calc-dark h2,
     .calc-dark label {
@@ -399,17 +366,11 @@ margin: 0;
     }
 
     .calc-sub-note {
-margin-top: 10px;
+      margin-top: 10px;
       font-size: 0.85rem;
       color: #86efac;
       text-align: center;
-}
-    .sigma-cta-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 22px;
-      margin: 24px 0 32px 0;
+    }
 
     /* Bottom Banner */
     .sigma-footer-cta {
@@ -418,62 +379,47 @@ margin-top: 10px;
       border-radius: 18px;
       padding: 26px;
       margin: 28px 0;
-display: flex;
-flex-wrap: wrap;
-justify-content: space-between;
-align-items: center;
-      gap: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: 16px;
-}
-    .btn-sigma-go {
-      background: linear-gradient(90deg, #1d4ed8, #4f46e5);
+    }
 
     .sigma-footer-cta h3 {
       margin: 0 0 6px 0;
-color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 12px 20px;
-      border-radius: 10px;
-}
-    .btn-sigma-alt {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #94a3b8;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 12px 20px;
-      border-radius: 10px;
+      color: #ffffff;
+    }
 
     .sigma-footer-cta p {
       margin: 0;
       color: #d1fae5;
-}
-</style>
+    }
+  </style>
 </head>
 <body>
 
   <!-- Navigation Bar -->
-<header>
-<div class="navbar">
-<a href="index.html" class="logo">Global<span>Buziness</span></a>
-<nav>
-<a href="index.html">Home</a>
-        <a href="sigma.html" class="active">Sigma Hub</a>
-        <a href="income.html">Business Plans</a>
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">Global<span>Buziness</span></a>
+      <nav>
+        <a href="index.html">Home</a>
         <a href="income.html">Income</a>
-<a href="wealth.html">Wealth</a>
-<a href="portfolio.html">Portfolio</a>
-<a href="education.html">Education</a>
-@@ -114,62 +417,199 @@
-</header>
+        <a href="wealth.html">Wealth</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="education.html">Education</a>
+        <a href="retirement.html">Retirement</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="container">
+  <div class="container">
 
     <!-- Hero -->
-<section class="sigma-hero">
-      <span class="sigma-badge">SIGMA ECOSYSTEM &amp; UPDATES</span>
-      <h1>⚡ Sigma Hub</h1>
+    <section class="sigma-hero">
       <div>
         <span class="sigma-badge">SIGMA BUY &amp; BURN • PLAN A vs. PLAN B</span>
         <h1><span>Sigma Buy &amp; Burn</span> से साप्ताहिक आय और Business Pool से दोहरा लाभ</h1>
@@ -507,10 +453,9 @@ color: #ffffff;
     <!-- Sigma Intro Section -->
     <section class="intro-box">
       <h2>🔷 Sigma Buy &amp; Burn क्या है? (संक्षिप्त परिचय)</h2>
-<p>
-        Sigma community updates, structured frameworks, member guidance, aur active announcements ka dedicated center.
+      <p>
         <strong>Sigma Buy &amp; Burn</strong> एक अनुशासित, 80-हफ्ते (80 Weeks) का साप्ताहिक पेआउट मॉडल है, जिसमें सोमवार से शुक्रवार (5 एक्टिव दिन) <strong>0.50% प्रति दिन</strong> की दर से नियमित रिटर्न बनता है और 80 हफ्तों में कुल <strong>2x Max Cap</strong> पूरा होता है। इसका सबसे बड़ा फायदा यह है कि हर हफ्ते मिलने वाले पेआउट से आप बिना अपनी जेब पर अतिरिक्त बोझ डाले <strong>Sigma Business Community</strong> के 80-हफ्ते के पूल प्लान को भी आसानी से चला सकते हैं।
-</p>
+      </p>
       <div class="intro-pillars">
         <div class="pillar-item">
           <strong>📅 5 Active Days (Mon–Fri)</strong>
@@ -525,19 +470,8 @@ color: #ffffff;
           <span>साप्ताहिक पेआउट से ₹2,000 शनिवार पूल जमा करने के बाद भी हर हफ्ते सीधी बचत रहती है।</span>
         </div>
       </div>
-</section>
+    </section>
 
-    <section class="sigma-grid">
-      <div class="sigma-card">
-        <h3>📌 Overview &amp; Vision</h3>
-        <p>
-          Sigma network members ke liye clear structure, disciplined execution, aur regular coordination par focus karta hai.
-        </p>
-        <ul>
-          <li>Clear member guidelines &amp; onboarding</li>
-          <li>Regular updates &amp; announcements</li>
-          <li>Step-by-step participation flow</li>
-        </ul>
     <!-- Plan A vs Plan B Comparison Table -->
     <section class="panel">
       <h2>⚖️ SIGMA BUY &amp; BURN — PLAN A vs. PLAN B तुलना</h2>
@@ -583,31 +517,17 @@ color: #ffffff;
             </tr>
           </tbody>
         </table>
-</div>
+      </div>
     </section>
 
-      <div class="sigma-card">
-        <h3>🗓️ Weekly Activity &amp; Updates</h3>
-        <p>
-          Har hafte ke sessions, notices, aur important updates yahan ya community channels par share kiye jaate hain.
     <!-- Sigma vs Business Pool Comparison + Live Synergy Simulator -->
     <section class="synergy-grid">
       <div class="panel" style="margin: 0;">
         <h2>🤝 Sigma + Business Pool साथ चलाने का गणित</h2>
         <p style="color: var(--text-muted); font-size: 0.94rem; line-height: 1.6; margin-top: 0;">
           दोनों प्लान की अवधि <strong>80 हफ्ते</strong> है। उदाहरण के लिए <strong>Plan A (₹1,00,000)</strong> और <strong>10% Pool Bid</strong> पर हर हफ्ते का कैशफ्लो इस प्रकार काम करता है:
-</p>
-        <ul>
-          <li>Weekly review &amp; planning notes</li>
-          <li>Member questions &amp; clarity sessions</li>
-          <li>Upcoming schedules &amp; reminders</li>
-        </ul>
-      </div>
+        </p>
 
-      <div class="sigma-card">
-        <h3>🤝 Kaise Judein</h3>
-        <p>
-          Agar aap Sigma hub ya related plans ki detail chahte hain, toh direct form ya WhatsApp ke zariye sampark karein.
         <div class="flow-step">
           <span>1. Sigma Plan A से साप्ताहिक आय</span>
           <strong>+ ₹2,500</strong>
@@ -630,12 +550,7 @@ color: #ffffff;
         </div>
         <p style="color: var(--text-muted); font-size: 0.86rem; margin: 10px 0 0 0;">
           *इसके अलावा ज़रूरत पड़ने पर 80 हफ्तों में एक बार <strong>₹1,60,000 का पूल</strong> (10% बिड पर <strong>₹1,35,360</strong>) भी उपलब्ध रहता है।
-</p>
-        <ul>
-          <li>Quick inquiry via Contact form</li>
-          <li>Direct guidance on WhatsApp</li>
-          <li>Business Community Plans ke saath coordination</li>
-        </ul>
+        </p>
       </div>
 
       <div class="panel calc-dark">
@@ -679,34 +594,33 @@ color: #ffffff;
         <div class="calc-sub-note" id="eightyWeekNote">
           80 हफ्तों में कुल संयुक्त लाभ: ~₹56,160 + ₹1,60,000 पूल फंड विकल्प
         </div>
-</div>
-</section>
+      </div>
+    </section>
 
-    <section class="sigma-cta-box">
     <!-- Bottom CTA -->
     <section class="sigma-footer-cta">
-<div>
-        <h3 style="margin: 0 0 4px 0;">Sigma Se Judna Chahte Hain?</h3>
-        <p style="margin: 0; color: #334155;">Apni inquiry bhejein ya Business Community Plans bhi dekhein.</p>
+      <div>
         <h3>Sigma Buy &amp; Burn + 80-Week Pool की पूरी जानकारी लें</h3>
         <p>Plan A या Plan B से शुरुआत करने और शनिवार पूल लेज़र से जुड़ने के लिए अभी संपर्क करें।</p>
-</div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-        <a href="contact.html?topic=Sigma%20Hub" class="btn-sigma-go">🚀 Sigma Inquiry Bhejein</a>
-        <a href="income.html" class="btn-sigma-alt">🤝 Business Community Plans</a>
+      </div>
       <div class="cta-group">
         <a href="business.html" class="btn-gold">Business Pool Page →</a>
         <a href="https://wa.me/919889883193?text=Namaste%2C%20mujhe%20Sigma%20Plan%20A%20/%20Plan%20B%20aur%20Pool%20Plan%20me%20judna%20hai." target="_blank" class="btn-green">💬 WhatsApp</a>
         <a href="contact.html" class="btn-glass">Contact Page</a>
-</div>
-</section>
+      </div>
+    </section>
 
-</div>
+  </div>
 
-<footer>
-@@ -182,5 +622,42 @@ <h3 style="margin: 0 0 4px 0;">Sigma Se Judna Chahte Hain?</h3>
-</div>
-</footer>
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div class="social-links">
+      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
+      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
+      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
+    </div>
+  </footer>
 
   <script>
     let currentSigmaWeekly = 2500;
