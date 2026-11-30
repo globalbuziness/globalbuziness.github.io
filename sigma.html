@@ -1,216 +1,28 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sigma Hub — Price History, Roadmap &amp; dApp | Global Buziness</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIG6 Price History & ATH / ATL Tracker (sigma.html)</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    :root {
-      --bg-obsidian: #070b14;
-      --bg-surface: #ffffff;
-      --bg-soft: #f8fafc;
-      --gold: #f5b921;
-      --gold-bright: #ffd454;
-      --emerald: #10b981;
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --border-light: #e2e8f0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      background: var(--bg-soft);
-      color: var(--text-dark);
       margin: 0;
-    }
-
-    .sigma-hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 85% 20%, rgba(245, 185, 33, 0.22), transparent 42%),
-        radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.16), transparent 45%),
-        linear-gradient(135deg, #060a13 0%, #0f1c36 55%, #162447 100%);
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 34px 28px;
-      margin: 24px 0;
-      border: 1px solid rgba(245, 185, 33, 0.35);
-      box-shadow: 0 20px 45px rgba(7, 11, 20, 0.22);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-      align-items: center;
-    }
-
-    .sigma-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 185, 33, 0.14);
-      border: 1px solid rgba(245, 185, 33, 0.45);
-      color: var(--gold-bright);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      margin-bottom: 14px;
-    }
-
-    .sigma-hero h1 {
-      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
-      line-height: 1.2;
-      margin: 0 0 14px 0;
-      color: #ffffff;
-    }
-
-    .sigma-hero h1 span {
-      background: linear-gradient(90deg, #ffd454, #f59e0b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .sigma-hero p {
-      color: #cbd5e1;
-      font-size: 1rem;
-      line-height: 1.7;
-      margin: 0 0 22px 0;
-    }
-
-    .sigma-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-gold-glow {
-      background: linear-gradient(135deg, #ffd454, #f59e0b);
-      color: #070b14;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
-      transition: transform 0.2s ease;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-gold-glow:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-whatsapp {
-      background: #16a34a;
-      color: #ffffff;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
-      transition: transform 0.2s ease;
-    }
-
-    .btn-whatsapp:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-outline-glass {
-      background: rgba(255, 255, 255, 0.06);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .sigma-visual-frame {
-      background: #0b1120;
-      border-radius: 16px;
-      padding: 10px;
-      border: 1px solid rgba(245, 185, 33, 0.4);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .sigma-visual-frame img {
-      width: 100%;
-      border-radius: 10px;
-      display: none;
-    }
-
-    .sigma-poster-fallback {
-      display: block;
-      background: linear-gradient(145deg, #111c33, #0a101d);
-      border: 1px dashed rgba(245, 185, 33, 0.5);
-      border-radius: 10px;
-      padding: 28px 18px;
-      text-align: center;
-    }
-
-    .sigma-poster-fallback strong {
-      display: block;
-      color: var(--gold-bright);
-      font-size: 1.25rem;
-      margin-bottom: 6px;
-    }
-
-    .sigma-poster-fallback span {
-      color: #cbd5e1;
-      font-size: 0.92rem;
-    }
-
-    .sigma-frame-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 6px 4px;
-      font-size: 0.84rem;
-      color: #e2e8f0;
-    }
-
-    .three-pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin: 24px 0;
-    }
-
-    .pillar-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-top: 4px solid var(--gold);
-      border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.04);
+      background: #060913;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-
-    .pillar-box h3 {
-      margin: 0 0 10px 0;
-      font-size: 1.12rem;
-      color: var(--text-dark);
+    .tracker-box {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: #0b1020;
+      border: 1px solid #1e293b;
+      padding: 20px;
+      border-radius: 16px;
     }
-
-    .pillar-box p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.93rem;
-      line-height: 1.6;
-    }
-
-    .analytics-panel {
-      background: linear-gradient(160deg, #0b1324 0%, #132240 100%);
-      color: #ffffff;
-      border: 1px solid rgba(245, 185, 33, 0.35);
-      border-radius: 18px;
-      padding: 24px;
-      margin: 26px 0;
-      box-shadow: 0 14px 32px rgba(7, 11, 20, 0.18);
-    }
-
-    .panel-head {
+    .tracker-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -218,921 +30,416 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-
-    .panel-head h2 {
+    .tracker-title {
       margin: 0;
-      font-size: 1.25rem;
-      color: var(--gold-bright);
+      color: #fbbf24;
+      font-size: 19px;
+      font-weight: 700;
     }
-
-    .tf-tabs {
+    .tracker-subtitle {
+      margin: 4px 0 0;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+    .status-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: #131c31;
+      border: 1px solid #2b3a55;
+      color: #cbd5e1;
+    }
+    .controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
-
-    .tf-btn {
-      background: rgba(255, 255, 255, 0.08);
+    .btn {
+      background: #131c31;
       color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 8px 14px;
+      border: 1px solid #2b3a55;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
       cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.15s ease;
     }
-
-    .tf-btn.active {
-      background: linear-gradient(135deg, #ffd454, #f59e0b);
-      color: #070b14;
-      border-color: #ffd454;
-    }
-
-    .ohlc-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .ohlc-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .ohlc-card small {
-      display: block;
-      color: #94a3b8;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .ohlc-card strong {
-      font-size: 1.15rem;
-      color: #ffffff;
-    }
-
-    .ohlc-card.ath strong {
-      color: #4ade80;
-    }
-
-    .ohlc-card.atl strong {
+    .btn:hover {
+      border-color: #fbbf24;
       color: #fbbf24;
     }
-
-    .chart-wrap {
-      position: relative;
-      height: 310px;
-      width: 100%;
-      background: rgba(6, 10, 19, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 12px;
-      box-sizing: border-box;
+    .btn.active {
+      background: #f59e0b;
+      color: #0b1020;
+      border-color: #f59e0b;
     }
-
-    .sheet-table-wrap {
-      overflow-x: auto;
-      margin-top: 16px;
-    }
-
-    .price-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-    }
-
-    .price-table th,
-    .price-table td {
-      padding: 10px 8px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .price-table th {
-      color: var(--gold-bright);
-      font-weight: 800;
-    }
-
-    .sheet-form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.18);
-    }
-
-    .sheet-form-grid input,
-    .sheet-form-grid select {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      padding: 9px 10px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-    }
-
-    .sheet-form-grid input::placeholder {
-      color: #94a3b8;
-    }
-
-    .sync-status {
-      font-size: 0.82rem;
-      color: #86efac;
-      margin-top: 8px;
-    }
-
-    .roadmap-milestones {
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-top: 16px;
+      margin-bottom: 18px;
     }
-
-    .rm-card {
-      background: rgba(255, 255, 255, 0.06);
-      border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .rm-card small {
-      display: block;
-      color: var(--gold-bright);
-      font-weight: 800;
-      font-size: 0.78rem;
-    }
-
-    .rm-card strong {
-      display: block;
-      margin: 4px 0;
-      font-size: 1rem;
-      color: #ffffff;
-    }
-
-    .rm-card span {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin: 24px 0;
-    }
-
-    .guide-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-    }
-
-    .guide-card h2 {
-      margin: 0 0 10px 0;
-      font-size: 1.2rem;
-    }
-
-    .guide-card.dark-card {
-      background: linear-gradient(160deg, #0b1324 0%, #132240 100%);
-      color: #ffffff;
-      border: 1px solid rgba(245, 185, 33, 0.35);
-    }
-
-    .guide-card.dark-card h2,
-    .guide-card.dark-card h3 {
-      color: var(--gold-bright);
-    }
-
-    .guide-card.dark-card p,
-    .guide-card.dark-card li {
-      color: #e2e8f0;
-    }
-
-    .step-list {
-      margin: 12px 0 0 0;
-      padding-left: 20px;
-    }
-
-    .step-list li {
-      margin-bottom: 10px;
-      font-size: 0.93rem;
-      line-height: 1.6;
-      color: #1e293b;
-    }
-
-    .step-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .contract-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin: 24px 0;
-    }
-
-    .contract-bar {
-      background: linear-gradient(135deg, #0b1324 0%, #162447 100%);
-      color: #ffffff;
-      border: 1px solid rgba(245, 185, 33, 0.45);
-      border-radius: 18px;
-      padding: 22px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .contract-bar small {
-      display: block;
-      color: var(--gold-bright);
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      margin-bottom: 4px;
-    }
-
-    .contract-addr {
-      font-family: monospace;
-      font-size: 0.92rem;
-      word-break: break-all;
-      color: #f8fafc;
-    }
-
-    .contract-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .copy-btn {
-      background: linear-gradient(135deg, #ffd454, #f59e0b);
-      color: #070b14;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .open-dapp-mini {
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-    }
-
-    .open-dapp-mini:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-    }
-
-    .disclaimer-note {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #78350f;
+    .stat-card {
+      background: #131c31;
+      border: 1px solid #243049;
       border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      margin: 20px 0;
+      padding: 14px 16px;
     }
-
-    .sigma-closing {
-      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 26px;
-      margin: 26px 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+    .stat-card .label {
+      font-size: 11px;
+      color: #94a3b8;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
-
-    .sigma-closing h3 {
-      margin: 0 0 6px 0;
-      color: #ffffff;
-      font-size: 1.25rem;
+    .stat-card .val {
+      font-size: 22px;
+      font-weight: 700;
     }
-
-    .sigma-closing p {
-      margin: 0;
-      color: #d1fae5;
-    }
-
-    .sigma-closing-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    footer {
-      background: var(--bg-obsidian);
+    .stat-card .sub {
+      font-size: 12px;
       color: #cbd5e1;
-      text-align: center;
-      padding: 26px 16px;
-      margin-top: 32px;
-      border-top: 1px solid rgba(245, 185, 33, 0.25);
+      margin-top: 4px;
     }
-
-    footer p {
-      margin: 0 0 12px 0;
-      font-size: 0.92rem;
+    .chart-wrap {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 16px;
+      border-radius: 12px;
+      height: 320px;
+      margin-bottom: 18px;
     }
-
-    footer strong {
-      color: var(--gold-bright);
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
     }
-
-    .footer-links,
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 8px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #0f172a;
     }
-
-    .footer-links a,
-    .social-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.9rem;
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #1e293b;
+      white-space: nowrap;
+    }
+    th {
+      background: #131c31;
+      color: #fbbf24;
       font-weight: 600;
     }
-
-    .footer-links a:hover,
-    .social-links a:hover {
-      color: var(--gold-bright);
-    }
+    .pos { color: #22c55e; font-weight: 600; }
+    .neg { color: #ef4444; font-weight: 600; }
   </style>
 </head>
 <body>
-
-  <!-- Navigation Bar -->
-  <header>
-    <div class="navbar">
-      <a href="index.html" class="logo">Global<span>Buziness</span></a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="income.html">Income</a>
-        <a href="wealth.html">Wealth</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="education.html">Education</a>
-        <a href="retirement.html">Retirement</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="container">
-
-    <!-- Hero Section -->
-    <section class="sigma-hero">
+  <div class="tracker-box">
+    <div class="tracker-header">
       <div>
-        <div class="sigma-badge">SIGMA SIX • WEB3 ECOSYSTEM &amp; DAPP GUIDE</div>
-        <h1><span>Sigma Six (SIG6)</span> — Decentralized Web3 Asset &amp; dApp Ecosystem</h1>
-        <p>
-          Sigma Six एक smart-contract-based Web3 digital asset ecosystem है जिसे आप किसी भी supported Web3 wallet के माध्यम से official dApp पर buy और sell कर सकते हैं।
-        </p>
-        <div class="sigma-btn-row">
-          <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="btn-gold-glow">🚀 Sigma dApp Kholein</a>
-          <a href="business.html" class="btn-outline-glass">📊 80-Week Pool Plan</a>
-          <a href="https://wa.me/919889883193?text=Namaste%2C%20mujhe%20Sigma%20Six%20dApp%20aur%20buy%2Fsell%20process%20ki%20jankari%20chahiye." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Judein</a>
-        </div>
+        <h3 class="tracker-title">📈 SIG6 Price History & ATH / ATL Tracker (sigma.html)</h3>
+        <p class="tracker-subtitle">Jan–Jul in INR • Aug–Nov 2026 converted from USD at 1 USD = ₹95</p>
+        <div class="status-pill" id="syncStatus">Initializing...</div>
       </div>
-
-      <div class="sigma-visual-frame">
-        <img
-          src="sigma-1.jpg"
-          alt="Sigma Six - Next Gen Web3 Asset & dApp"
-          onload="this.style.display='block'; document.getElementById('sigma1Fallback').style.display='none';"
-          onerror="this.style.display='none'; document.getElementById('sigma1Fallback').style.display='block';"
-        >
-        <div id="sigma1Fallback" class="sigma-poster-fallback">
-          <strong>SIGMA SIX (SIG6)</strong>
-          <span>Decentralized Web3 Asset &amp; dApp Ecosystem</span>
-          <div style="margin-top: 10px; font-size: 0.82rem; color: #ffd454;">
-            Polygon • USDT / SIG6 • Wallet Ready
-          </div>
-        </div>
-        <div class="sigma-frame-caption">
-          <span>Sigma Six Ecosystem</span>
-          <strong style="color: var(--gold-bright);">SIG6 Hub</strong>
-        </div>
+      <div class="controls">
+        <button class="btn active" data-filter="all">All</button>
+        <button class="btn" data-filter="h1">Jan–Jul</button>
+        <button class="btn" data-filter="2026">Aug–Nov 2026 (USD×95)</button>
+        <button class="btn" id="refreshBtn" type="button">↻ Refresh</button>
       </div>
-    </section>
-
-    <!-- Core 3 Questions -->
-    <section class="three-pillars">
-      <div class="pillar-box">
-        <h3>1. Sigma Kya Hai?</h3>
-        <p>
-          Sigma Six (SIG6) एक decentralized Web3 token और dApp ecosystem है, जो smart contract के माध्यम से wallet-based buy/sell, rewards, और on-chain tracking की सुविधा देता है।
-        </p>
-      </div>
-
-      <div class="pillar-box">
-        <h3>2. Sigma Kyun Zaroori Hai?</h3>
-        <p>
-          यह ecosystem users को self-custody wallet control, transparent smart contract interaction, और structured community participation का एक सीधा digital माध्यम प्रदान करता है।
-        </p>
-      </div>
-
-      <div class="pillar-box">
-        <h3>3. Portfolio Me Sigma Ka Hona Kyun Zaroori Hai?</h3>
-        <p>
-          अपने portfolio में Web3 digital asset रखने से आपको decentralized ecosystem से जुड़ने का अवसर मिलता है, और इसे आप <strong>80-Week Business Pool</strong> जैसे disciplined plans के साथ संतुलित रख सकते हैं।
-        </p>
-      </div>
-    </section>
-
-    <!-- Price History Graph -->
-    <section class="analytics-panel">
-      <div class="panel-head">
-        <h2>📈 SIG6 Price History &amp; ATH / ATL Tracker (Google Sheet Sync)</h2>
-        <div class="tf-tabs">
-          <button type="button" class="tf-btn active" onclick="setPriceTimeframe('Daily', this)">Daily</button>
-          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Monthly', this)">Monthly</button>
-          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Quarterly', this)">Quarterly</button>
-          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Yearly', this)">Yearly</button>
-        </div>
-      </div>
-
-      <div class="ohlc-strip">
-        <div class="ohlc-card">
-          <small>OPEN PRICE (<span id="tfMetricLabel">Daily</span>)</small>
-          <strong id="kpiOpen">$0.1000</strong>
-        </div>
-        <div class="ohlc-card">
-          <small>CLOSE PRICE (<span id="tfMetricCloseLabel">Daily</span>)</small>
-          <strong id="kpiClose">$0.1180</strong>
-        </div>
-        <div class="ohlc-card ath">
-          <small>ALL-TIME HIGH (ATH)</small>
-          <strong id="kpiAth">$0.1250</strong>
-        </div>
-        <div class="ohlc-card atl">
-          <small>ALL-TIME LOW (ATL)</small>
-          <strong id="kpiAtl">$0.1000</strong>
-        </div>
-      </div>
-
-      <div class="chart-wrap">
-        <canvas id="priceHistoryChart"></canvas>
-      </div>
-
-      <div class="sheet-table-wrap">
-        <table class="price-table">
-          <thead>
-            <tr>
-              <th>Date / Period</th>
-              <th>Timeframe</th>
-              <th>Open Price</th>
-              <th>Close Price</th>
-              <th>ATH</th>
-              <th>ATL</th>
-            </tr>
-          </thead>
-          <tbody id="priceHistoryTbody"></tbody>
-        </table>
-      </div>
-
-      <div class="sheet-form-grid">
-        <input type="text" id="inDate" placeholder="Date (e.g. 2026-11-30)">
-        <select id="inTimeframe">
-          <option value="Daily">Daily</option>
-          <option value="Monthly">Monthly</option>
-          <option value="Quarterly">Quarterly</option>
-          <option value="Yearly">Yearly</option>
-        </select>
-        <input type="number" step="0.0001" id="inOpen" placeholder="Open Price">
-        <input type="number" step="0.0001" id="inClose" placeholder="Close Price">
-        <input type="number" step="0.0001" id="inAth" placeholder="ATH">
-        <input type="number" step="0.0001" id="inAtl" placeholder="ATL">
-        <button type="button" class="btn-gold-glow" style="padding: 9px 14px;" onclick="savePriceToSheet()">💾 Save to Sheet</button>
-      </div>
-      <div class="sync-status" id="sheetSyncStatus">Google Sheet Status: Ready</div>
-    </section>
-
-    <!-- Future Roadmap Graph -->
-    <section class="analytics-panel">
-      <div class="panel-head">
-        <h2>🚀 Sigma Six Future Roadmap &amp; Yearly Vision Graph</h2>
-        <span style="color: #94a3b8; font-size: 0.86rem;">Sheet Tab: <strong>Roadmap</strong></span>
-      </div>
-
-      <div class="chart-wrap">
-        <canvas id="roadmapChart"></canvas>
-      </div>
-
-      <div class="roadmap-milestones" id="roadmapCards"></div>
-    </section>
-
-    <!-- Step-by-Step Buy & Sell Guide -->
-    <section class="guide-grid">
-      <div class="guide-card">
-        <h2>💳 ZebPay aur Onramp se USDT Kaise Khareedein</h2>
-        <p style="color: var(--text-muted); font-size: 0.93rem; line-height: 1.6;">
-          Sigma dApp par buy karne ke liye aapke Web3 wallet me <strong>USDT</strong> (aur network gas ke liye thoda <strong>POL</strong>) hona chahiye।
-        </p>
-        <ol class="step-list">
-          <li>
-            <strong>Onramp ke zariye:</strong> Apna Web3 wallet address paste karein, INR amount chunein, UPI/bank payment poora karein aur USDT seedha wallet me prapt karein।
-          </li>
-          <li>
-            <strong>ZebPay ke zariye:</strong> ZebPay account me INR deposit karke USDT khareedein। Withdraw karte samay <strong>Polygon Network</strong> chunein aur apna Web3 wallet address daal kar transfer karein।
-          </li>
-          <li>
-            <strong>Gas Fee ka Dhyaan:</strong> Polygon network par approval aur buy/sell transaction ke liye wallet me thoda <strong>POL</strong> balance rakhein।
-          </li>
-        </ol>
-      </div>
-
-      <div class="guide-card dark-card">
-        <h2>🦊 MetaMask / Web3 Wallet me Buy aur Sell Ka Tarika</h2>
-        <ol class="step-list">
-          <li>
-            <strong>Wallet Connect Karein:</strong> MetaMask, Trust Wallet, TokenPocket ya SafePal ke DApp browser me <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" style="color: var(--gold-bright);">Sigma Six dApp</a> kholein aur <strong>Connect Wallet</strong> dabayein।
-          </li>
-          <li>
-            <strong>Buy Karne Ka Tarika:</strong> <strong>BUY</strong> tab me <code>SIG6</code> ki matra daalein (ya <strong>MAX</strong> chunein), pehle <strong>Step 1: Approve USDT</strong> confirm karein aur phir <strong>Step 2: Buy SIGMA</strong> transaction approve karein।
-          </li>
-          <li>
-            <strong>Sell Karne Ka Tarika:</strong> <strong>SELL</strong> tab par jayein, sell karne wale <code>SIG6</code> tokens ki sankhya daalein, current sell rate dekhein aur transaction confirm karke <code>USDT</code> wallet me lein।
-          </li>
-          <li>
-            <strong>INR me Nikalna (Optional):</strong> Wallet me aaye <code>USDT</code> ko aap zaroorat anusaar ZebPay ya Onramp flow ke madhyam se INR me convert kar sakte hain।
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Smart Contract & dApp Address Boxes -->
-    <section class="contract-stack">
-      <div class="contract-bar">
-        <div>
-          <small>OFFICIAL SIGMA SIX CONTRACT ADDRESS</small>
-          <div class="contract-addr" id="sigmaContractAddr">0xaF215838d156F7d348A6d56cA962cbC680A2153F</div>
-        </div>
-        <div class="contract-actions">
-          <button type="button" class="copy-btn" onclick="copyTextValue('sigmaContractAddr', this)">📋 Copy Contract</button>
-        </div>
-      </div>
-
-      <div class="contract-bar">
-        <div>
-          <small>OFFICIAL SIGMA SIX DAPP ADDRESS</small>
-          <div class="contract-addr" id="sigmaDappAddr">https://sig-6.github.io/Sigma_Six/index.html</div>
-        </div>
-        <div class="contract-actions">
-          <button type="button" class="copy-btn" onclick="copyTextValue('sigmaDappAddr', this)">📋 Copy DApp</button>
-          <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="open-dapp-mini">🚀 Open</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="disclaimer-note">
-      <strong>सूचना:</strong> Digital assets, crypto/Web3 tokens aur community plans me market rate, network fees aur rule conditions samay ke saath badal sakti hain। Kisi bhi transaction ya allocation se pehle dApp par live rates, contract address aur apne risk level ki pushti avashya karein।
     </div>
 
-    <!-- Closing CTA -->
-    <section class="sigma-closing">
-      <div>
-        <h3>Sigma dApp ya Business Pool ke baare me aage badhein</h3>
-        <p>Seedha dApp kholein, 80-week pool plan dekhein, ya kisi sawaal ke liye Contact page par sampark karein।</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">OPEN PRICE (INR)</div>
+        <div class="val" id="openVal">₹2.9000</div>
+        <div class="sub" id="openSub">January</div>
       </div>
-      <div class="sigma-closing-actions">
-        <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="btn-gold-glow">🚀 dApp Par Janein</a>
-        <a href="contact.html" class="btn-outline-glass">📝 Contact Page</a>
-        <a href="https://wa.me/919889883193?text=Namaste%2C%20mujhe%20Sigma%20Six%20ke%20baare%20me%20aur%20jankari%20chahiye." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Judein</a>
+      <div class="stat-card">
+        <div class="label">CLOSE PRICE (INR)</div>
+        <div class="val" id="closeVal">₹86.6875</div>
+        <div class="sub" id="closeSub">November 2026</div>
       </div>
-    </section>
+      <div class="stat-card">
+        <div class="label">ALL-TIME HIGH (CLOSE INR)</div>
+        <div class="val pos" id="athVal">₹86.6875</div>
+        <div class="sub" id="athSub">November 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">ALL-TIME LOW (OPEN INR)</div>
+        <div class="val" style="color:#f59e0b;" id="atlVal">₹2.9000</div>
+        <div class="sub" id="atlSub">January</div>
+      </div>
+    </div>
 
+    <div class="chart-wrap">
+      <canvas id="sig6Chart"></canvas>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Original USD (Open / Close)</th>
+            <th>Open (INR)</th>
+            <th>Close (INR)</th>
+            <th>Change (INR)</th>
+            <th>Change %</th>
+            <th>Multiplier</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
   </div>
 
-  <footer>
-    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="business.html">Business Pool</a>
-      <a href="income.html">Income</a>
-      <a href="wealth.html">Wealth</a>
-      <a href="retirement.html">Retirement</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact Page</a>
-    </div>
-    <div class="social-links">
-      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
-      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
-      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
-      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
-    </div>
-  </footer>
-
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjaUm2l55ToJNZoe9q_nxSdXQm5oeQiU5xPyByGO9tyPiceacQc9izD0dpZ9Nsrmhi/exec";
+    const USD_TO_INR = 95;
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjaUm2l55ToJNZoe9q_nxSdXQm5oeQiU5xPyByGO9tyPiceacQc9izD0dpZ9Nsrmhi/exec";
+    const USD_MONTHS = ["august 2026", "october 2026", "november 2026", "aug", "sep", "oct", "nov"];
 
-    let priceRows = [
-      { Date: "Day 1", Timeframe: "Daily", Open: 0.1000, Close: 0.1040, ATH: 0.1050, ATL: 0.1000 },
-      { Date: "Day 2", Timeframe: "Daily", Open: 0.1040, Close: 0.1095, ATH: 0.1110, ATL: 0.1035 },
-      { Date: "Day 3", Timeframe: "Daily", Open: 0.1095, Close: 0.1140, ATH: 0.1160, ATL: 0.1090 },
-      { Date: "Day 4", Timeframe: "Daily", Open: 0.1140, Close: 0.1180, ATH: 0.1250, ATL: 0.1130 },
-
-      { Date: "Month 1", Timeframe: "Monthly", Open: 0.1000, Close: 0.1180, ATH: 0.1250, ATL: 0.1000 },
-      { Date: "Month 2", Timeframe: "Monthly", Open: 0.1180, Close: 0.1420, ATH: 0.1480, ATL: 0.1170 },
-      { Date: "Month 3", Timeframe: "Monthly", Open: 0.1420, Close: 0.1690, ATH: 0.1750, ATL: 0.1400 },
-
-      { Date: "Q1", Timeframe: "Quarterly", Open: 0.1000, Close: 0.1690, ATH: 0.1750, ATL: 0.1000 },
-      { Date: "Q2", Timeframe: "Quarterly", Open: 0.1690, Close: 0.2350, ATH: 0.2450, ATL: 0.1680 },
-      { Date: "Q3", Timeframe: "Quarterly", Open: 0.2350, Close: 0.3100, ATH: 0.3200, ATL: 0.2300 },
-      { Date: "Q4", Timeframe: "Quarterly", Open: 0.3100, Close: 0.4000, ATH: 0.4150, ATL: 0.3050 },
-
-      { Date: "2026", Timeframe: "Yearly", Open: 0.1000, Close: 0.4000, ATH: 0.4150, ATL: 0.1000 },
-      { Date: "2027 (Est)", Timeframe: "Yearly", Open: 0.4000, Close: 0.8500, ATH: 0.9000, ATL: 0.3900 },
-      { Date: "2028 (Est)", Timeframe: "Yearly", Open: 0.8500, Close: 1.5000, ATH: 1.6000, ATL: 0.8200 }
+    const fallbackRows = [
+      { month: "January", openINR: 2.9000, closeINR: 9.0000, openUSD: null, closeUSD: null, changePct: 210.34, direction: "Increase", multiplier: 3.10 },
+      { month: "February", openINR: 9.0000, closeINR: 11.0000, openUSD: null, closeUSD: null, changePct: 22.22, direction: "Increase", multiplier: 1.22 },
+      { month: "March", openINR: 11.0000, closeINR: 41.0000, openUSD: null, closeUSD: null, changePct: 272.73, direction: "Increase", multiplier: 3.73 },
+      { month: "April", openINR: 41.0000, closeINR: 64.0000, openUSD: null, closeUSD: null, changePct: 56.10, direction: "Increase", multiplier: 1.56 },
+      { month: "May", openINR: 64.0000, closeINR: 77.0000, openUSD: null, closeUSD: null, changePct: 20.31, direction: "Increase", multiplier: 1.20 },
+      { month: "June", openINR: 77.0000, closeINR: 81.0000, openUSD: null, closeUSD: null, changePct: 5.25, direction: "Increase", multiplier: 1.05 },
+      { month: "July", openINR: 81.0000, closeINR: 86.0000, openUSD: null, closeUSD: null, changePct: 6.17, direction: "Increase", multiplier: 1.06 },
+      { month: "August 2026", openUSD: 0.903500, closeUSD: 0.905300, changePct: 0.20, direction: "Increase" },
+      { month: "October 2026", openUSD: 0.906700, closeUSD: 0.904300, changePct: 0.26, direction: "Decrease" },
+      { month: "November 2026", openUSD: 0.915700, closeUSD: 0.912500, changePct: 0.35, direction: "Decrease" }
     ];
 
-    let roadmapRows = [
-      { Phase: "Phase 1", Timeline: "2026 Q1–Q2", TargetPrice: 0.18, Milestone: "Polygon Smart Contract & dApp Launch", ProgressPct: 100 },
-      { Phase: "Phase 2", Timeline: "2026 Q3–Q4", TargetPrice: 0.40, Milestone: "Community Pool & 5-Level Network Expansion", ProgressPct: 75 },
-      { Phase: "Phase 3", Timeline: "2027", TargetPrice: 0.85, Milestone: "Merchant Utility & Cross-Ecosystem Integration", ProgressPct: 35 },
-      { Phase: "Phase 4", Timeline: "2028", TargetPrice: 1.50, Milestone: "Global Liquidity & Automated Treasury Scaling", ProgressPct: 15 }
-    ];
+    let rows = [];
+    let currentFilter = "all";
+    let chartInstance = null;
 
-    let currentTimeframe = "Daily";
-    let priceChartInstance = null;
-    let roadmapChartInstance = null;
-
-    function fmtPrice(val) {
-      const n = Number(val);
-      return "$" + (Number.isFinite(n) ? n : 0).toFixed(4);
+    function parseNum(val) {
+      if (typeof val === "number") return Number.isFinite(val) ? val : null;
+      if (val === null || val === undefined || val === "") return null;
+      const num = parseFloat(String(val).replace(/[^0-9.-]+/g, ""));
+      return Number.isFinite(num) ? num : null;
     }
 
-    function setPriceTimeframe(tf, btnEl) {
-      currentTimeframe = tf;
-      document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderPriceSection();
+    function normalizeRows(list) {
+      return list.map(item => {
+        const month = String(item.month ?? item.Month ?? "").trim();
+        const isUsdRow = USD_MONTHS.includes(month.toLowerCase());
+
+        const rawOpen = parseNum(
+          item.openINR ?? item["Opening Price (INR)"] ?? item.openUSD ?? item["Opening Price (USDT)"] ?? item["Opening Price"] ?? item.Open
+        );
+        const rawClose = parseNum(
+          item.closeINR ?? item["Closing Price (INR)"] ?? item.closeUSD ?? item["Closing Price (USDT)"] ?? item["Closing Price"] ?? item.Close
+        );
+
+        if (!month || rawOpen === null || rawClose === null) return null;
+
+        const openUSD = item.openUSD ?? (isUsdRow ? rawOpen : parseNum(item["Original USD Price (Open)"]));
+        const closeUSD = item.closeUSD ?? (isUsdRow ? rawClose : parseNum(item["Original USD Price (Close)"]));
+
+        const openINR = +(isUsdRow && item.openINR == null ? rawOpen * USD_TO_INR : rawOpen).toFixed(4);
+        const closeINR = +(isUsdRow && item.closeINR == null ? rawClose * USD_TO_INR : rawClose).toFixed(4);
+        const changeINR = +(closeINR - openINR).toFixed(4);
+        const multiplier = item.multiplier != null
+          ? +Number(item.multiplier).toFixed(4)
+          : (openINR > 0 ? +(closeINR / openINR).toFixed(4) : 1);
+
+        const pctRaw = parseNum(item.changePct ?? item["Change %"] ?? item["Growth (%)"]);
+        const calcPct = openINR > 0 ? +((Math.abs(changeINR) / openINR) * 100).toFixed(2) : 0;
+        const changePct = pctRaw !== null ? Math.abs(pctRaw) : calcPct;
+        const direction = item.direction || item.dir || (changeINR >= 0 ? "Increase" : "Decrease");
+
+        return {
+          month,
+          openUSD: openUSD ?? null,
+          closeUSD: closeUSD ?? null,
+          openINR,
+          closeINR,
+          changeINR,
+          changePct,
+          direction,
+          multiplier
+        };
+      }).filter(Boolean);
     }
 
-    function renderPriceSection() {
+    function extractRecords(json) {
+      if (Array.isArray(json)) return json;
+      if (json && Array.isArray(json.data)) return json.data;
+      if (json && Array.isArray(json.rows)) return json.rows;
+      if (json && Array.isArray(json.records)) return json.records;
+      return [];
+    }
+
+    async function fetchSheet3Data() {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "Fetching Sheet3 data...";
+
       try {
-        const filtered = priceRows.filter(r => String(r.Timeframe || "").trim().toLowerCase() === currentTimeframe.toLowerCase());
-        const rows = filtered.length ? filtered : priceRows;
-
-        const firstRow = rows[0] || { Open: 0 };
-        const lastRow = rows[rows.length - 1] || { Close: 0 };
-        const maxAth = Math.max(...rows.map(r => Number(r.ATH || r.Close || 0)));
-        const minAtl = Math.min(...rows.map(r => Number(r.ATL || r.Open || 0)));
-
-        document.getElementById("tfMetricLabel").textContent = currentTimeframe;
-        document.getElementById("tfMetricCloseLabel").textContent = currentTimeframe;
-        document.getElementById("kpiOpen").textContent = fmtPrice(firstRow.Open);
-        document.getElementById("kpiClose").textContent = fmtPrice(lastRow.Close);
-        document.getElementById("kpiAth").textContent = fmtPrice(maxAth);
-        document.getElementById("kpiAtl").textContent = fmtPrice(minAtl);
-
-        const tbody = document.getElementById("priceHistoryTbody");
-        tbody.innerHTML = rows.map(r => `
-          <tr>
-            <td>${r.Date || ""}</td>
-            <td>${r.Timeframe || ""}</td>
-            <td>${fmtPrice(r.Open)}</td>
-            <td><strong>${fmtPrice(r.Close)}</strong></td>
-            <td style="color:#4ade80;">${fmtPrice(r.ATH)}</td>
-            <td style="color:#fbbf24;">${fmtPrice(r.ATL)}</td>
-          </tr>
-        `).join("");
-
-        if (typeof Chart === "undefined") return;
-        const canvasEl = document.getElementById("priceHistoryChart");
-        if (!canvasEl) return;
-
-        const ctx = canvasEl.getContext("2d");
-        if (priceChartInstance) priceChartInstance.destroy();
-
-        priceChartInstance = new Chart(ctx, {
-          type: "line",
-          data: {
-            labels: rows.map(r => r.Date),
-            datasets: [
-              {
-                label: "Close Price ($)",
-                data: rows.map(r => Number(r.Close || 0)),
-                borderColor: "#ffd454",
-                backgroundColor: "rgba(255, 212, 84, 0.16)",
-                fill: true,
-                tension: 0.35,
-                borderWidth: 3
-              },
-              {
-                label: "Open Price ($)",
-                data: rows.map(r => Number(r.Open || 0)),
-                borderColor: "#38bdf8",
-                borderDash: [5, 5],
-                tension: 0.3,
-                borderWidth: 2
-              },
-              {
-                label: "ATH ($)",
-                data: rows.map(r => Number(r.ATH || 0)),
-                borderColor: "#4ade80",
-                tension: 0.25,
-                borderWidth: 2
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { labels: { color: "#e2e8f0" } }
-            },
-            scales: {
-              x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } },
-              y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.08)" } }
-            }
-          }
-        });
-      } catch (err) {
-        console.error("Price render error:", err);
-      }
-    }
-
-    function renderRoadmapSection() {
-      try {
-        const cardsWrap = document.getElementById("roadmapCards");
-        cardsWrap.innerHTML = roadmapRows.map(r => `
-          <div class="rm-card">
-            <small>${r.Phase || ""} • ${r.Timeline || ""} (${Number(r.ProgressPct || 0)}%)</small>
-            <strong>Target: $${Number(r.TargetPrice || 0).toFixed(2)}</strong>
-            <span>${r.Milestone || ""}</span>
-          </div>
-        `).join("");
-
-        if (typeof Chart === "undefined") return;
-        const canvasEl = document.getElementById("roadmapChart");
-        if (!canvasEl) return;
-
-        const ctx = canvasEl.getContext("2d");
-        if (roadmapChartInstance) roadmapChartInstance.destroy();
-
-        roadmapChartInstance = new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels: roadmapRows.map(r => `${r.Phase || ""} (${r.Timeline || ""})`),
-            datasets: [
-              {
-                label: "Roadmap Target Price ($)",
-                data: roadmapRows.map(r => Number(r.TargetPrice || 0)),
-                backgroundColor: "rgba(245, 185, 33, 0.82)",
-                borderColor: "#ffd454",
-                borderWidth: 1,
-                borderRadius: 8
-              },
-              {
-                label: "Completion Progress (%)",
-                data: roadmapRows.map(r => Number(r.ProgressPct || 0)),
-                type: "line",
-                borderColor: "#10b981",
-                backgroundColor: "#10b981",
-                tension: 0.3,
-                yAxisID: "y1"
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { labels: { color: "#e2e8f0" } }
-            },
-            scales: {
-              x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } },
-              y: { position: "left", ticks: { color: "#ffd454" }, grid: { color: "rgba(255,255,255,0.08)" } },
-              y1: { position: "right", min: 0, max: 100, ticks: { color: "#4ade80" }, grid: { drawOnChartArea: false } }
-            }
-          }
-        });
-      } catch (err) {
-        console.error("Roadmap render error:", err);
-      }
-    }
-
-    async function loadFromGoogleSheet() {
-      try {
-        document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Syncing...";
-        const res = await fetch(SCRIPT_URL + "?action=all");
+        const res = await fetch(APPS_SCRIPT_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
-        if (json && json.status === "ok" && json.data) {
-          if (Array.isArray(json.data.priceHistory) && json.data.priceHistory.length) {
-            priceRows = json.data.priceHistory;
-          }
-          if (Array.isArray(json.data.roadmap) && json.data.roadmap.length) {
-            roadmapRows = json.data.roadmap;
-          }
-          document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Live Data Loaded ✅";
-          renderPriceSection();
-          renderRoadmapSection();
-        } else {
-          document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Using Local Fallback Data";
+        const rawList = extractRecords(json);
+        const parsed = normalizeRows(rawList);
+
+        if (parsed.length > 0) {
+          rows = parsed;
+          const tabLabel = json.sheetName || "Sheet3";
+          statusEl.textContent = `Live from ${tabLabel} (${rows.length} rows • 1 USD = ₹${USD_TO_INR})`;
+          render(currentFilter);
+          return;
         }
+        throw new Error("No valid rows returned from script");
       } catch (err) {
-        document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Using Local Fallback Data";
+        console.warn("Using fallback dataset:", err);
+        rows = normalizeRows(fallbackRows);
+        statusEl.textContent = `Fallback INR data active (1 USD = ₹${USD_TO_INR})`;
+        render(currentFilter);
       }
     }
 
-    async function savePriceToSheet() {
-      const payload = {
-        type: "price",
-        date: document.getElementById("inDate").value.trim() || new Date().toISOString().slice(0, 10),
-        timeframe: document.getElementById("inTimeframe").value,
-        open: parseFloat(document.getElementById("inOpen").value),
-        close: parseFloat(document.getElementById("inClose").value),
-        ath: parseFloat(document.getElementById("inAth").value),
-        atl: parseFloat(document.getElementById("inAtl").value)
-      };
+    function getFilteredRows(filter) {
+      if (filter === "h1") return rows.filter(r => !r.month.includes("2026"));
+      if (filter === "2026") return rows.filter(r => r.month.includes("2026"));
+      return rows;
+    }
 
-      if (isNaN(payload.open) || isNaN(payload.close)) {
-        alert("Kripya Open aur Close price daalein.");
-        return;
-      }
-      if (isNaN(payload.ath)) payload.ath = Math.max(payload.open, payload.close);
-      if (isNaN(payload.atl)) payload.atl = Math.min(payload.open, payload.close);
+    function renderStats(subset) {
+      const first = subset[0];
+      const last = subset[subset.length - 1];
 
-      priceRows.push({
-        Date: payload.date,
-        Timeframe: payload.timeframe,
-        Open: payload.open,
-        Close: payload.close,
-        ATH: payload.ath,
-        ATL: payload.atl
+      let athRow = subset[0];
+      let atlRow = subset[0];
+      subset.forEach(r => {
+        if (r.closeINR > athRow.closeINR) athRow = r;
+        if (r.openINR < atlRow.openINR) atlRow = r;
       });
-      setPriceTimeframe(payload.timeframe);
 
-      try {
-        document.getElementById("sheetSyncStatus").textContent = "Saving to Google Sheet...";
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+      document.getElementById("openVal").textContent = `₹${first.openINR.toFixed(4)}`;
+      document.getElementById("openSub").textContent = first.openUSD != null
+        ? `${first.month} ($${first.openUSD.toFixed(6)} × 95)`
+        : first.month;
+
+      document.getElementById("closeVal").textContent = `₹${last.closeINR.toFixed(4)}`;
+      document.getElementById("closeSub").textContent = last.closeUSD != null
+        ? `${last.month} ($${last.closeUSD.toFixed(6)} × 95)`
+        : last.month;
+
+      document.getElementById("athVal").textContent = `₹${athRow.closeINR.toFixed(4)}`;
+      document.getElementById("athSub").textContent = athRow.month;
+
+      document.getElementById("atlVal").textContent = `₹${atlRow.openINR.toFixed(4)}`;
+      document.getElementById("atlSub").textContent = atlRow.month;
+    }
+
+    function renderTable(subset) {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = subset.map(r => {
+        const usdText = (r.openUSD != null && r.closeUSD != null)
+          ? `$${r.openUSD.toFixed(6)} → $${r.closeUSD.toFixed(6)}`
+          : "— (INR)";
+        const sign = r.changeINR >= 0 ? "+" : "";
+        const cls = r.changeINR >= 0 ? "pos" : "neg";
+        return `
+          <tr>
+            <td><strong>${r.month}</strong></td>
+            <td>${usdText}</td>
+            <td>₹${r.openINR.toFixed(4)}</td>
+            <td>₹${r.closeINR.toFixed(4)}</td>
+            <td class="${cls}">${sign}₹${r.changeINR.toFixed(4)}</td>
+            <td class="${cls}">${r.changePct.toFixed(2)}% ${r.direction}</td>
+            <td>${r.multiplier.toFixed(4)}×</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderChart(subset) {
+      const ctx = document.getElementById("sig6Chart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: subset.map(r => r.month),
+          datasets: [
+            {
+              label: "Close Price (INR)",
+              data: subset.map(r => r.closeINR),
+              borderColor: "#fbbf24",
+              backgroundColor: "rgba(251, 191, 36, 0.15)",
+              borderWidth: 2.5,
+              tension: 0.25,
+              fill: true
+            },
+            {
+              label: "Open Price (INR)",
+              data: subset.map(r => r.openINR),
+              borderColor: "#38bdf8",
+              borderDash: [5, 5],
+              borderWidth: 2,
+              tension: 0.25,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 8, right: 12, bottom: 4, left: 4 } },
+          plugins: {
+            legend: { labels: { color: "#e2e8f0" } }
+          },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(148,163,184,0.1)" } },
+            y: {
+              ticks: {
+                color: "#94a3b8",
+                callback: v => "₹" + Number(v).toFixed(2)
+              },
+              grid: { color: "rgba(148,163,184,0.1)" }
+            }
+          }
+        }
+      });
+    }
+
+    function render(filter = "all") {
+      currentFilter = filter;
+      const subset = getFilteredRows(filter);
+      if (!subset.length) return;
+      renderStats(subset);
+      renderTable(subset);
+      renderChart(subset);
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".btn[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".btn[data-filter]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          render(btn.dataset.filter);
         });
-        document.getElementById("sheetSyncStatus").textContent = "Saved to Google Sheet ✅";
-      } catch (err) {
-        document.getElementById("sheetSyncStatus").textContent = "Sheet save error: " + err.message;
-      }
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", () => {
+        fetchSheet3Data();
+      });
     }
 
-    function copyTextValue(elementId, btn) {
-      const text = document.getElementById(elementId).textContent.trim();
-      const originalLabel = btn.textContent;
-
-      function showCopied() {
-        btn.textContent = "✅ Copied!";
-        setTimeout(() => { btn.textContent = originalLabel; }, 2000);
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(showCopied).catch(() => {
-          fallbackCopy(text, showCopied);
-        });
-      } else {
-        fallbackCopy(text, showCopied);
-      }
-    }
-
-    function fallbackCopy(text, callback) {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      callback();
-    }
-
-    renderPriceSection();
-    renderRoadmapSection();
-    loadFromGoogleSheet();
+    bindEvents();
+    rows = normalizeRows(fallbackRows);
+    render("all");
+    fetchSheet3Data();
   </script>
-
 </body>
 </html>
