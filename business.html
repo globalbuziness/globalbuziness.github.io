@@ -608,6 +608,82 @@
       </div>
     </section>
 
+        <!-- Sigma vs Business Pool Comparison + Live Synergy Simulator -->
+    <section class="synergy-grid">
+      <div class="panel" style="margin: 0;">
+        <h2>🤝 Sigma + Business Pool साथ चलाने का गणित</h2>
+        <p style="color: var(--text-muted); font-size: 0.94rem; line-height: 1.6; margin-top: 0;">
+          दोनों प्लान की अवधि <strong>80 हफ्ते</strong> है। उदाहरण के लिए <strong>Plan A (₹1,00,000)</strong> और <strong>10% Pool Bid</strong> पर हर हफ्ते का कैशफ्लो इस प्रकार काम करता है:
+        </p>
+
+        <div class="flow-step">
+          <span>1. Sigma Plan A से साप्ताहिक आय</span>
+          <strong>+ ₹2,500</strong>
+        </div>
+        <div class="flow-step">
+          <span>2. Business Pool में शनिवार जमा</span>
+          <strong>− ₹2,000</strong>
+        </div>
+        <div class="flow-step">
+          <span>3. सीधी नकद बचत (Weekly Surplus)</span>
+          <strong>₹500 / हफ्ता</strong>
+        </div>
+        <div class="flow-step">
+          <span>4. 10% Pool Bid बचत हिस्सा (₹16,000 ÷ 79)</span>
+          <strong>+ ~₹202 / हफ्ता</strong>
+        </div>
+        <div class="flow-step total-highlight">
+          <span>कुल साप्ताहिक नेट लाभ (80 हफ्तों तक)</span>
+          <strong>~₹702 / हफ्ता (~₹56,160 कुल)</strong>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin: 10px 0 0 0;">
+          *इसके अलावा ज़रूरत पड़ने पर 80 हफ्तों में एक बार <strong>₹1,60,000 का पूल</strong> (10% बिड पर <strong>₹1,35,360</strong>) भी उपलब्ध रहता है।
+        </p>
+      </div>
+
+      <div class="panel calc-dark">
+        <h2>🧮 Sigma + Pool Weekly Synergy Calculator</h2>
+
+        <div class="plan-switch">
+          <button type="button" id="btnPlanA" class="plan-btn active" onclick="selectSigmaPlan(2500, 'Plan A')">
+            Plan A (₹2,500/wk)
+          </button>
+          <button type="button" id="btnPlanB" class="plan-btn" onclick="selectSigmaPlan(3750, 'Plan B')">
+            Plan B (₹3,750/wk)
+          </button>
+        </div>
+
+        <div class="slider-head">
+          <label for="sigmaBidRange">Pool बिड प्रतिशत चुनें (1% – 30%):</label>
+          <span class="badge-gold" id="sigmaBidLabel">10%</span>
+        </div>
+        <input id="sigmaBidRange" class="bid-input" type="range" min="1" max="30" value="10" oninput="calcSigmaSynergy()">
+
+        <div class="calc-row">
+          <span>Sigma साप्ताहिक प्राप्ति (<span id="selectedPlanName">Plan A</span>)</span>
+          <span id="sigmaWeeklyOut">₹2,500</span>
+        </div>
+        <div class="calc-row">
+          <span>Business Pool जमा (हर शनिवार)</span>
+          <span>− ₹2,000</span>
+        </div>
+        <div class="calc-row">
+          <span>सीधी साप्ताहिक बचत (Surplus)</span>
+          <span id="directSurplusOut">₹500</span>
+        </div>
+        <div class="calc-row">
+          <span>बिड बचत हिस्सा (<span id="bidPctText">10%</span> पर ÷ 79 सदस्य)</span>
+          <span id="bidShareAmt">+ ~₹202</span>
+        </div>
+
+        <div class="calc-total-box" id="combinedTotalBox">
+          कुल साप्ताहिक लाभ: ~₹702 / हफ्ता
+        </div>
+        <div class="calc-sub-note" id="eightyWeekNote">
+          80 हफ्तों में कुल संयुक्त लाभ: ~₹56,160 + ₹1,60,000 पूल फंड विकल्प
+        </div>
+      </div>
+    </section>
     <!-- Bottom CTA -->
     <section class="bc-closing">
       <div>
