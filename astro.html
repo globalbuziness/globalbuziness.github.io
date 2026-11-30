@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>astro.html — Name, Mobile, DOB & Kundli Chart</title>
+  <title>astro.html — Name, Mobile, DOB, Place of Birth & Kundli</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@
 
     .hero p {
       color: var(--text-muted);
-      max-width: 780px;
+      max-width: 820px;
       font-size: 0.96rem;
     }
 
@@ -127,6 +127,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .form-grid {
@@ -404,24 +405,24 @@
       <div class="brand">
         <span>✦ ASTRO.HTML — ANK & KUNDLI</span>
       </div>
-      <div class="badge-pill" id="summaryBadge">Name: — | Mob: — | M: — | B: — | Ishta: —</div>
+      <div class="badge-pill" id="summaryBadge">Name: — | Mob: — | M: — | B: — | Place: —</div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>Name, Mobile & DOB Numerology + Kundli Chart</h1>
+      <h1>Name, Mobile, DOB & Place of Birth + Kundli Chart</h1>
       <p>
-        Apna <strong>Naam</strong>, <strong>Mobile Number</strong>, aur <strong>Date of Birth (DOB)</strong> darj karein.
-        Har input se <strong>1–9</strong> ke beech single ank calculate hoga, aur DOB ke adhar par <strong>Kundli Chart</strong>,
-        <strong>5th House Ishta Devta</strong>, <strong>Mitra Grah</strong>, aur <strong>Dushman Grah</strong> turant dikhenge.
+        Apna <strong>Naam</strong>, <strong>Mobile Number</strong>, <strong>Date of Birth (DOB)</strong>, aur <strong>Place of Birth</strong> darj karein.
+        Naam, Mobile, aur DOB se <strong>1–9</strong> single ank calculate honge, aur DOB + Janam Sthan ke adhar par <strong>Kundli Chart</strong>,
+        <strong>5th House Ishta Devta</strong>, <strong>Mitra Grah</strong>, aur <strong>Dushman Grah</strong> dikhenge.
       </p>
     </section>
 
     <div class="grid-main">
       <section class="card">
         <div class="card-title">
-          <span>Input Details (1–9 Ank & Kundli)</span>
+          <span>Input Details (1–9 Ank & Janam Vivaran)</span>
         </div>
 
         <form id="astroForm" class="form-grid">
@@ -441,14 +442,31 @@
           </div>
 
           <div class="field">
-            <label for="birthTime">Janam Samay (Optional — Lagna Ref)</label>
+            <label for="birthTime">Janam Samay (Optional)</label>
             <input type="time" id="birthTime" value="08:30" />
           </div>
 
           <div class="field">
+            <label for="placeOfBirth">Place of Birth (Janam Sthan)</label>
+            <input type="text" id="placeOfBirth" list="citySuggestions" value="Mumbai" placeholder="Shehar ka naam likhein" required />
+            <datalist id="citySuggestions">
+              <option value="Mumbai"></option>
+              <option value="New Delhi"></option>
+              <option value="Varanasi"></option>
+              <option value="Jaipur"></option>
+              <option value="Kolkata"></option>
+              <option value="Bengaluru"></option>
+              <option value="Ahmedabad"></option>
+              <option value="Lucknow"></option>
+              <option value="Pune"></option>
+              <option value="Chennai"></option>
+            </datalist>
+          </div>
+
+          <div class="field full">
             <label for="lagnaMode">Lagna / Rashi Mode</label>
             <select id="lagnaMode">
-              <option value="auto" selected>Auto (DOB + Time se Approximate)</option>
+              <option value="auto" selected>Auto (DOB + Time + Place of Birth se)</option>
               <option value="manual">Manual Lagna Rashi (1–12 Chunav)</option>
             </select>
           </div>
@@ -522,7 +540,7 @@
         <div class="card">
           <div class="card-title">
             <span>1–9 Single Digit (Ank) Results</span>
-            <span class="badge-pill" id="rulingGrahaBadge">Graha: —</span>
+            <span class="badge-pill" id="placeBadge">Place: Mumbai</span>
           </div>
 
           <div class="ank-cards">
@@ -556,9 +574,9 @@
             </div>
 
             <div class="info-tile">
-              <h4>Lagna & 5th Bhav Rashi</h4>
+              <h4>Place of Birth & Lagna</h4>
               <div class="val" id="lagnaSummaryVal">-</div>
-              <div class="sub" id="lagnaLordSub">-</div>
+              <div class="sub" id="placeCoordsSub">-</div>
             </div>
 
             <div class="info-tile">
@@ -575,7 +593,7 @@
 
         <div class="card">
           <div class="card-title">
-            <span>North Indian Kundli Chart (DOB Adharit)</span>
+            <span>North Indian Kundli Chart (DOB & Place Adharit)</span>
             <span class="badge-pill">5th Bhav Highlighted</span>
           </div>
 
@@ -626,6 +644,20 @@
       9: "Guru", 10: "Shani", 11: "Shani", 12: "Guru"
     };
 
+    const CITY_COORDS = {
+      "mumbai": { label: "Mumbai", lat: "19.08°N", lon: "72.88°E", shift: 1 },
+      "new delhi": { label: "New Delhi", lat: "28.61°N", lon: "77.21°E", shift: 2 },
+      "delhi": { label: "Delhi", lat: "28.61°N", lon: "77.21°E", shift: 2 },
+      "varanasi": { label: "Varanasi", lat: "25.32°N", lon: "82.97°E", shift: 3 },
+      "jaipur": { label: "Jaipur", lat: "26.91°N", lon: "75.79°E", shift: 2 },
+      "kolkata": { label: "Kolkata", lat: "22.57°N", lon: "88.36°E", shift: 4 },
+      "bengaluru": { label: "Bengaluru", lat: "12.97°N", lon: "77.59°E", shift: 2 },
+      "ahmedabad": { label: "Ahmedabad", lat: "23.02°N", lon: "72.57°E", shift: 1 },
+      "lucknow": { label: "Lucknow", lat: "26.85°N", lon: "80.95°E", shift: 3 },
+      "pune": { label: "Pune", lat: "18.52°N", lon: "73.86°E", shift: 1 },
+      "chennai": { label: "Chennai", lat: "13.08°N", lon: "80.27°E", shift: 3 }
+    };
+
     const CHALDEAN_MAP = {
       A: 1, I: 1, J: 1, Q: 1, Y: 1,
       B: 2, K: 2, R: 2,
@@ -652,6 +684,24 @@
     let customRules = JSON.parse(JSON.stringify(DEFAULT_RULES));
     let selectedHouse = 5;
     let currentChartData = null;
+
+    function getPlaceInfo(placeStr) {
+      const raw = (placeStr || "Mumbai").trim();
+      const key = raw.toLowerCase();
+      if (CITY_COORDS[key]) {
+        return CITY_COORDS[key];
+      }
+      const code = key.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      const shift = (code % 6) + 1;
+      const latVal = (12 + (code % 24)).toFixed(2);
+      const lonVal = (70 + (code % 22)).toFixed(2);
+      return {
+        label: raw || "Custom Place",
+        lat: `${latVal}°N`,
+        lon: `${lonVal}°E`,
+        shift
+      };
+    }
 
     function reduceToSingleDigit(num) {
       let n = Math.abs(parseInt(num, 10) || 0);
@@ -684,7 +734,7 @@
       return ((lagnaRashi - 1 + (houseNum - 1)) % 12) + 1;
     }
 
-    function computeLagnaRashi(dobStr, timeStr, mode, manualVal) {
+    function computeLagnaRashi(dobStr, timeStr, placeStr, mode, manualVal) {
       if (mode === "manual") {
         return Math.min(12, Math.max(1, parseInt(manualVal, 10) || 1));
       }
@@ -694,7 +744,8 @@
       const [hh, mm] = (timeStr || "08:00").split(":").map(Number);
       const totalHours = (hh || 0) + ((mm || 0) / 60);
       const lagnaShift = Math.floor(totalHours / 2);
-      return (((month + day + lagnaShift - 1) % 12) + 12) % 12 + 1;
+      const placeInfo = getPlaceInfo(placeStr);
+      return (((month + day + lagnaShift + placeInfo.shift - 1) % 12) + 12) % 12 + 1;
     }
 
     function findRuleByGraha(grahaName) {
@@ -787,6 +838,7 @@
         <p><strong>Rashi:</strong> ${rashiNum} — ${rashiName}</p>
         <p><strong>Rashi Swami:</strong> ${lordName}</p>
         <p><strong>Sambandhit Devta:</strong> ${rule.devta}</p>
+        <p><strong>Janam Sthan:</strong> ${currentChartData.placeInfo.label} (${currentChartData.placeInfo.lat}, ${currentChartData.placeInfo.lon})</p>
         <p><strong>Graha Sthiti:</strong> ${planets.length ? planets.join(", ") : "Koi graha nahi"}</p>
       `;
     }
@@ -811,9 +863,11 @@
       const mobile = document.getElementById("mobileNo").value.trim();
       const dob = document.getElementById("dobInput").value;
       const time = document.getElementById("birthTime").value;
+      const place = document.getElementById("placeOfBirth").value.trim();
       const mode = document.getElementById("lagnaMode").value;
       const manualLagna = document.getElementById("manualLagna").value;
 
+      const placeInfo = getPlaceInfo(place);
       const nameRes = calcNameAnk(name);
       const mobileRes = calcDigitStringAnk(mobile);
 
@@ -824,7 +878,7 @@
       const mulankRes = reduceToSingleDigit(dayNum);
       const bhagyankRes = calcDigitStringAnk(allDobDigits);
 
-      const lagnaRashi = computeLagnaRashi(dob, time, mode, manualLagna);
+      const lagnaRashi = computeLagnaRashi(dob, time, place, mode, manualLagna);
       const fifthRashi = getHouseRashi(lagnaRashi, 5);
       const fifthLord = RASHI_LORD_MAP[fifthRashi];
       const fifthRule = findRuleByGraha(fifthLord);
@@ -843,21 +897,22 @@
       document.getElementById("bhagyankVal").textContent = bhagyankRes.value;
       document.getElementById("bhagyankTrace").textContent = bhagyankRes.trace;
 
-      document.getElementById("rulingGrahaBadge").textContent = `Mulank Graha: ${mulankRule.graha}`;
+      document.getElementById("placeBadge").textContent = `Place: ${placeInfo.label}`;
       document.getElementById("ishtaDevtaVal").textContent = fifthRule.devta;
       document.getElementById("fifthHouseInfo").textContent = `5th Bhav Rashi ${fifthRashi} (${RASHI_NAMES[fifthRashi]}) · Swami: ${fifthLord}`;
 
-      document.getElementById("lagnaSummaryVal").textContent = `Lagna: ${lagnaRashi} (${RASHI_NAMES[lagnaRashi]})`;
-      document.getElementById("lagnaLordSub").textContent = `5th Bhav: ${fifthRashi} (${RASHI_NAMES[fifthRashi]})`;
+      document.getElementById("lagnaSummaryVal").textContent = `${placeInfo.label} · Lagna ${lagnaRashi} (${RASHI_NAMES[lagnaRashi]})`;
+      document.getElementById("placeCoordsSub").textContent = `${placeInfo.lat}, ${placeInfo.lon} · 5th Bhav: ${fifthRashi} (${RASHI_NAMES[fifthRashi]})`;
 
       renderTags("mitraList", mulankRule.mitra, "tag-mitra");
       renderTags("dushmanList", mulankRule.dushman, "tag-dushman");
 
       document.getElementById("summaryBadge").textContent =
-        `Name:${nameRes.value} | Mob:${mobileRes.value} | M:${mulankRes.value} | B:${bhagyankRes.value} | Ishta:${fifthRule.devta}`;
+        `Name:${nameRes.value} | Mob:${mobileRes.value} | M:${mulankRes.value} | B:${bhagyankRes.value} | Place:${placeInfo.label}`;
 
       currentChartData = {
         lagnaRashi,
+        placeInfo,
         planetsByHouse: buildPlanetsByHouse(
           mulankRes.value,
           bhagyankRes.value,
@@ -895,7 +950,7 @@
       recalculateAll();
     });
 
-    ["fullName", "mobileNo", "dobInput", "birthTime", "lagnaMode", "manualLagna"].forEach(id => {
+    ["fullName", "mobileNo", "dobInput", "birthTime", "placeOfBirth", "lagnaMode", "manualLagna"].forEach(id => {
       document.getElementById(id).addEventListener("input", () => {
         if (id === "lagnaMode") {
           const isManual = document.getElementById("lagnaMode").value === "manual";
@@ -910,6 +965,7 @@
       document.getElementById("mobileNo").value = "9876543210";
       document.getElementById("dobInput").value = "1992-05-15";
       document.getElementById("birthTime").value = "08:30";
+      document.getElementById("placeOfBirth").value = "Mumbai";
       document.getElementById("lagnaMode").value = "auto";
       document.getElementById("manualLagnaWrap").style.display = "none";
       recalculateAll();
