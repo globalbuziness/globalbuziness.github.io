@@ -3,12 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact & Registration - Global Buziness</title>
+  <title>Contact & Join Community - Global Buziness</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Hero Banner matching Home Page */
+    .page-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .page-hero p {
+      margin: 0;
+      color: #e2e8f0;
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-card, .side-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .form-card h2, .side-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      color: #0f172a;
+    }
+
+    .form-sub {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .req-star {
+      color: #dc2626;
+      font-weight: 800;
+    }
+
+    .opt-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(90deg, #1d4ed8, #1e3a8a);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+    .status-ok {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .status-err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .quick-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .btn-wa {
+      display: block;
+      text-align: center;
+      background: #16a34a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+    .btn-bday-link {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #312e81, #5b21b6);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      border-top: 2px solid #2563eb;
+    }
+    footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Navigation Bar -->
+  <!-- Navigation Bar (Same as index.html) -->
   <header>
     <div class="navbar">
       <a href="index.html" class="logo">Global<span>Buziness</span></a>
@@ -19,6 +229,7 @@
         <a href="portfolio.html">Portfolio</a>
         <a href="education.html">Education</a>
         <a href="retirement.html">Retirement</a>
+        <a href="birthday.html">Birthday</a>
         <a href="about.html">About</a>
         <a href="contact.html" class="active">Contact</a>
       </nav>
@@ -27,104 +238,151 @@
 
   <div class="container">
 
-    <!-- Hero Banner -->
-    <section class="hero">
-      <h1>Humse Judein (Contact & Registration)</h1>
-      <p>Apna naam aur mobile number register karein—hamari team aapse sampark karegi.</p>
+    <section class="page-hero">
+      <span class="hero-badge">GLOBAL BUSINESS &amp; SIGMA BUSINESS COMMUNITY</span>
+      <h1>Community Join Karein &amp; Apni Details Register Karein</h1>
+      <p>
+        Long-term planning, Sigma updates, aur Business Community se judne ke liye apni details bharein. Aapki Date of Birth par hamari taraf se khas Birthday Wish aur Claim Sigma gift message bheja jaata hai.
+      </p>
     </section>
 
-    <!-- Client Registration Form -->
-    <div class="form-box">
-      <h2 style="margin-bottom: 8px; color: var(--primary-navy);">Client Registration Form</h2>
-      <p style="color: var(--text-muted); margin-bottom: 18px; font-size: 0.92rem;">
-        Sampark ke liye apni details bhar kar submit karein:
-      </p>
+    <div class="contact-grid">
 
-      <form id="clientForm">
-        <div class="form-group">
-          <label for="clientName">Poora Naam (Full Name)*</label>
-          <input type="text" id="clientName" name="name" placeholder="Apna naam likhein" required>
-        </div>
+      <!-- Registration / Contact Form -->
+      <div class="form-card">
+        <h2>📝 Registration &amp; Inquiry Form</h2>
+        <p class="form-sub">Star (<span class="req-star">*</span>) wali fields bharna zaroori hai.</p>
 
-        <div class="form-group">
-          <label for="clientMobile">Mobile Number (WhatsApp)*</label>
-          <input type="tel" id="clientMobile" name="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
-        </div>
+        <form id="gb-contact-form">
+          <div class="form-group">
+            <label for="name">Poora Naam (Full Name) <span class="req-star">*</span></label>
+            <input type="text" id="name" name="name" placeholder="Apna naam likhein" required>
+          </div>
 
-        <div class="form-group">
-          <label for="clientPlan">Kis Plan Mein Ruchi Hai?</label>
-          <select id="clientPlan" name="plan">
-            <option value="Daily Income">Daily Income</option>
-            <option value="Weekly Income">Weekly Income</option>
-            <option value="Monthly Income">Monthly Income</option>
-            <option value="Wealth & Goal Planner">Wealth & Goal Planner</option>
-            <option value="Portfolio Making">Portfolio Making</option>
-            <option value="Education Planning">Education Planning</option>
-            <option value="Retirement Planning">Retirement Planning</option>
-          </select>
-        </div>
+          <div class="form-group">
+            <label for="mobile">WhatsApp / Mobile Number <span class="req-star">*</span></label>
+            <input type="tel" id="mobile" name="mobile" placeholder="10 digit mobile number" pattern="[0-9]{10,13}" required>
+          </div>
 
-        <button type="submit" class="btn" id="submitBtn">Details Submit Karein</button>
-        <p id="formStatus" style="margin-top: 12px; font-weight: 600;"></p>
-      </form>
-    </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="dob">Date of Birth (DOB) <span class="req-star">*</span></label>
+              <input type="date" id="dob" name="dob" required>
+            </div>
 
-    <!-- Direct Connect Card -->
-    <div class="card" style="text-align: center; max-width: 600px; margin: 0 auto 30px auto;">
-      <h3>Humse Seedha Judein</h3>
-      <p>Kisi bhi sawaal ya guidance ke liye hamare social channels par sampark karein:</p>
-      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        <a href="https://wa.me/919889883193" target="_blank" class="btn">WhatsApp Par Baat Karein</a>
-        <a href="https://instagram.com/aapka-username" target="_blank" class="btn" style="background-color: var(--brand-blue);">Instagram Follow Karein</a>
+            <div class="form-group">
+              <label for="anniversary">Date of Anniversary <span class="opt-tag">(Optional)</span></label>
+              <input type="date" id="anniversary" name="anniversary">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="plan">Plan / Community Chunein <span class="req-star">*</span></label>
+            <select id="plan" name="plan" required>
+              <option value="">-- Select Plan / Community --</option>
+              <option value="Sigma">Sigma</option>
+              <option value="Business Community">Business Community</option>
+              <option value="Daily Income">Daily Income</option>
+              <option value="Weekly Income">Weekly Income</option>
+              <option value="Monthly Income">Monthly Income</option>
+              <option value="Portfolio Making">Portfolio Making</option>
+              <option value="Wealth & Goal Planning">Wealth &amp; Goal Planning</option>
+              <option value="Retirement Planning">Retirement Planning</option>
+              <option value="Education Planning">Education Planning</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submit-btn">Submit &amp; Join Community →</button>
+          <div id="form-status" class="status-msg"></div>
+        </form>
       </div>
-    </div>
 
+      <!-- Right Side Info & Birthday Page Shortcut -->
+      <div class="side-card">
+        <h2>🎂 Birthday Wishes &amp; Claim Sigma</h2>
+        <p style="font-size: 0.92rem; color: #334155;">
+          Hamari community mein har member ka janamdin (DOB) khaas hota hai. Birthday ke din hamari taraf se <strong>Birthday Wish</strong> ke saath <strong>Claim Your Sigma</strong> ka vishesh sandesh bheja jaata hai.
+        </p>
+
+        <div class="quick-links">
+          <a href="birthday.html" class="btn-bday-link">🎉 Open Birthday Wishes &amp; Claim Sigma Page →</a>
+          <a href="https://wa.me/919889883193?text=Namaste%20Global%20Buziness%2C%20mujhe%20Sigma%20aur%20Business%20Community%20ki%20jankari%20chahiye." target="_blank" class="btn-wa">📲 Direct WhatsApp Par Baat Karein</a>
+        </div>
+
+        <div style="margin-top: 18px; padding: 14px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 0.88rem; color: #475569;">
+          <strong>Mumbai Based • Global Presence</strong><br>
+          Worldwide Research • Data-Driven Evidence • Long-Term Planning Only.
+        </div>
+      </div>
+
+    </div>
   </div>
 
-  <!-- Footer -->
   <footer>
     <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
-    <div class="social-links">
-      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
-      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
-      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
-      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="birthday.html">Birthday</a>
+      <a href="retirement.html">Retirement</a>
     </div>
   </footer>
 
-  <!-- Google Sheets Form Script -->
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyd6FGdFznZaPwafcB0cmDJXc7Buow57OEVpyCRjCBJwOo1E9fZ1h64waNhavadJ-mhNw/exec";
+    (function () {
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_S07zF1Eozx-6ubUdn9fFDEjvo_9eB7zGwaci4dG2uCN6t7m-jLozYv22-tlpDE2S3w/exec";
+      const form = document.getElementById("gb-contact-form");
+      const btn = document.getElementById("submit-btn");
+      const statusBox = document.getElementById("form-status");
 
-    document.getElementById("clientForm").addEventListener("submit", function(e) {
-      e.preventDefault();
+      if (!form) return;
 
-      const btn = document.getElementById("submitBtn");
-      const status = document.getElementById("formStatus");
-      btn.disabled = true;
-      btn.innerText = "Save ho raha hai...";
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
 
-      const formData = new URLSearchParams(new FormData(this));
+        const dobVal = document.getElementById("dob").value;
+        if (!dobVal) {
+          statusBox.className = "status-msg status-err";
+          statusBox.textContent = "Kripya apni Date of Birth (DOB) zaroor chunein.";
+          return;
+        }
 
-      fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: formData
-      })
-      .then(() => {
-        status.style.color = "#059669";
-        status.innerText = "Dhanyavaad! Aapki details safaltapoorvak save ho gayi hain.";
-        document.getElementById("clientForm").reset();
-        btn.disabled = false;
-        btn.innerText = "Details Submit Karein";
-      })
-      .catch(() => {
-        status.style.color = "#dc2626";
-        status.innerText = "Kuch samasya aayi. Kripya dobara koshish karein.";
-        btn.disabled = false;
-        btn.innerText = "Details Submit Karein";
+        btn.disabled = true;
+        btn.textContent = "Submitting...";
+        statusBox.className = "status-msg";
+        statusBox.style.display = "none";
+
+        const formData = new URLSearchParams();
+        formData.append("name", document.getElementById("name").value.trim());
+        formData.append("mobile", document.getElementById("mobile").value.trim());
+        formData.append("dob", dobVal);
+        formData.append("anniversary", document.getElementById("anniversary").value || "");
+        formData.append("plan", document.getElementById("plan").value);
+
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: formData
+          });
+          const text = await res.text();
+          if (text.trim().startsWith("OK")) {
+            statusBox.className = "status-msg status-ok";
+            statusBox.textContent = "✅ Dhanyavaad! Aapki details safaltapoorvak darj ho gayi hain.";
+            form.reset();
+          } else {
+            throw new Error(text);
+          }
+        } catch (err) {
+          statusBox.className = "status-msg status-err";
+          statusBox.textContent = "⚠️ Submit karne mein samasya aayi. Kripya dobara koshish karein ya WhatsApp par sampark karein.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Submit & Join Community →";
+        }
       });
-    });
+    })();
   </script>
 
 </body>
