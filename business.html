@@ -608,34 +608,49 @@
       </div>
     </section>
 
-    <!-- ========== START: Sigma vs BC Compare Calculator Add-on ========== -->
+<!-- ========== START: Sigma-3 Image & 2-BC Calculator (business.html) ========== -->
 <style>
-  .gbcmp-wrap {
+  .gbbc-section {
     max-width: 1120px;
     margin: 32px auto;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: #0f172a;
+    box-sizing: border-box;
+  }
+  .gbbc-card {
     background: #ffffff;
     border: 2px solid #2563eb;
     border-radius: 16px;
     padding: 24px;
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    color: #0f172a;
-    box-sizing: border-box;
+    margin-bottom: 22px;
   }
-  .gbcmp-head {
+  .gbbc-img-box {
+    background: #0f172a;
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    margin: 14px 0;
+  }
+  .gbbc-img-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+  }
+  .gbbc-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
-  .gbcmp-head h2 {
+  .gbbc-head h2, .gbbc-head h3 {
     margin: 0;
-    font-size: 1.38rem;
     color: #0f172a;
   }
-  .gbcmp-pill {
+  .gbbc-pill {
     background: #dbeafe;
     color: #1d4ed8;
     font-size: 0.78rem;
@@ -643,48 +658,52 @@
     padding: 4px 11px;
     border-radius: 999px;
   }
-  .gbcmp-grid {
+  .gbbc-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
     gap: 22px;
     align-items: start;
   }
-  .gbcmp-group {
-    margin-bottom: 15px;
+  .gbbc-group {
+    margin-bottom: 14px;
   }
-  .gbcmp-two-col {
+  .gbbc-two-col {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
     gap: 12px;
   }
-  .gbcmp-wrap label {
+  .gbbc-section label {
     display: block;
     font-size: 0.88rem;
     font-weight: 700;
     color: #1e293b;
     margin-bottom: 6px;
   }
-  .gbcmp-wrap input[type="number"],
-  .gbcmp-wrap input[type="range"] {
+  .gbbc-section input[type="number"],
+  .gbbc-section input[type="range"],
+  .gbbc-section select {
     width: 100%;
     box-sizing: border-box;
-  }
-  .gbcmp-wrap input[type="number"] {
     padding: 10px 12px;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 700;
     color: #0f172a;
     background: #f8fafc;
   }
-  .gbcmp-presets {
+  .gbbc-section input[type="range"] {
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+  .gbbc-presets {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 8px;
   }
-  .gbcmp-preset-btn {
+  .gbbc-preset-btn {
     background: #eff6ff;
     color: #1d4ed8;
     border: 1px solid #bfdbfe;
@@ -694,63 +713,59 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .gbcmp-preset-btn.gbcmp-active {
+  .gbbc-preset-btn.gbbc-active {
     background: #1d4ed8;
     color: #ffffff;
     border-color: #1d4ed8;
   }
-  .gbcmp-results {
-    display: grid;
-    gap: 14px;
-  }
-  .gbcmp-cards {
+  .gbbc-kpis {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 14px;
   }
-  .gbcmp-box-sigma {
+  .gbbc-box-dark {
     background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
     color: #ffffff;
     border-radius: 14px;
     padding: 18px;
     border: 1px solid rgba(251, 191, 36, 0.45);
   }
-  .gbcmp-box-bc {
+  .gbbc-box-green {
     background: linear-gradient(145deg, #064e3b 0%, #047857 100%);
     color: #ffffff;
     border-radius: 14px;
     padding: 18px;
     border: 1px solid rgba(110, 231, 183, 0.45);
   }
-  .gbcmp-tag {
-    font-size: 0.75rem;
+  .gbbc-tag {
+    font-size: 0.74rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     opacity: 0.9;
   }
-  .gbcmp-amount {
-    font-size: 1.38rem;
+  .gbbc-val {
+    font-size: 1.35rem;
     font-weight: 800;
     color: #fbbf24;
     margin: 6px 0 4px;
   }
-  .gbcmp-sub {
+  .gbbc-sub {
     font-size: 0.84rem;
     color: #e2e8f0;
   }
-  .gbcmp-diff {
+  .gbbc-summary {
+    margin-top: 14px;
     background: #f8fafc;
     border: 1.5px solid #cbd5e1;
     border-left: 5px solid #2563eb;
     border-radius: 12px;
     padding: 14px 16px;
     font-size: 0.92rem;
-    color: #0f172a;
-    line-height: 1.55;
+    line-height: 1.6;
   }
-  .gbcmp-note {
-    margin-top: 16px;
+  .gbbc-note {
+    margin-top: 14px;
     padding: 11px 14px;
     background: #fffbeb;
     border: 1px solid #f59e0b;
@@ -760,163 +775,203 @@
   }
 </style>
 
-<section class="gbcmp-wrap" id="sigma-bc-compare-calculator">
-  <div class="gbcmp-head">
-    <h2>⚖️ Sigma vs. BC (Business Community) Compare Calculator</h2>
-    <span class="gbcmp-pill">₹1,000 – ₹1 Crore • % &amp; Years</span>
+<section class="gbbc-section" id="sigma-bc-2bc-section">
+  <!-- Sigma-3 Image Card -->
+  <div class="gbbc-card">
+    <div class="gbbc-head">
+      <h3>📊 Sigma Buy &amp; Burn — Plan A vs. Plan B</h3>
+      <span class="gbbc-pill">sigma-3.png</span>
+    </div>
+    <div class="gbbc-img-box">
+      <img src="sigma-3.png" alt="Sigma Buy & Burn — Plan A vs. Plan B" loading="lazy">
+    </div>
+    <p style="margin: 0; font-size: 0.9rem; color: #334155;">
+      <strong>Plan A (₹1,00,000):</strong> ₹500/day (Mon–Fri) = ₹2,500/week, 80 weeks, 2x cap ₹2,00,000. &nbsp;|&nbsp;
+      <strong>Plan B (₹1,50,000):</strong> ₹750/day (Mon–Fri) = ₹3,750/week, 80 weeks, 2x cap ₹3,00,000.
+    </p>
   </div>
 
-  <div class="gbcmp-grid">
-    <div>
-      <div class="gbcmp-group">
-        <label for="gbcmp-amount">Rashi / Amount (₹1,000 se ₹1,00,00,000)</label>
-        <input type="number" id="gbcmp-amount" min="1000" max="10000000" step="1000" value="1000">
-        <div class="gbcmp-presets">
-          <button type="button" class="gbcmp-preset-btn gbcmp-active" data-amt="1000">₹1,000</button>
-          <button type="button" class="gbcmp-preset-btn" data-amt="10000">₹10,000</button>
-          <button type="button" class="gbcmp-preset-btn" data-amt="100000">₹1 Lakh</button>
-          <button type="button" class="gbcmp-preset-btn" data-amt="1000000">₹10 Lakh</button>
-          <button type="button" class="gbcmp-preset-btn" data-amt="10000000">₹1 Crore</button>
+  <!-- 2 BC Calculator Card -->
+  <div class="gbbc-card" id="two-bc-calculator">
+    <div class="gbbc-head">
+      <h2>🧮 2 BC (Business Community) &amp; Sigma Calculator</h2>
+      <span class="gbbc-pill">₹1,000 – ₹1 Crore • 1 BC / 2 BC</span>
+    </div>
+
+    <div class="gbbc-grid">
+      <div>
+        <div class="gbbc-group">
+          <label for="gbbc-amount">Rashi / Amount (₹1,000 se ₹1,00,00,000)</label>
+          <input type="number" id="gbbc-amount" min="1000" max="10000000" step="1000" value="100000">
+          <div class="gbbc-presets">
+            <button type="button" class="gbbc-preset-btn" data-amt="1000">₹1,000</button>
+            <button type="button" class="gbbc-preset-btn gbbc-active" data-amt="100000">₹1 Lakh</button>
+            <button type="button" class="gbbc-preset-btn" data-amt="150000">₹1.5 Lakh</button>
+            <button type="button" class="gbbc-preset-btn" data-amt="1000000">₹10 Lakh</button>
+            <button type="button" class="gbbc-preset-btn" data-amt="10000000">₹1 Crore</button>
+          </div>
+        </div>
+
+        <div class="gbbc-two-col">
+          <div class="gbbc-group">
+            <label for="gbbc-bc-count">Kitne BC Chalane Hain?</label>
+            <select id="gbbc-bc-count">
+              <option value="1">1 BC</option>
+              <option value="2" selected>2 BC</option>
+            </select>
+          </div>
+
+          <div class="gbbc-group">
+            <label for="gbbc-rate">Expected Return (% / yr)</label>
+            <input type="number" id="gbbc-rate" min="1" max="500" step="0.5" value="24">
+          </div>
+        </div>
+
+        <div class="gbbc-two-col">
+          <div class="gbbc-group">
+            <label for="gbbc-weekly-out">Per BC Weekly Dena (₹)</label>
+            <input type="number" id="gbbc-weekly-out" min="0" step="100" value="2000">
+          </div>
+
+          <div class="gbbc-group">
+            <label for="gbbc-weekly-bid">Per BC Weekly Bid Gain (₹)</label>
+            <input type="number" id="gbbc-weekly-bid" min="0" step="50" value="200">
+          </div>
+        </div>
+
+        <div class="gbbc-group" style="margin-bottom: 0;">
+          <label for="gbbc-years">Time Period (Years): <span id="gbbc-years-text">10 Years</span></label>
+          <input type="range" id="gbbc-years-range" min="1" max="60" step="1" value="10">
+          <input type="number" id="gbbc-years" min="1" max="100" step="1" value="10" style="margin-top: 6px;">
         </div>
       </div>
 
-      <div class="gbcmp-two-col">
-        <div class="gbcmp-group">
-          <label for="gbcmp-sigma-rate">Sigma Return (% / yr)</label>
-          <input type="number" id="gbcmp-sigma-rate" min="1" max="500" step="0.5" value="30">
+      <div>
+        <div class="gbbc-kpis">
+          <div class="gbbc-box-dark">
+            <div class="gbbc-tag" id="gbbc-total-tag">2 BC Estimated Value</div>
+            <div class="gbbc-val" id="gbbc-total-val">—</div>
+            <div class="gbbc-sub" id="gbbc-1cr-val">₹1 Cr mein: —</div>
+          </div>
+
+          <div class="gbbc-box-green">
+            <div class="gbbc-tag">Weekly BC Outflow vs Bid</div>
+            <div class="gbbc-val" id="gbbc-weekly-net">—</div>
+            <div class="gbbc-sub" id="gbbc-weekly-detail">Dena: — | Bid: —</div>
+          </div>
         </div>
 
-        <div class="gbcmp-group">
-          <label for="gbcmp-bc-rate">BC Return (% / yr)</label>
-          <input type="number" id="gbcmp-bc-rate" min="1" max="500" step="0.5" value="18">
+        <div class="gbbc-summary" id="gbbc-summary-box">
+          Calculate ho raha hai...
         </div>
-      </div>
-
-      <div class="gbcmp-group" style="margin-bottom: 0;">
-        <label for="gbcmp-years">Time Period (Years): <span id="gbcmp-years-text">15 Years</span></label>
-        <input type="range" id="gbcmp-years-range" min="1" max="80" step="1" value="15">
-        <input type="number" id="gbcmp-years" min="1" max="120" step="1" value="15" style="margin-top: 6px;">
       </div>
     </div>
 
-    <div class="gbcmp-results">
-      <div class="gbcmp-cards">
-        <div class="gbcmp-box-sigma">
-          <div class="gbcmp-tag">Sigma Estimated Return</div>
-          <div class="gbcmp-amount" id="gbcmp-sigma-total">—</div>
-          <div class="gbcmp-sub" id="gbcmp-sigma-1cr">₹1 Cr mein: —</div>
-        </div>
-
-        <div class="gbcmp-box-bc">
-          <div class="gbcmp-tag">BC Estimated Return</div>
-          <div class="gbcmp-amount" id="gbcmp-bc-total">—</div>
-          <div class="gbcmp-sub" id="gbcmp-bc-1cr">₹1 Cr mein: —</div>
-        </div>
-      </div>
-
-      <div class="gbcmp-diff" id="gbcmp-diff-summary">
-        Comparison calculate ho raha hai...
-      </div>
+    <div class="gbbc-note">
+      <strong>Note:</strong> Ye projection keval mathematical estimation aur aapke inputs par aadharit hai; market/community plans mein returns variable hote hain aur risk management zaroori hai.
     </div>
-  </div>
-
-  <div class="gbcmp-note">
-    <strong>Note:</strong> Ye calculator keval mathematical compounding comparison ke liye hai. Real market ya community plans mein returns variable/non-guaranteed hote hain.
   </div>
 </section>
 
 <script>
   (function () {
-    const amountInput = document.getElementById("gbcmp-amount");
-    const sigmaRateInput = document.getElementById("gbcmp-sigma-rate");
-    const bcRateInput = document.getElementById("gbcmp-bc-rate");
-    const yearsRange = document.getElementById("gbcmp-years-range");
-    const yearsInput = document.getElementById("gbcmp-years");
-    const yearsText = document.getElementById("gbcmp-years-text");
+    const amtInput = document.getElementById("gbbc-amount");
+    const bcCountSelect = document.getElementById("gbbc-bc-count");
+    const rateInput = document.getElementById("gbbc-rate");
+    const weeklyOutInput = document.getElementById("gbbc-weekly-out");
+    const weeklyBidInput = document.getElementById("gbbc-weekly-bid");
+    const yearsRange = document.getElementById("gbbc-years-range");
+    const yearsInput = document.getElementById("gbbc-years");
+    const yearsText = document.getElementById("gbbc-years-text");
 
-    const sigmaTotalEl = document.getElementById("gbcmp-sigma-total");
-    const bcTotalEl = document.getElementById("gbcmp-bc-total");
-    const sigma1CrEl = document.getElementById("gbcmp-sigma-1cr");
-    const bc1CrEl = document.getElementById("gbcmp-bc-1cr");
-    const diffSummaryEl = document.getElementById("gbcmp-diff-summary");
-    const presetBtns = document.querySelectorAll(".gbcmp-preset-btn");
+    const totalTag = document.getElementById("gbbc-total-tag");
+    const totalValEl = document.getElementById("gbbc-total-val");
+    const oneCrEl = document.getElementById("gbbc-1cr-val");
+    const weeklyNetEl = document.getElementById("gbbc-weekly-net");
+    const weeklyDetailEl = document.getElementById("gbbc-weekly-detail");
+    const summaryBox = document.getElementById("gbbc-summary-box");
+    const presets = document.querySelectorAll(".gbbc-preset-btn");
 
-    if (!amountInput) return;
+    if (!amtInput) return;
 
-    function formatINR(num) {
-      if (!Number.isFinite(num)) return "₹1 Crore+ (Large)";
-      if (num >= 10000000) return "₹" + (num / 10000000).toFixed(2) + " Cr";
-      if (num >= 100000) return "₹" + (num / 100000).toFixed(2) + " Lakh";
-      return "₹" + Math.round(num).toLocaleString("en-IN");
+    function fmtINR(n) {
+      if (!Number.isFinite(n)) return "₹1 Crore+ (Large)";
+      if (n >= 10000000) return "₹" + (n / 10000000).toFixed(2) + " Cr";
+      if (n >= 100000) return "₹" + (n / 100000).toFixed(2) + " Lakh";
+      return "₹" + Math.round(n).toLocaleString("en-IN");
     }
 
-    function yearsToOneCrore(P, rPct) {
+    function yrsTo1Cr(P, rPct) {
       const target = 10000000;
       if (P >= target) return "0 Saal (Already ₹1 Cr+)";
       const r = rPct / 100;
       if (r <= 0) return "—";
-      const yrs = Math.log(target / P) / Math.log(1 + r);
-      if (!Number.isFinite(yrs) || yrs > 500) return "500+ Saal";
-      return "~" + yrs.toFixed(1) + " Saal";
+      const y = Math.log(target / P) / Math.log(1 + r);
+      if (!Number.isFinite(y) || y > 500) return "500+ Saal";
+      return "~" + y.toFixed(1) + " Saal";
     }
 
-    function calculateCompare() {
-      const P = Math.max(1, Number(amountInput.value) || 1000);
-      const sRate = Math.max(0.1, Number(sigmaRateInput.value) || 10);
-      const bRate = Math.max(0.1, Number(bcRateInput.value) || 10);
+    function recalc() {
+      const P = Math.max(1000, Number(amtInput.value) || 1000);
+      const bcCount = Math.max(1, Number(bcCountSelect.value) || 2);
+      const rPct = Math.max(0.1, Number(rateInput.value) || 24);
+      const perBcOut = Math.max(0, Number(weeklyOutInput.value) || 0);
+      const perBcBid = Math.max(0, Number(weeklyBidInput.value) || 0);
       const t = Math.max(1, Number(yearsInput.value) || 10);
 
       yearsText.textContent = t + (t === 1 ? " Year" : " Years");
+      totalTag.textContent = `${bcCount} BC Combined (${t} Yr)`;
 
-      const sigmaVal = P * Math.pow(1 + sRate / 100, t);
-      const bcVal = P * Math.pow(1 + bRate / 100, t);
+      const singleFuture = P * Math.pow(1 + rPct / 100, t);
+      const combinedFuture = singleFuture * bcCount;
 
-      sigmaTotalEl.textContent = formatINR(sigmaVal);
-      bcTotalEl.textContent = formatINR(bcVal);
+      totalValEl.textContent = fmtINR(combinedFuture);
+      oneCrEl.textContent = "₹1 Cr (Per BC) mein: " + yrsTo1Cr(P, rPct);
 
-      sigma1CrEl.textContent = "₹1 Cr mein: " + yearsToOneCrore(P, sRate);
-      bc1CrEl.textContent = "₹1 Cr mein: " + yearsToOneCrore(P, bRate);
+      const totalWeeklyOut = perBcOut * bcCount;
+      const totalWeeklyBid = perBcBid * bcCount;
+      const netWeeklyBc = totalWeeklyBid - totalWeeklyOut;
 
-      const gap = Math.abs(sigmaVal - bcVal);
-      if (!Number.isFinite(gap)) {
-        diffSummaryEl.innerHTML = `<strong>${t} Saal</strong> mein <strong>${sRate}%</strong> (Sigma) vs <strong>${bRate}%</strong> (BC) ke hisaab se donon trajectories compare ho rahi hain.`;
-      } else if (sigmaVal >= bcVal) {
-        diffSummaryEl.innerHTML = `<strong>${t} Saal</strong> baad (<strong>${formatINR(P)}</strong> par): <strong>Sigma (${sRate}%)</strong> se <strong>BC (${bRate}%)</strong> ke muqable lagbhag <strong>${formatINR(gap)}</strong> zyada ban sakta hai.`;
-      } else {
-        diffSummaryEl.innerHTML = `<strong>${t} Saal</strong> baad (<strong>${formatINR(P)}</strong> par): <strong>BC (${bRate}%)</strong> se <strong>Sigma (${sRate}%)</strong> ke muqable lagbhag <strong>${formatINR(gap)}</strong> zyada ban sakta hai.`;
-      }
+      weeklyNetEl.textContent = (netWeeklyBc >= 0 ? "+" : "-") + fmtINR(Math.abs(netWeeklyBc)) + "/wk";
+      weeklyDetailEl.textContent = `Dena: ₹${totalWeeklyOut.toLocaleString("en-IN")}/wk | Bid: +₹${totalWeeklyBid.toLocaleString("en-IN")}/wk`;
+
+      summaryBox.innerHTML =
+        `<strong>${bcCount} BC</strong> ke saath (<strong>${fmtINR(P)}</strong> base × ${bcCount}, <strong>${rPct}%</strong>/yr, <strong>${t} saal</strong>): ` +
+        `Estimated combined value <strong>${fmtINR(combinedFuture)}</strong> ban sakti hai, jabki BC ka weekly out-of-pocket net <strong>₹${Math.max(0, totalWeeklyOut - totalWeeklyBid).toLocaleString("en-IN")}/week</strong> (bid adjustment ke baad) rehta hai.`;
     }
 
-    amountInput.addEventListener("input", () => {
-      presetBtns.forEach(b => b.classList.toggle("gbcmp-active", Number(b.dataset.amt) === Number(amountInput.value)));
-      calculateCompare();
+    amtInput.addEventListener("input", () => {
+      presets.forEach(b => b.classList.toggle("gbbc-active", Number(b.dataset.amt) === Number(amtInput.value)));
+      recalc();
     });
 
-    presetBtns.forEach(btn => {
+    presets.forEach(btn => {
       btn.addEventListener("click", () => {
-        amountInput.value = btn.dataset.amt;
-        presetBtns.forEach(b => b.classList.remove("gbcmp-active"));
-        btn.classList.add("gbcmp-active");
-        calculateCompare();
+        amtInput.value = btn.dataset.amt;
+        presets.forEach(b => b.classList.remove("gbbc-active"));
+        btn.classList.add("gbbc-active");
+        recalc();
       });
     });
 
-    sigmaRateInput.addEventListener("input", calculateCompare);
-    bcRateInput.addEventListener("input", calculateCompare);
+    [bcCountSelect, rateInput, weeklyOutInput, weeklyBidInput].forEach(el => {
+      el.addEventListener("input", recalc);
+      el.addEventListener("change", recalc);
+    });
 
     yearsRange.addEventListener("input", () => {
       yearsInput.value = yearsRange.value;
-      calculateCompare();
+      recalc();
     });
     yearsInput.addEventListener("input", () => {
-      yearsRange.value = Math.min(80, Math.max(1, Number(yearsInput.value) || 1));
-      calculateCompare();
+      yearsRange.value = Math.min(60, Math.max(1, Number(yearsInput.value) || 1));
+      recalc();
     });
 
-    calculateCompare();
+    recalc();
   })();
 </script>
-<!-- ========== END: Sigma vs BC Compare Calculator Add-on ========== -->
+<!-- ========== END: Sigma-3 Image & 2-BC Calculator (business.html) ========== -->
     <!-- Bottom CTA -->
     <section class="bc-closing">
       <div>
