@@ -168,32 +168,6 @@
       color: #e2e8f0;
     }
 
-    .section-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 24px;
-      margin: 22px 0;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-    }
-
-    .section-card h2 {
-      margin: 0 0 14px 0;
-      font-size: 1.25rem;
-      color: var(--text-dark);
-    }
-
-    .section-card p {
-      margin: 0 0 12px 0;
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      line-height: 1.65;
-    }
-
-    .section-card p:last-child {
-      margin-bottom: 0;
-    }
-
     .three-pillars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -223,35 +197,6 @@
       line-height: 1.6;
     }
 
-    .five-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .feature-pill {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 4px solid #059669;
-      border-radius: 12px;
-      padding: 15px;
-    }
-
-    .feature-pill strong {
-      display: block;
-      color: #0f172a;
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
-
-    .feature-pill span {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-    }
-
     .guide-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -265,6 +210,11 @@
       border-radius: 16px;
       padding: 22px;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .guide-card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.2rem;
     }
 
     .guide-card.dark-card {
@@ -299,13 +249,19 @@
       margin-bottom: 0;
     }
 
+    .contract-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 24px 0;
+    }
+
     .contract-bar {
       background: linear-gradient(135deg, #0b1324 0%, #162447 100%);
       color: #ffffff;
       border: 1px solid rgba(245, 185, 33, 0.45);
       border-radius: 18px;
       padding: 22px 24px;
-      margin: 24px 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -328,6 +284,13 @@
       color: #f8fafc;
     }
 
+    .contract-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
     .copy-btn {
       background: linear-gradient(135deg, #ffd454, #f59e0b);
       color: #070b14;
@@ -336,6 +299,22 @@
       border-radius: 10px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .open-dapp-mini {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .open-dapp-mini:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
     }
 
     .disclaimer-note {
@@ -445,9 +424,9 @@
     <section class="sigma-hero">
       <div>
         <div class="sigma-badge">SIGMA SIX • WEB3 ECOSYSTEM &amp; DAPP GUIDE</div>
-        <h1><span>Sigma Six (SIG6)</span> — Growth, Dividend, Bonus, Rights Issue और Buy-Back का मॉडल</h1>
+        <h1><span>Sigma Six (SIG6)</span> — Decentralized Web3 Asset &amp; dApp Ecosystem</h1>
         <p>
-          Sigma Six एक decentralized Web3 digital asset ecosystem है जिसे growth के साथ-साथ Dividend, Bonus, Rights Issue और Buy-Back option जैसी विशेषताओं के साथ प्रस्तुत किया गया है। आप इसे Web3 wallet के माध्यम से official dApp पर buy और sell कर सकते हैं।
+          Sigma Six एक smart-contract-based Web3 digital asset ecosystem है जिसे आप किसी भी supported Web3 wallet के माध्यम से official dApp पर buy और sell कर सकते हैं।
         </p>
         <div class="sigma-btn-row">
           <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="btn-gold-glow">🚀 Sigma dApp Kholein</a>
@@ -464,7 +443,7 @@
         >
         <div id="sigma1Fallback" class="sigma-poster-fallback">
           <strong>SIGMA SIX (SIG6)</strong>
-          <span>Growth • Dividend • Bonus • Rights Issue • Buy-Back Option</span>
+          <span>Web3 Asset &amp; dApp Ecosystem</span>
         </div>
         <div class="sigma-frame-caption">
           <span>Sigma Six Ecosystem</span>
@@ -478,52 +457,22 @@
       <div class="pillar-box">
         <h3>1. Sigma Kya Hai?</h3>
         <p>
-          Sigma Six (SIG6) एक smart-contract-based Web3 token और dApp ecosystem है, जिसे sirf price speculation ke bajay <strong>Growth</strong> ke saath <strong>Dividend</strong>, <strong>Bonus</strong>, <strong>Rights Issue</strong> aur <strong>Buy-Back</strong> option dene ke concept par design kiya gaya hai।
+          Sigma Six (SIG6) एक decentralized Web3 token और dApp ecosystem है, जो smart contract के माध्यम से wallet-based buy/sell, rewards, और on-chain tracking की सुविधा देता है।
         </p>
       </div>
 
       <div class="pillar-box">
         <h3>2. Sigma Kyun Zaroori Hai?</h3>
         <p>
-          Aam digital assets me aksar sirf market price par nirbhar rehna padta hai। Sigma model me structured rewards, community participation aur dApp ke zariye buy/sell (buy-back) flow ko ek saath rakha gaya hai taaki holder ko ek multi-benefit framework mil sake।
+          यह ecosystem users को self-custody wallet control, transparent smart contract interaction, और structured community participation का एक सीधा digital माध्यम प्रदान करता है।
         </p>
       </div>
 
       <div class="pillar-box">
         <h3>3. Portfolio Me Sigma Ka Hona Kyun Zaroori Hai?</h3>
         <p>
-          Ek balanced digital portfolio me wahi assets ahem hote hain jo long-term growth vision aur periodic rewards/cashflow utility ka mel rakhte hon। Saath hi Sigma ko aap <strong>80-Week Business Pool</strong> jaise disciplined savings models ke saath jorkar apni planning ko mazboot kar sakte hain।
+          अपने portfolio में Web3 digital asset रखने से आपको decentralized ecosystem से जुड़ने का अवसर मिलता है, और इसे आप <strong>80-Week Business Pool</strong> जैसे disciplined plans के साथ संतुलित रख सकते हैं।
         </p>
-      </div>
-    </section>
-
-    <!-- 5 Special Features Section -->
-    <section class="section-card">
-      <h2>⭐ Sigma Ko Khaas Banane Wale 5 Mukhya Pehlu</h2>
-      <p>
-        Sigma ecosystem ki pehchan is baat se ki jaati hai ki yeh growth ke saath-saath niche diye gaye 5 concepts ko ek hi structure me jodne ka prayas karta hai:
-      </p>
-      <div class="five-grid">
-        <div class="feature-pill">
-          <strong>📈 Growth</strong>
-          <span>Algorithmic rate progression aur ecosystem expansion ke zariye value growth ka target।</span>
-        </div>
-        <div class="feature-pill">
-          <strong>💰 Dividend</strong>
-          <span>Ecosystem activity aur rules ke anusaar holders ko reward distribution ka provision।</span>
-        </div>
-        <div class="feature-pill">
-          <strong>🎁 Bonus</strong>
-          <span>Active participation aur milestone rules par extra bonus benefits।</span>
-        </div>
-        <div class="feature-pill">
-          <strong>📜 Rights Issue</strong>
-          <span>Maujooda holders ke liye naye phases ya allocation me vishesh hissa lene ka avsar।</span>
-        </div>
-        <div class="feature-pill">
-          <strong>🔄 Buy-Back Option</strong>
-          <span>dApp ke SELL section ke zariye smart contract par direct sell / exit liquidity ka vikalp।</span>
-        </div>
       </div>
     </section>
 
@@ -557,7 +506,7 @@
             <strong>Buy Karne Ka Tarika:</strong> <strong>BUY</strong> tab me <code>SIG6</code> ki matra daalein (ya <strong>MAX</strong> chunein), pehle <strong>Step 1: Approve USDT</strong> confirm karein aur phir <strong>Step 2: Buy SIGMA</strong> transaction approve karein।
           </li>
           <li>
-            <strong>Sell (Buy-Back) Karne Ka Tarika:</strong> <strong>SELL</strong> tab par jayein, sell karne wale <code>SIG6</code> tokens ki sankhya daalein, current sell rate dekhein aur transaction confirm karke <code>USDT</code> wallet me lein।
+            <strong>Sell Karne Ka Tarika:</strong> <strong>SELL</strong> tab par jayein, sell karne wale <code>SIG6</code> tokens ki sankhya daalein, current sell rate dekhein aur transaction confirm karke <code>USDT</code> wallet me lein।
           </li>
           <li>
             <strong>INR me Nikalna (Optional):</strong> Wallet me aaye <code>USDT</code> ko aap zaroorat anusaar ZebPay ya Onramp flow ke madhyam se INR me convert kar sakte hain।
@@ -566,13 +515,28 @@
       </div>
     </section>
 
-    <!-- Smart Contract Box -->
-    <section class="contract-bar">
-      <div>
-        <small>OFFICIAL SIGMA SIX CONTRACT ADDRESS</small>
-        <div class="contract-addr" id="sigmaContractAddr">0xaF215838d156F7d348A6d56cA962cbC680A2153F</div>
+    <!-- Smart Contract & dApp Address Boxes -->
+    <section class="contract-stack">
+      <div class="contract-bar">
+        <div>
+          <small>OFFICIAL SIGMA SIX CONTRACT ADDRESS</small>
+          <div class="contract-addr" id="sigmaContractAddr">0xaF215838d156F7d348A6d56cA962cbC680A2153F</div>
+        </div>
+        <div class="contract-actions">
+          <button type="button" class="copy-btn" onclick="copyTextValue('sigmaContractAddr', this)">📋 Copy Contract</button>
+        </div>
       </div>
-      <button type="button" class="copy-btn" onclick="copyContractAddress()">📋 Copy Contract</button>
+
+      <div class="contract-bar">
+        <div>
+          <small>OFFICIAL SIGMA SIX DAPP ADDRESS</small>
+          <div class="contract-addr" id="sigmaDappAddr">https://sig-6.github.io/Sigma_Six/index.html</div>
+        </div>
+        <div class="contract-actions">
+          <button type="button" class="copy-btn" onclick="copyTextValue('sigmaDappAddr', this)">📋 Copy DApp</button>
+          <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="open-dapp-mini">🚀 Open</a>
+        </div>
+      </div>
     </section>
 
     <div class="disclaimer-note">
@@ -614,15 +578,32 @@
   </footer>
 
   <script>
-    function copyContractAddress() {
-      const addr = document.getElementById("sigmaContractAddr").textContent.trim();
-      const btn = document.querySelector(".copy-btn");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(addr).then(() => {
-          btn.textContent = "✅ Copied!";
-          setTimeout(() => { btn.textContent = "📋 Copy Contract"; }, 2000);
-        });
+    function copyTextValue(elementId, btn) {
+      const text = document.getElementById(elementId).textContent.trim();
+      const originalLabel = btn.textContent;
+
+      function showCopied() {
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => { btn.textContent = originalLabel; }, 2000);
       }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+          fallbackCopy(text, showCopied);
+        });
+      } else {
+        fallbackCopy(text, showCopied);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      callback();
     }
   </script>
 
