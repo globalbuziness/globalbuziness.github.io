@@ -152,24 +152,26 @@
     }
 
     .status-msg {
-      margin-top: 12px;
-      padding: 11px 14px;
+      margin-top: 14px;
+      padding: 13px 15px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       font-weight: 700;
       display: none;
+      line-height: 1.5;
     }
     .status-ok {
       display: block;
       background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
+      color: #14532d;
+      border: 1.5px solid #22c55e;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.15);
     }
     .status-err {
       display: block;
       background: #fee2e2;
       color: #991b1b;
-      border: 1px solid #fca5a5;
+      border: 1.5px solid #ef4444;
     }
 
     .quick-links {
@@ -293,7 +295,7 @@
           </div>
 
           <button type="submit" class="btn-submit" id="submit-btn">Submit &amp; Join Community →</button>
-          <div id="form-status" class="status-msg"></div>
+          <div id="form-status" class="status-msg" role="status" aria-live="polite"></div>
         </form>
       </div>
 
@@ -341,6 +343,7 @@
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
 
+        const nameVal = document.getElementById("name").value.trim();
         const dobVal = document.getElementById("dob").value;
         if (!dobVal) {
           statusBox.className = "status-msg status-err";
@@ -354,7 +357,7 @@
         statusBox.style.display = "none";
 
         const formData = new URLSearchParams();
-        formData.append("name", document.getElementById("name").value.trim());
+        formData.append("name", nameVal);
         formData.append("mobile", document.getElementById("mobile").value.trim());
         formData.append("dob", dobVal);
         formData.append("anniversary", document.getElementById("anniversary").value || "");
@@ -367,9 +370,11 @@
           });
           const text = await res.text();
           if (text.trim().startsWith("OK")) {
+            const successMsg = `✅ Aapka message submit ho gaya hai! Dhanyavaad${nameVal ? ", " + nameVal : ""}.`;
             statusBox.className = "status-msg status-ok";
-            statusBox.textContent = "✅ Dhanyavaad! Aapki details safaltapoorvak darj ho gayi hain.";
+            statusBox.textContent = successMsg;
             form.reset();
+            alert(successMsg);
           } else {
             throw new Error(text);
           }
