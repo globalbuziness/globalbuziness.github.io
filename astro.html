@@ -1,1 +1,958 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>astro.html — Name, Mobile, DOB & Kundli Chart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #090806;
+      --bg-card: #13100a;
+      --bg-card-soft: #1b160e;
+      --gold: #d4af37;
+      --gold-bright: #f3d26a;
+      --gold-dim: rgba(212, 175, 55, 0.22);
+      --text-main: #f7f3e8;
+      --text-muted: #b8ae96;
+      --border: rgba(212, 175, 55, 0.28);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1d1609 0%, var(--bg-primary) 58%);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.03em;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 10, 7, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .badge-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-soft);
+      color: var(--gold-bright);
+    }
+
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 780px;
+      font-size: 0.96rem;
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(25, 20, 12, 0.95), rgba(14, 11, 7, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: #0c0a06;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.16);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #140f04;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-bright);
+      border: 1px solid var(--border);
+    }
+
+    .ank-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .ank-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ank-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--gold-dim);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .ank-box .label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .ank-box .num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.15;
+      margin: 4px 0;
+    }
+
+    .ank-box .trace {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-tile {
+      background: rgba(12, 10, 6, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .info-tile h4 {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .info-tile .val {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .info-tile .sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .tag-mitra {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .tag-dushman {
+      background: rgba(248, 113, 113, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+    }
+
+    .kundli-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .kundli-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kundli-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      background: #0d0a06;
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+    }
+
+    .house-shape {
+      fill: transparent;
+      stroke: rgba(212, 175, 55, 0.45);
+      stroke-width: 1.2;
+      cursor: pointer;
+      transition: fill 0.15s ease;
+    }
+
+    .house-shape:hover {
+      fill: rgba(212, 175, 55, 0.14);
+    }
+
+    .house-shape.fifth-house {
+      fill: rgba(212, 175, 55, 0.16);
+      stroke: var(--gold-bright);
+      stroke-width: 2;
+    }
+
+    .house-shape.selected {
+      fill: rgba(243, 210, 106, 0.25);
+      stroke: #fff3b0;
+      stroke-width: 2.2;
+    }
+
+    .rashi-num {
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--gold-bright);
+      pointer-events: none;
+    }
+
+    .planet-txt {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: var(--text-main);
+      pointer-events: none;
+    }
+
+    .inspector-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .rules-editor {
+      margin-top: 20px;
+    }
+
+    .rule-select-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .small-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <span>✦ ASTRO.HTML — ANK & KUNDLI</span>
+      </div>
+      <div class="badge-pill" id="summaryBadge">Name: — | Mob: — | M: — | B: — | Ishta: —</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Name, Mobile & DOB Numerology + Kundli Chart</h1>
+      <p>
+        Apna <strong>Naam</strong>, <strong>Mobile Number</strong>, aur <strong>Date of Birth (DOB)</strong> darj karein.
+        Har input se <strong>1–9</strong> ke beech single ank calculate hoga, aur DOB ke adhar par <strong>Kundli Chart</strong>,
+        <strong>5th House Ishta Devta</strong>, <strong>Mitra Grah</strong>, aur <strong>Dushman Grah</strong> turant dikhenge.
+      </p>
+    </section>
+
+    <div class="grid-main">
+      <section class="card">
+        <div class="card-title">
+          <span>Input Details (1–9 Ank & Kundli)</span>
+        </div>
+
+        <form id="astroForm" class="form-grid">
+          <div class="field full">
+            <label for="fullName">Poora Naam (Name Ank 1–9)</label>
+            <input type="text" id="fullName" value="Rajesh Mishra" placeholder="Apna naam likhein" required />
+          </div>
+
+          <div class="field">
+            <label for="mobileNo">Mobile Number (Mobile Ank 1–9)</label>
+            <input type="text" id="mobileNo" value="9876543210" placeholder="10-digit mobile number" required />
+          </div>
+
+          <div class="field">
+            <label for="dobInput">Date of Birth (Mulank & Bhagyank)</label>
+            <input type="date" id="dobInput" value="1992-05-15" required />
+          </div>
+
+          <div class="field">
+            <label for="birthTime">Janam Samay (Optional — Lagna Ref)</label>
+            <input type="time" id="birthTime" value="08:30" />
+          </div>
+
+          <div class="field">
+            <label for="lagnaMode">Lagna / Rashi Mode</label>
+            <select id="lagnaMode">
+              <option value="auto" selected>Auto (DOB + Time se Approximate)</option>
+              <option value="manual">Manual Lagna Rashi (1–12 Chunav)</option>
+            </select>
+          </div>
+
+          <div class="field full" id="manualLagnaWrap" style="display: none;">
+            <label for="manualLagna">Manual Lagna Rashi (1st House Rashi)</label>
+            <select id="manualLagna">
+              <option value="1">1 — Mesh (Aries)</option>
+              <option value="2">2 — Vrishabh (Taurus)</option>
+              <option value="3">3 — Mithun (Gemini)</option>
+              <option value="4">4 — Kark (Cancer)</option>
+              <option value="5">5 — Singh (Leo)</option>
+              <option value="6">6 — Kanya (Virgo)</option>
+              <option value="7">7 — Tula (Libra)</option>
+              <option value="8">8 — Vrishchik (Scorpio)</option>
+              <option value="9">9 — Dhanu (Sagittarius)</option>
+              <option value="10">10 — Makar (Capricorn)</option>
+              <option value="11">11 — Kumbh (Aquarius)</option>
+              <option value="12">12 — Meen (Pisces)</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <div class="btn-row">
+              <button type="submit" class="btn-gold">Calculate Ank & Kundli</button>
+              <button type="button" id="resetBtn" class="btn-outline">Reset Default</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="rules-editor">
+          <div class="card-title" style="margin-top: 8px;">
+            <span>Custom Graha, Ishta Devta & Maitri Rules</span>
+          </div>
+
+          <div class="rule-select-row">
+            <label for="ruleNumSelect">Ank / Graha Rule:</label>
+            <select id="ruleNumSelect" style="max-width: 240px;"></select>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="ruleGraha">Mukhya Graha</label>
+              <input type="text" id="ruleGraha" />
+            </div>
+            <div class="field">
+              <label for="ruleDevta">Ishta Devta</label>
+              <input type="text" id="ruleDevta" />
+            </div>
+            <div class="field">
+              <label for="ruleMitra">Mitra Grah (comma se alag karein)</label>
+              <input type="text" id="ruleMitra" />
+            </div>
+            <div class="field">
+              <label for="ruleDushman">Dushman Grah (comma se alag karein)</label>
+              <input type="text" id="ruleDushman" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="saveRuleBtn" class="btn-gold">Rule Save & Apply Karein</button>
+            <button type="button" id="resetRulesBtn" class="btn-outline">Default Rules</button>
+          </div>
+          <p class="small-note">
+            Rule: Kundli ke <strong>5th House (Pancham Bhav)</strong> mein jo rashi aati hai, uske swami ke anusaar <strong>Ishta Devta</strong> highlight hota hai.
+          </p>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="card">
+          <div class="card-title">
+            <span>1–9 Single Digit (Ank) Results</span>
+            <span class="badge-pill" id="rulingGrahaBadge">Graha: —</span>
+          </div>
+
+          <div class="ank-cards">
+            <div class="ank-box">
+              <div class="label">Name Ank</div>
+              <div class="num" id="nameAnkVal">-</div>
+              <div class="trace" id="nameAnkTrace">-</div>
+            </div>
+            <div class="ank-box">
+              <div class="label">Mobile Ank</div>
+              <div class="num" id="mobileAnkVal">-</div>
+              <div class="trace" id="mobileAnkTrace">-</div>
+            </div>
+            <div class="ank-box">
+              <div class="label">Mulank (DOB Day)</div>
+              <div class="num" id="mulankVal">-</div>
+              <div class="trace" id="mulankTrace">-</div>
+            </div>
+            <div class="ank-box">
+              <div class="label">Bhagyank (Full DOB)</div>
+              <div class="num" id="bhagyankVal">-</div>
+              <div class="trace" id="bhagyankTrace">-</div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-tile">
+              <h4>Ishta Devta (5th House Lord)</h4>
+              <div class="val" id="ishtaDevtaVal">-</div>
+              <div class="sub" id="fifthHouseInfo">-</div>
+            </div>
+
+            <div class="info-tile">
+              <h4>Lagna & 5th Bhav Rashi</h4>
+              <div class="val" id="lagnaSummaryVal">-</div>
+              <div class="sub" id="lagnaLordSub">-</div>
+            </div>
+
+            <div class="info-tile">
+              <h4>Mitra Grah (Friendly)</h4>
+              <div class="tag-list" id="mitraList"></div>
+            </div>
+
+            <div class="info-tile">
+              <h4>Dushman Grah (Enemy)</h4>
+              <div class="tag-list" id="dushmanList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>North Indian Kundli Chart (DOB Adharit)</span>
+            <span class="badge-pill">5th Bhav Highlighted</span>
+          </div>
+
+          <div class="kundli-wrap">
+            <svg id="kundliSvg" class="kundli-svg" viewBox="0 0 400 400" role="img" aria-label="North Indian Kundli Chart">
+              <rect x="4" y="4" width="392" height="392" fill="none" stroke="#d4af37" stroke-width="2" />
+              <line x1="4" y1="4" x2="396" y2="396" stroke="#d4af37" stroke-width="1.3" />
+              <line x1="396" y1="4" x2="4" y2="396" stroke="#d4af37" stroke-width="1.3" />
+              <polygon points="200,4 396,200 200,396 4,200" fill="none" stroke="#d4af37" stroke-width="1.5" />
+
+              <polygon id="h-1" class="house-shape" points="200,4 300,104 200,200 100,104" />
+              <polygon id="h-2" class="house-shape" points="100,104 200,200 104,300 4,200" />
+              <polygon id="h-3" class="house-shape" points="4,200 104,300 4,396" />
+              <polygon id="h-4" class="house-shape" points="104,300 200,200 300,300 200,396" />
+              <polygon id="h-5" class="house-shape fifth-house" points="200,200 300,104 396,200 300,300" />
+              <polygon id="h-6" class="house-shape" points="300,104 396,4 396,200" />
+              <polygon id="h-7" class="house-shape" points="200,4 396,4 300,104" />
+              <polygon id="h-8" class="house-shape" points="300,300 396,200 396,396" />
+              <polygon id="h-9" class="house-shape" points="200,396 300,300 396,396" />
+              <polygon id="h-10" class="house-shape" points="4,396 104,300 200,396" />
+              <polygon id="h-11" class="house-shape" points="4,200 104,300 4,396" />
+              <polygon id="h-12" class="house-shape" points="4,4 100,104 4,200" />
+
+              <g id="kundliLabels"></g>
+            </svg>
+
+            <div class="inspector-box" id="houseInspector">
+              <h4 style="color: var(--gold-bright); margin-bottom: 6px;">Bhav (House) Vivaran</h4>
+              <p class="small-note" style="margin-top: 0;">Kundli ke kisi bhi bhav par click karke uski rashi, swami, aur graha dekhein.</p>
+              <div id="houseDetailContent" style="margin-top: 10px; font-size: 0.86rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const RASHI_NAMES = {
+      1: "Mesh", 2: "Vrishabh", 3: "Mithun", 4: "Kark",
+      5: "Singh", 6: "Kanya", 7: "Tula", 8: "Vrishchik",
+      9: "Dhanu", 10: "Makar", 11: "Kumbh", 12: "Meen"
+    };
+
+    const RASHI_LORD_MAP = {
+      1: "Mangal", 2: "Shukra", 3: "Budh", 4: "Chandra",
+      5: "Surya", 6: "Budh", 7: "Shukra", 8: "Mangal",
+      9: "Guru", 10: "Shani", 11: "Shani", 12: "Guru"
+    };
+
+    const CHALDEAN_MAP = {
+      A: 1, I: 1, J: 1, Q: 1, Y: 1,
+      B: 2, K: 2, R: 2,
+      C: 3, G: 3, L: 3, S: 3,
+      D: 4, M: 4, T: 4,
+      E: 5, H: 5, N: 5, X: 5,
+      U: 6, V: 6, W: 6,
+      O: 7, Z: 7,
+      F: 8, P: 8
+    };
+
+    const DEFAULT_RULES = {
+      1: { graha: "Surya", devta: "Lord Shiva / Surya Narayana", mitra: ["Chandra", "Mangal", "Guru"], dushman: ["Shukra", "Shani"] },
+      2: { graha: "Chandra", devta: "Maa Parvati / Gauri", mitra: ["Surya", "Budh"], dushman: ["Rahu", "Ketu"] },
+      3: { graha: "Guru", devta: "Lord Vishnu / Brihaspati", mitra: ["Surya", "Chandra", "Mangal"], dushman: ["Budh", "Shukra"] },
+      4: { graha: "Rahu", devta: "Maa Durga / Bhairav", mitra: ["Shani", "Shukra", "Budh"], dushman: ["Surya", "Chandra", "Mangal"] },
+      5: { graha: "Budh", devta: "Lord Vishnu / Krishna", mitra: ["Surya", "Shukra"], dushman: ["Chandra"] },
+      6: { graha: "Shukra", devta: "Maa Lakshmi / Annapurna", mitra: ["Budh", "Shani"], dushman: ["Surya", "Chandra"] },
+      7: { graha: "Ketu", devta: "Lord Ganesha / Chitragupta", mitra: ["Mangal", "Budh", "Shani"], dushman: ["Chandra", "Surya"] },
+      8: { graha: "Shani", devta: "Lord Shiva / Hanuman", mitra: ["Budh", "Shukra"], dushman: ["Surya", "Chandra", "Mangal"] },
+      9: { graha: "Mangal", devta: "Hanuman / Kartikeya", mitra: ["Surya", "Chandra", "Guru"], dushman: ["Budh"] }
+    };
+
+    let customRules = JSON.parse(JSON.stringify(DEFAULT_RULES));
+    let selectedHouse = 5;
+    let currentChartData = null;
+
+    function reduceToSingleDigit(num) {
+      let n = Math.abs(parseInt(num, 10) || 0);
+      if (n === 0) return { value: 9, trace: "0 → 9" };
+      const steps = [n];
+      while (n > 9) {
+        n = String(n).split("").reduce((acc, d) => acc + Number(d), 0);
+        steps.push(n);
+      }
+      return { value: n, trace: steps.join(" → ") };
+    }
+
+    function calcNameAnk(name) {
+      const clean = (name || "").toUpperCase().replace(/[^A-Z]/g, "");
+      if (!clean) return { value: 1, trace: "Default (1)" };
+      const sum = clean.split("").reduce((acc, ch) => acc + (CHALDEAN_MAP[ch] || 0), 0);
+      const reduced = reduceToSingleDigit(sum);
+      return { value: reduced.value, trace: `Sum ${sum} → ${reduced.value}` };
+    }
+
+    function calcDigitStringAnk(rawStr) {
+      const digits = (rawStr || "").replace(/\D/g, "").split("").map(Number);
+      if (!digits.length) return { value: 1, trace: "Default (1)" };
+      const sum = digits.reduce((a, b) => a + b, 0);
+      const reduced = reduceToSingleDigit(sum);
+      return { value: reduced.value, trace: `Sum ${sum} → ${reduced.value}` };
+    }
+
+    function getHouseRashi(lagnaRashi, houseNum) {
+      return ((lagnaRashi - 1 + (houseNum - 1)) % 12) + 1;
+    }
+
+    function computeLagnaRashi(dobStr, timeStr, mode, manualVal) {
+      if (mode === "manual") {
+        return Math.min(12, Math.max(1, parseInt(manualVal, 10) || 1));
+      }
+      const parts = (dobStr || "1992-05-15").split("-");
+      const day = parseInt(parts[2], 10) || 15;
+      const month = parseInt(parts[1], 10) || 5;
+      const [hh, mm] = (timeStr || "08:00").split(":").map(Number);
+      const totalHours = (hh || 0) + ((mm || 0) / 60);
+      const lagnaShift = Math.floor(totalHours / 2);
+      return (((month + day + lagnaShift - 1) % 12) + 12) % 12 + 1;
+    }
+
+    function findRuleByGraha(grahaName) {
+      const match = Object.values(customRules).find(
+        r => r.graha.toLowerCase() === (grahaName || "").toLowerCase()
+      );
+      return match || customRules[1];
+    }
+
+    function buildPlanetsByHouse(mulank, bhagyank, nameAnk, mobileAnk) {
+      const placement = {};
+      for (let h = 1; h <= 12; h++) placement[h] = [];
+
+      const items = [
+        { label: `Su(M:${mulank})`, house: ((mulank - 1) % 12) + 1 },
+        { label: `Gu(B:${bhagyank})`, house: ((bhagyank - 1) % 12) + 1 },
+        { label: `Bu(N:${nameAnk})`, house: ((nameAnk - 1) % 12) + 1 },
+        { label: `Sh(Mo:${mobileAnk})`, house: ((mobileAnk - 1) % 12) + 1 }
+      ];
+
+      items.forEach(item => {
+        placement[item.house].push(item.label);
+      });
+
+      return placement;
+    }
+
+    const HOUSE_COORDS = {
+      1:  { rx: 200, ry: 56,  px: 200, py: 82 },
+      2:  { rx: 105, ry: 112, px: 105, py: 132 },
+      3:  { rx: 45,  ry: 162, px: 45,  py: 180 },
+      4:  { rx: 102, ry: 204, px: 102, py: 222 },
+      5:  { rx: 45,  ry: 245, px: 45,  py: 264 },
+      6:  { rx: 105, ry: 298, px: 105, py: 318 },
+      7:  { rx: 200, ry: 344, px: 200, py: 364 },
+      8:  { rx: 295, ry: 298, px: 295, py: 318 },
+      9:  { rx: 355, ry: 245, px: 355, py: 264 },
+      10: { rx: 298, ry: 204, px: 298, py: 222 },
+      11: { rx: 355, ry: 162, px: 355, py: 180 },
+      12: { rx: 295, ry: 112, px: 295, py: 132 }
+    };
+
+    function renderKundliChart(chartData) {
+      const labelsGroup = document.getElementById("kundliLabels");
+      labelsGroup.innerHTML = "";
+
+      for (let h = 1; h <= 12; h++) {
+        const rashiNum = getHouseRashi(chartData.lagnaRashi, h);
+        const planets = chartData.planetsByHouse[h] || [];
+        const c = HOUSE_COORDS[h];
+
+        const rTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        rTxt.setAttribute("x", c.rx);
+        rTxt.setAttribute("y", c.ry);
+        rTxt.setAttribute("text-anchor", "middle");
+        rTxt.setAttribute("class", "rashi-num");
+        rTxt.textContent = `H${h} · R${rashiNum}`;
+        labelsGroup.appendChild(rTxt);
+
+        const pTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        pTxt.setAttribute("x", c.px);
+        pTxt.setAttribute("y", c.py);
+        pTxt.setAttribute("text-anchor", "middle");
+        pTxt.setAttribute("class", "planet-txt");
+        pTxt.textContent = planets.length ? planets.join(" ") : RASHI_NAMES[rashiNum];
+        labelsGroup.appendChild(pTxt);
+      }
+
+      document.querySelectorAll(".house-shape").forEach(el => {
+        el.classList.remove("selected");
+        if (el.id === `h-${selectedHouse}`) {
+          el.classList.add("selected");
+        }
+      });
+
+      renderHouseInspector(selectedHouse);
+    }
+
+    function renderHouseInspector(houseNum) {
+      if (!currentChartData) return;
+      const rashiNum = getHouseRashi(currentChartData.lagnaRashi, houseNum);
+      const rashiName = RASHI_NAMES[rashiNum];
+      const lordName = RASHI_LORD_MAP[rashiNum];
+      const rule = findRuleByGraha(lordName);
+      const planets = currentChartData.planetsByHouse[houseNum] || [];
+
+      const box = document.getElementById("houseDetailContent");
+      box.innerHTML = `
+        <p><strong>Bhav:</strong> ${houseNum}th House ${houseNum === 5 ? '<span style="color:#f3d26a;">(Ishta Devta Bhav)</span>' : ''}</p>
+        <p><strong>Rashi:</strong> ${rashiNum} — ${rashiName}</p>
+        <p><strong>Rashi Swami:</strong> ${lordName}</p>
+        <p><strong>Sambandhit Devta:</strong> ${rule.devta}</p>
+        <p><strong>Graha Sthiti:</strong> ${planets.length ? planets.join(", ") : "Koi graha nahi"}</p>
+      `;
+    }
+
+    function renderTags(containerId, items, cls) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      if (!items || !items.length) {
+        el.innerHTML = `<span class="small-note" style="margin:0;">Koi vishesh nahi</span>`;
+        return;
+      }
+      items.forEach(item => {
+        const span = document.createElement("span");
+        span.className = `tag ${cls}`;
+        span.textContent = item;
+        el.appendChild(span);
+      });
+    }
+
+    function recalculateAll() {
+      const name = document.getElementById("fullName").value.trim();
+      const mobile = document.getElementById("mobileNo").value.trim();
+      const dob = document.getElementById("dobInput").value;
+      const time = document.getElementById("birthTime").value;
+      const mode = document.getElementById("lagnaMode").value;
+      const manualLagna = document.getElementById("manualLagna").value;
+
+      const nameRes = calcNameAnk(name);
+      const mobileRes = calcDigitStringAnk(mobile);
+
+      const parts = (dob || "1992-05-15").split("-");
+      const dayNum = parseInt(parts[2], 10) || 15;
+      const allDobDigits = dob.replace(/\D/g, "");
+
+      const mulankRes = reduceToSingleDigit(dayNum);
+      const bhagyankRes = calcDigitStringAnk(allDobDigits);
+
+      const lagnaRashi = computeLagnaRashi(dob, time, mode, manualLagna);
+      const fifthRashi = getHouseRashi(lagnaRashi, 5);
+      const fifthLord = RASHI_LORD_MAP[fifthRashi];
+      const fifthRule = findRuleByGraha(fifthLord);
+
+      const mulankRule = customRules[mulankRes.value] || customRules[1];
+
+      document.getElementById("nameAnkVal").textContent = nameRes.value;
+      document.getElementById("nameAnkTrace").textContent = nameRes.trace;
+
+      document.getElementById("mobileAnkVal").textContent = mobileRes.value;
+      document.getElementById("mobileAnkTrace").textContent = mobileRes.trace;
+
+      document.getElementById("mulankVal").textContent = mulankRes.value;
+      document.getElementById("mulankTrace").textContent = `Din ${dayNum} → ${mulankRes.trace}`;
+
+      document.getElementById("bhagyankVal").textContent = bhagyankRes.value;
+      document.getElementById("bhagyankTrace").textContent = bhagyankRes.trace;
+
+      document.getElementById("rulingGrahaBadge").textContent = `Mulank Graha: ${mulankRule.graha}`;
+      document.getElementById("ishtaDevtaVal").textContent = fifthRule.devta;
+      document.getElementById("fifthHouseInfo").textContent = `5th Bhav Rashi ${fifthRashi} (${RASHI_NAMES[fifthRashi]}) · Swami: ${fifthLord}`;
+
+      document.getElementById("lagnaSummaryVal").textContent = `Lagna: ${lagnaRashi} (${RASHI_NAMES[lagnaRashi]})`;
+      document.getElementById("lagnaLordSub").textContent = `5th Bhav: ${fifthRashi} (${RASHI_NAMES[fifthRashi]})`;
+
+      renderTags("mitraList", mulankRule.mitra, "tag-mitra");
+      renderTags("dushmanList", mulankRule.dushman, "tag-dushman");
+
+      document.getElementById("summaryBadge").textContent =
+        `Name:${nameRes.value} | Mob:${mobileRes.value} | M:${mulankRes.value} | B:${bhagyankRes.value} | Ishta:${fifthRule.devta}`;
+
+      currentChartData = {
+        lagnaRashi,
+        planetsByHouse: buildPlanetsByHouse(
+          mulankRes.value,
+          bhagyankRes.value,
+          nameRes.value,
+          mobileRes.value
+        )
+      };
+
+      renderKundliChart(currentChartData);
+    }
+
+    function populateRuleSelector() {
+      const sel = document.getElementById("ruleNumSelect");
+      sel.innerHTML = "";
+      for (let i = 1; i <= 9; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `Ank ${i} — ${customRules[i].graha}`;
+        sel.appendChild(opt);
+      }
+      loadRuleForm(1);
+    }
+
+    function loadRuleForm(num) {
+      const r = customRules[num] || customRules[1];
+      document.getElementById("ruleNumSelect").value = num;
+      document.getElementById("ruleGraha").value = r.graha;
+      document.getElementById("ruleDevta").value = r.devta;
+      document.getElementById("ruleMitra").value = (r.mitra || []).join(", ");
+      document.getElementById("ruleDushman").value = (r.dushman || []).join(", ");
+    }
+
+    document.getElementById("astroForm").addEventListener("submit", e => {
+      e.preventDefault();
+      recalculateAll();
+    });
+
+    ["fullName", "mobileNo", "dobInput", "birthTime", "lagnaMode", "manualLagna"].forEach(id => {
+      document.getElementById(id).addEventListener("input", () => {
+        if (id === "lagnaMode") {
+          const isManual = document.getElementById("lagnaMode").value === "manual";
+          document.getElementById("manualLagnaWrap").style.display = isManual ? "flex" : "none";
+        }
+        recalculateAll();
+      });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("fullName").value = "Rajesh Mishra";
+      document.getElementById("mobileNo").value = "9876543210";
+      document.getElementById("dobInput").value = "1992-05-15";
+      document.getElementById("birthTime").value = "08:30";
+      document.getElementById("lagnaMode").value = "auto";
+      document.getElementById("manualLagnaWrap").style.display = "none";
+      recalculateAll();
+    });
+
+    document.getElementById("ruleNumSelect").addEventListener("change", e => {
+      loadRuleForm(parseInt(e.target.value, 10));
+    });
+
+    document.getElementById("saveRuleBtn").addEventListener("click", () => {
+      const num = parseInt(document.getElementById("ruleNumSelect").value, 10);
+      const graha = document.getElementById("ruleGraha").value.trim() || DEFAULT_RULES[num].graha;
+      const devta = document.getElementById("ruleDevta").value.trim() || DEFAULT_RULES[num].devta;
+      const mitra = document.getElementById("ruleMitra").value
+        .split(",").map(s => s.trim()).filter(Boolean);
+      const dushman = document.getElementById("ruleDushman").value
+        .split(",").map(s => s.trim()).filter(Boolean);
+
+      customRules[num] = { graha, devta, mitra, dushman };
+      populateRuleSelector();
+      document.getElementById("ruleNumSelect").value = num;
+      loadRuleForm(num);
+      recalculateAll();
+    });
+
+    document.getElementById("resetRulesBtn").addEventListener("click", () => {
+      customRules = JSON.parse(JSON.stringify(DEFAULT_RULES));
+      populateRuleSelector();
+      recalculateAll();
+    });
+
+    document.querySelectorAll(".house-shape").forEach(el => {
+      el.addEventListener("click", () => {
+        const match = el.id.match(/^h-(\d+)/);
+        if (match) {
+          selectedHouse = parseInt(match[1], 10);
+          renderKundliChart(currentChartData);
+        }
+      });
+    });
+
+    populateRuleSelector();
+    recalculateAll();
+  </script>
+</body>
+</html>
