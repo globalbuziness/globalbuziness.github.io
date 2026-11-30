@@ -24,7 +24,6 @@
       margin: 0;
     }
 
-    /* Unique Signature Hero */
     .bc-unique-hero {
       position: relative;
       overflow: hidden;
@@ -125,7 +124,6 @@
       text-decoration: none;
     }
 
-    /* Visual Poster Frame with Safe Fallback */
     .bc-visual-frame {
       background: #0b1120;
       border-radius: 16px;
@@ -170,7 +168,6 @@
       color: #e2e8f0;
     }
 
-    /* 4-Stat Strip */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -200,7 +197,6 @@
       color: var(--text-dark);
     }
 
-    /* Two Column Blueprint & Interactive Calculator */
     .bc-two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -246,7 +242,6 @@
       color: var(--text-dark);
     }
 
-    /* Interactive Bid Simulator */
     .sim-box {
       background: linear-gradient(160deg, #0b1324 0%, #132240 100%);
       color: #ffffff;
@@ -309,7 +304,121 @@
       text-align: center;
     }
 
-    /* Rules Grid */
+    /* Synergy Section: Sigma + Business Pool */
+    .synergy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      margin: 26px 0;
+    }
+
+    .flow-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+    }
+
+    .flow-step.total-highlight {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+      font-weight: 800;
+    }
+
+    .calc-dark {
+      background: linear-gradient(160deg, #0b1324 0%, #132240 100%);
+      color: #ffffff;
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      margin: 0;
+    }
+
+    .calc-dark h2,
+    .calc-dark label {
+      color: #ffffff;
+    }
+
+    .plan-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .plan-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .plan-btn.active {
+      background: linear-gradient(135deg, #ffd454, #f59e0b);
+      color: #070b14;
+      border-color: #ffd454;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .badge-gold {
+      background: var(--gold);
+      color: #070b14;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    input[type="range"].bid-input {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+      margin: 8px 0 16px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.14);
+      font-size: 0.93rem;
+      color: #e2e8f0;
+    }
+
+    .calc-total-box {
+      margin-top: 14px;
+      background: linear-gradient(90deg, #ffd454, #f59e0b);
+      color: #070b14;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.12rem;
+    }
+
+    .calc-sub-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #86efac;
+      text-align: center;
+    }
+
     .rules-section {
       margin: 26px 0;
     }
@@ -351,7 +460,6 @@
       color: #1e293b;
     }
 
-    /* FAQ Section */
     .faq-section {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
@@ -389,7 +497,6 @@
       color: var(--text-muted);
     }
 
-    /* Closing Banner */
     .bc-closing {
       background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
       color: #ffffff;
@@ -535,82 +642,34 @@
         <input id="bidSlider" class="bid-range" type="range" min="1" max="30" value="10" oninput="updateBidSim()">
 
         <div class="sim-line">
-          <span>कुल पूल</span>
+          <span>कुल पूल राशि (80 × ₹2,000)</span>
           <span>₹1,60,000</span>
         </div>
         <div class="sim-line">
-          <span>बिड कटौती (<span id="simBidText">10%</span>)</span>
-          <span id="simBidAmt">₹16,000 → शेष ₹1,44,000</span>
+          <span>बिड कटौती (<span id="simPctText">10%</span>)</span>
+          <span id="simBidCut">− ₹16,000</span>
         </div>
         <div class="sim-line">
-          <span>फीस (3%) + रिज़र्व (3%)</span>
-          <span id="simFeesAmt">₹4,320 + ₹4,320</span>
+          <span>ऑर्गनाइज़र फीस (3%)</span>
+          <span>− ₹4,800</span>
+        </div>
+        <div class="sim-line">
+          <span>रिज़र्व फंड (3%)</span>
+          <span>− ₹4,800</span>
         </div>
 
-        <div class="sim-winner-banner" id="simWinnerAmt">
-          विजेता को मिलने वाली राशि: ₹1,35,360
+        <div class="sim-winner-banner" id="simWinnerPay">
+          विजेता पेआउट: ₹1,34,400
         </div>
         <div class="sim-member-note" id="simMemberShare">
-          बिड बचत (₹16,000): विजेता को छोड़कर 79 सदस्यों में बाँटी जाएगी (~₹202 प्रति सदस्य)
+          बाकी 79 सदस्यों को प्रति सदस्य बचत हिस्सा: ~₹203
         </div>
       </div>
     </section>
 
-    <!-- Rules & Conditions -->
-    <section class="rules-section">
-      <h2>📋 ज़रूरी नियम व शर्तें</h2>
-      <div class="rules-cards">
-        <div class="rule-item">
-          <span class="rule-num">नियम 01</span>
-          <p>हर शनिवार तय समय तक पूरे <strong>₹2,000</strong> जमा करना अनिवार्य है।</p>
-        </div>
-        <div class="rule-item">
-          <span class="rule-num">नियम 02</span>
-          <p>बिड की बचत विजेता को छोड़कर शेष सदस्यों में बाँटी जाएगी।</p>
-        </div>
-        <div class="rule-item">
-          <span class="rule-num">नियम 03</span>
-          <p>समय पर भुगतान न करने पर <strong>₹100 प्रति दिन</strong> जुर्माना लगेगा।</p>
-        </div>
-        <div class="rule-item">
-          <span class="rule-num">नियम 04</span>
-          <p>पूल मिलने के बाद सदस्य दोबारा बिड नहीं कर सकेगा।</p>
-        </div>
-        <div class="rule-item">
-          <span class="rule-num">नियम 05</span>
-          <p>हर हफ्ते का हिसाब (लेज़र) ग्रुप में साझा किया जाएगा।</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Practical FAQ -->
-    <section class="faq-section">
-      <h2>❓ अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
-
-      <div class="faq-item">
-        <h3>1. साप्ताहिक राशि कब और कितनी जमा करनी होती है?</h3>
-        <p>हर शनिवार तय समय तक सभी 80 सदस्यों को ₹2,000 जमा करना अनिवार्य है, जिससे हर हफ्ते ₹1,60,000 का पूल बनता है।</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>2. समय पर जमा न करने पर क्या नियम है?</h3>
-        <p>तय समय पर भुगतान न करने पर ₹100 प्रति दिन के हिसाब से जुर्माना लागू होगा।</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>3. बिड की बचत का फायदा बाकी सदस्यों को कैसे मिलता है?</h3>
-        <p>बिड कटौती की राशि विजेता को छोड़कर शेष सदस्यों में बाँटी जाती है (उदाहरण के लिए 10% बिड पर ₹16,000 की बचत 79 सदस्यों पर लगभग ₹202 प्रति सदस्य बैठती है)।</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>4. क्या एक बार पूल मिलने के बाद दोबारा बिड की जा सकती है?</h3>
-        <p>नहीं, जिस सदस्य को पूल मिल जाता है, वह दोबारा बिड नहीं कर सकता, और हर हफ्ते का लेज़र ग्रुप में साझा किया जाता है।</p>
-      </div>
-    </section>
-
-        <!-- Sigma vs Business Pool Comparison + Live Synergy Simulator -->
+    <!-- Sigma + Business Pool Synergy Section -->
     <section class="synergy-grid">
-      <div class="panel" style="margin: 0;">
+      <div class="card-panel" style="margin: 0;">
         <h2>🤝 Sigma + Business Pool साथ चलाने का गणित</h2>
         <p style="color: var(--text-muted); font-size: 0.94rem; line-height: 1.6; margin-top: 0;">
           दोनों प्लान की अवधि <strong>80 हफ्ते</strong> है। उदाहरण के लिए <strong>Plan A (₹1,00,000)</strong> और <strong>10% Pool Bid</strong> पर हर हफ्ते का कैशफ्लो इस प्रकार काम करता है:
@@ -641,7 +700,7 @@
         </p>
       </div>
 
-      <div class="panel calc-dark">
+      <div class="card-panel calc-dark">
         <h2>🧮 Sigma + Pool Weekly Synergy Calculator</h2>
 
         <div class="plan-switch">
@@ -673,26 +732,67 @@
         </div>
         <div class="calc-row">
           <span>बिड बचत हिस्सा (<span id="bidPctText">10%</span> पर ÷ 79 सदस्य)</span>
-          <span id="bidShareAmt">+ ~₹202</span>
+          <span id="bidShareAmt">+ ~₹203</span>
         </div>
 
         <div class="calc-total-box" id="combinedTotalBox">
-          कुल साप्ताहिक लाभ: ~₹702 / हफ्ता
+          कुल साप्ताहिक लाभ: ~₹703 / हफ्ता
         </div>
         <div class="calc-sub-note" id="eightyWeekNote">
-          80 हफ्तों में कुल संयुक्त लाभ: ~₹56,160 + ₹1,60,000 पूल फंड विकल्प
+          80 हफ्तों में कुल संयुक्त लाभ: ~₹56,240 + ₹1,60,000 पूल फंड विकल्प
         </div>
       </div>
     </section>
-    <!-- Bottom CTA -->
+
+    <!-- Rules Grid -->
+    <section class="rules-section">
+      <h2>📜 मुख्य नियम व पारदर्शिता</h2>
+      <div class="rules-cards">
+        <div class="rule-item">
+          <span class="rule-num">नियम 01</span>
+          <p>हर शनिवार समय पर ₹2,000 जमा करना अनिवार्य है ताकि साप्ताहिक पूल समय पर तैयार हो सके।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 02</span>
+          <p>बिडिंग 1% से 30% के बीच पारदर्शी तरीके से होती है और विजेता को पूल राशि से तय कटौतियों के बाद पेआउट मिलता है।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 03</span>
+          <p>3% ऑर्गनाइज़र फीस और 3% रिज़र्व फंड व्यवस्था के संचालन व सुरक्षा को मज़बूत बनाते हैं।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 04</span>
+          <p>साप्ताहिक लेज़र रिपोर्ट के माध्यम से हर हफ्ते जमा, बिड और पेआउट का हिसाब स्पष्ट रखा जाता है।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <h2>❓ सामान्य प्रश्न (FAQ)</h2>
+      <div class="faq-item">
+        <h3>1. यह पूल प्लान कितने हफ्तों का है?</h3>
+        <p>यह प्लान कुल 80 हफ्तों का है, जिसमें 80 सदस्य हर शनिवार ₹2,000 जमा करते हैं।</p>
+      </div>
+      <div class="faq-item">
+        <h3>2. साप्ताहिक कुल पूल कितना बनता है?</h3>
+        <p>80 सदस्यों के ₹2,000 प्रति सदस्य के हिसाब से हर हफ्ते ₹1,60,000 का पूल बनता है।</p>
+      </div>
+      <div class="faq-item">
+        <h3>3. बिड प्रतिशत कहाँ से कहाँ तक हो सकता है?</h3>
+        <p>बिड 1% से 30% के बीच रखी गई है।</p>
+      </div>
+    </section>
+
+    <!-- Closing Banner -->
     <section class="bc-closing">
       <div>
-        <h3>Together We Grow... Sigma Business Community</h3>
-        <p>सीट उपलब्धता, शनिवार जमा समय, और लेज़र प्रक्रिया की पूरी जानकारी के लिए आज ही संपर्क करें।</p>
+        <h3>80 हफ्ते के पूल प्लान से जुड़ने के लिए संपर्क करें</h3>
+        <p>सदस्यता, शनिवार जमा प्रक्रिया और लेज़र विवरण के लिए WhatsApp या फॉर्म के माध्यम से जुड़ें।</p>
       </div>
       <div class="bc-closing-actions">
-        <a href="https://wa.me/919889883193?text=Namaste%2C%2080%20hafte%20ke%20pool%20plan%20me%20judne%20ke%20liye%20details%20bhejiye." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Baat Karein</a>
-        <a href="contact.html" class="btn-gold-glow">Contact Page →</a>
+        <a href="https://wa.me/919889883193?text=Namaste%2C%20mujhe%20Sigma%20Business%20Community%20ke%2080%20hafte%20ke%20pool%20plan%20me%20judna%20hai." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Judein</a>
+        <a href="contact.html" class="btn-gold-glow">📝 Form Bharein</a>
       </div>
     </section>
 
@@ -700,44 +800,64 @@
 
   <footer>
     <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
-    <div class="social-links">
-      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
-      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
-      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
-      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
-    </div>
   </footer>
 
   <script>
-    function formatINR(num) {
-      return "₹" + Math.round(num).toLocaleString("en-IN");
-    }
-
     function updateBidSim() {
       const pct = Number(document.getElementById("bidSlider").value) || 10;
-      const totalPool = 160000;
-      const bidCut = Math.round(totalPool * (pct / 100));
-      const remainingAfterBid = totalPool - bidCut;
-      const orgFee = Math.round(remainingAfterBid * 0.03);
-      const reserveFund = Math.round(remainingAfterBid * 0.03);
-      const winnerPayout = remainingAfterBid - orgFee - reserveFund;
-      const perMemberApprox = Math.round(bidCut / 79);
+      const pool = 160000;
+      const bidCut = Math.round(pool * (pct / 100));
+      const orgFee = 4800;
+      const reserveFund = 4800;
+      const winnerPay = pool - bidCut - orgFee - reserveFund;
+      const memberDividend = Math.round(bidCut / 79);
 
       document.getElementById("bidPctLabel").textContent = pct + "%";
-      document.getElementById("simBidText").textContent = pct + "%";
-      document.getElementById("simBidAmt").textContent =
-        formatINR(bidCut) + " → शेष " + formatINR(remainingAfterBid);
-      document.getElementById("simFeesAmt").textContent =
-        formatINR(orgFee) + " + " + formatINR(reserveFund);
-      document.getElementById("simWinnerAmt").textContent =
-        "विजेता को मिलने वाली राशि: " + formatINR(winnerPayout);
+      document.getElementById("simPctText").textContent = pct + "%";
+      document.getElementById("simBidCut").textContent = "− ₹" + bidCut.toLocaleString("en-IN");
+      document.getElementById("simWinnerPay").textContent = "विजेता पेआउट: ₹" + winnerPay.toLocaleString("en-IN");
       document.getElementById("simMemberShare").textContent =
-        "बिड बचत (" + formatINR(bidCut) + "): विजेता को छोड़कर 79 सदस्यों में बाँटी जाएगी (~" +
-        formatINR(perMemberApprox) + " प्रति सदस्य)";
+        "बाकी 79 सदस्यों को प्रति सदस्य बचत हिस्सा: ~₹" + memberDividend.toLocaleString("en-IN");
     }
 
     updateBidSim();
+
+    let currentSigmaWeekly = 2500;
+    let currentPlanLabel = "Plan A";
+
+    function selectSigmaPlan(weeklyAmt, label) {
+      currentSigmaWeekly = weeklyAmt;
+      currentPlanLabel = label;
+      document.getElementById("btnPlanA").classList.toggle("active", weeklyAmt === 2500);
+      document.getElementById("btnPlanB").classList.toggle("active", weeklyAmt === 3750);
+      calcSigmaSynergy();
+    }
+
+    function calcSigmaSynergy() {
+      const pct = Number(document.getElementById("sigmaBidRange").value) || 10;
+      const poolDeposit = 2000;
+      const directSurplus = currentSigmaWeekly - poolDeposit;
+      const totalPool = 160000;
+      const bidCut = totalPool * (pct / 100);
+      const memberDividend = Math.round(bidCut / 79);
+      const totalWeekly = directSurplus + memberDividend;
+      const eightyWeeksTotal = totalWeekly * 80;
+
+      document.getElementById("selectedPlanName").textContent = currentPlanLabel;
+      document.getElementById("sigmaWeeklyOut").textContent = "₹" + currentSigmaWeekly.toLocaleString("en-IN");
+      document.getElementById("directSurplusOut").textContent = "₹" + directSurplus.toLocaleString("en-IN");
+      document.getElementById("sigmaBidLabel").textContent = pct + "%";
+      document.getElementById("bidPctText").textContent = pct + "%";
+      document.getElementById("bidShareAmt").textContent = "+ ~₹" + memberDividend.toLocaleString("en-IN");
+      document.getElementById("combinedTotalBox").textContent =
+        "कुल साप्ताहिक लाभ: ~₹" + totalWeekly.toLocaleString("en-IN") + " / हफ्ता";
+      document.getElementById("eightyWeekNote").textContent =
+        "80 हफ्तों में कुल संयुक्त लाभ: ~₹" + eightyWeeksTotal.toLocaleString("en-IN") + " + ₹1,60,000 पूल फंड विकल्प";
+    }
+
+    calcSigmaSynergy();
   </script>
 
 </body>
 </html>
+```[cite: 3]
