@@ -836,14 +836,140 @@
     })();
   </script>
 
-  <!-- 2. Google Sheet Live Sync Script -->
+ <!-- 2. Google Sheet Live Sync Script -->
   <script>
     (function () {
-      const SHEET_API_URL = "";
-      if (!SHEET_API_URL) return;
-      // Aapka existing Google Sheet sync logic yahan chalega
+      const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz_S07zF1Eozx-6ubUdn9fFDEjvo_9eB7zGwaci4dG2uCN6t7m-jLozYv22-tlpDE2S3w/exec";
+
+      const statusEl = document.getElementById("news-sync-status");
+      const deskEl = document.getElementById("live-market-desk");
+      const newsListEl = document.getElementById("news-list");
+      const quoteEl = document.getElementById("daily-quote");
+      const authorEl = document.getElementById("quote-author");
+      const tickerTrackEl = document.getElementById("ticker-track");
+      const marketCardsEl = document.getElementById("market-cards");
+
+      const assetMetaMap = {
+        BTC: { label: "BTC", meta: "Crypto • Live Sheet Rate", link: "portfolio.html", prefix: "₹" },
+        GOLD: { label: "GOLD", meta: "Bullion • Live Sheet Rate", link: "wealth.html", prefix: "₹" },
+        SILVER: { label: "SILVER", meta: "Bullion • Live Sheet Rate", link: "wealth.html", prefix: "₹" },
+        SANSEX: { label: "SENSEX", meta: "India Equity • Live Sheet Rate", link: "income.html", prefix: "" },
+        SENSEX: { label: "SENSEX", meta: "India Equity • Live Sheet Rate", link: "income.html", prefix: "" },
+        NIFTY: { label: "NIFTY", meta: "India Equity • Live Sheet Rate", link: "income.html", prefix: "" },
+        "DOW ZONE": { label: "DOW JONES", meta: "US Market • Live Sheet Rate", link: "education.html", prefix: "" },
+        "DOW JONES": { label: "DOW JONES", meta: "US Market • Live Sheet Rate", link: "education.html", prefix: "" },
+        NASDAQ: { label: "NASDAQ", meta: "US Tech • Live Sheet Rate", link: "education.html", prefix: "" }
+      };
+
+      function formatNumber(val) {
+        const num = Number(val);
+        if (Number.isNaN(num)) return String(val ?? "");
+        return num.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+      }
+
+      function formatPercent(val) {
+        const num = Number(val);
+        if (Number.isNaN(num)) return String(val ?? "0.00%");
+        const sign = num > 0 ? "+" : "";
+        return sign + num.toFixed(2) + "%";
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function syncFromSheet() {
+        try {
+          const res = await fetch(SHEET_API_URL + "?t=" + Date.now());
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+
+          // 1. Ticker & Market Cards Update
+          const tickerRows = data.ticker || data.Ticker || data.market || (Array.isArray(data) ? data : []);
+          if (Array.isArray(tickerRows) && tickerRows.length > 0) {
+            const validRows = tickerRows.filter(r => (r.Asset || r.asset));
+            if (validRows.length > 0) {
+              if (tickerTrackEl) {
+                tickerTrackEl.innerHTML = validRows.map(row => {
+                  const rawAsset = String(row.Asset || row.asset || "").trim().toUpperCase();
+                  const info = assetMetaMap[rawAsset] || { label: rawAsset, meta: "Live Sheet Rate", link: "portfolio.html", prefix: "" };
+                  const priceText = info.prefix + formatNumber(row.Price ?? row.price);
+                  const pctRaw = row["%"] ?? row.percent ?? row.pct ?? 0;
+                  const pctNum = Number(pctRaw);
+                  const trend = String(row.value || row.status || "").toUpperCase();
+                  const cls = (trend === "DOWN" || pctNum < 0) ? "down" : "up";
+                  return `<span class="ticker-item"><strong>${escapeHtml(info.label)}</strong> ${escapeHtml(priceText)} <span class="${cls}">${escapeHtml(formatPercent(pctRaw))}</span></span>`;
+                }).join("");
+              }
+
+              if (marketCardsEl) {
+                marketCardsEl.innerHTML = validRows.map(row => {
+                  const rawAsset = String(row.Asset || row.asset || "").trim().toUpperCase();
+                  const info = assetMetaMap[rawAsset] || { label: rawAsset, meta: "Live Sheet Rate", link: "portfolio.html", prefix: "" };
+                  const priceText = info.prefix + formatNumber(row.Price ?? row.price);
+                  const pctRaw = row["%"] ?? row.percent ?? row.pct ?? 0;
+                  const pctNum = Number(pctRaw);
+                  const trend = String(row.value || row.status || "").toUpperCase();
+                  const cls = (trend === "DOWN" || pctNum < 0) ? "down" : "up";
+                  return `
+                    <div class="market-card">
+                      <div class="market-top"><span>${escapeHtml(info.label)}</span><span class="${cls}">${escapeHtml(formatPercent(pctRaw))}</span></div>
+                      <div class="market-price">${escapeHtml(priceText)}</div>
+                      <div class="market-meta">${escapeHtml(info.meta)}</div>
+                      <a href="${info.link}" class="more-link">More →</a>
+                    </div>
+                  `;
+                }).join("");
+              }
+
+              if (deskEl) {
+                const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+                deskEl.innerHTML = `<strong>Live Market Desk:</strong> Google Sheet se ${validRows.length} assets ke latest rates sync ho chuke hain (Updated: ${nowTime}).`;
+              }
+            }
+          }
+
+          // 2. Daily News & Quote Update
+          const dailyRaw = data.daily || data.Daily || data;
+          const dailyObj = Array.isArray(dailyRaw) ? (dailyRaw[0] || {}) : (dailyRaw || {});
+
+          const newsItems = [
+            dailyObj.News1 || dailyObj.news1,
+            dailyObj.News2 || dailyObj.news2,
+            dailyObj.News3 || dailyObj.news3
+          ].filter(item => item && String(item).trim() !== "");
+
+          if (newsListEl && newsItems.length > 0) {
+            newsListEl.innerHTML = newsItems.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+          }
+
+          const quoteText = dailyObj.Quote || dailyObj.quote;
+          const authorText = dailyObj.Author || dailyObj.author;
+          if (quoteEl && quoteText) {
+            quoteEl.textContent = `"${String(quoteText).replace(/^["']|["']$/g, "")}"`;
+          }
+          if (authorEl && authorText) {
+            authorEl.textContent = `— ${authorText}`;
+          }
+
+          if (statusEl) {
+            statusEl.textContent = "● Synced Live";
+            statusEl.classList.add("synced");
+          }
+        } catch (err) {
+          console.error("Sheet Sync Error:", err);
+          if (statusEl) {
+            statusEl.textContent = "Offline / Cached";
+            statusEl.classList.remove("synced");
+          }
+        }
+      }
+
+      syncFromSheet();
+      setInterval(syncFromSheet, 60000);
     })();
   </script>
-
-</body>
-</html>
