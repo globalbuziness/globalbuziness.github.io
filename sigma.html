@@ -337,6 +337,11 @@
       font-size: 0.88rem;
     }
 
+    .sheet-form-grid select option {
+      background: #0b1324;
+      color: #ffffff;
+    }
+
     .sheet-form-grid input::placeholder {
       color: #94a3b8;
     }
@@ -894,7 +899,9 @@
 
     function renderPriceSection() {
       try {
-        const filtered = priceRows.filter(r => String(r.Timeframe || "").trim().toLowerCase() === currentTimeframe.toLowerCase());
+        const filtered = priceRows.filter(
+          r => String(r.Timeframe || "").trim().toLowerCase() === currentTimeframe.toLowerCase()
+        );
         const rows = filtered.length ? filtered : priceRows;
 
         const firstRow = rows[0] || { Open: 0 };
@@ -1004,17 +1011,16 @@
                 data: roadmapRows.map(r => Number(r.TargetPrice || 0)),
                 backgroundColor: "rgba(245, 185, 33, 0.82)",
                 borderColor: "#ffd454",
-                borderWidth: 1,
+                borderWidth: 1.5,
                 borderRadius: 8
               },
               {
-                label: "Completion Progress (%)",
+                label: "Completion (%)",
                 data: roadmapRows.map(r => Number(r.ProgressPct || 0)),
-                type: "line",
-                borderColor: "#10b981",
-                backgroundColor: "#10b981",
-                tension: 0.3,
-                yAxisID: "y1"
+                backgroundColor: "rgba(16, 185, 129, 0.55)",
+                borderColor: "#34d399",
+                borderWidth: 1.5,
+                borderRadius: 8
               }
             ]
           },
@@ -1026,8 +1032,7 @@
             },
             scales: {
               x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } },
-              y: { position: "left", ticks: { color: "#ffd454" }, grid: { color: "rgba(255,255,255,0.08)" } },
-              y1: { position: "right", min: 0, max: 100, ticks: { color: "#4ade80" }, grid: { drawOnChartArea: false } }
+              y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.08)" } }
             }
           }
         });
@@ -1036,103 +1041,127 @@
       }
     }
 
-    async function loadFromGoogleSheet() {
-      try {
-        document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Syncing...";
-        const res = await fetch(SCRIPT_URL + "?action=all");
-        const json = await res.json();
-        if (json && json.status === "ok" && json.data) {
-          if (Array.isArray(json.data.priceHistory) && json.data.priceHistory.length) {
-            priceRows = json.data.priceHistory;
-          }
-          if (Array.isArray(json.data.roadmap) && json.data.roadmap.length) {
-            roadmapRows = json.data.roadmap;
-          }
-          document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Live Data Loaded ✅";
-          renderPriceSection();
-          renderRoadmapSection();
-        } else {
-          document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Using Local Fallback Data";
-        }
-      } catch (err) {
-        document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Using Local Fallback Data";
-      }
-    }
-
     async function savePriceToSheet() {
-      const payload = {
-        type: "price",
-        date: document.getElementById("inDate").value.trim() || new Date().toISOString().slice(0, 10),
-        timeframe: document.getElementById("inTimeframe").value,
-        open: parseFloat(document.getElementById("inOpen").value),
-        close: parseFloat(document.getElementById("inClose").value),
-        ath: parseFloat(document.getElementById("inAth").value),
-        atl: parseFloat(document.getElementById("inAtl").value)
-      };
+      const statusEl = document.getElementById("sheetSyncStatus");
+      const dateVal = document.getElementById("inDate").value.trim();
+      const tfVal = document.getElementById("inTimeframe").value;
+      const openVal = parseFloat(document.getElementById("inOpen").value);
+      const closeVal = parseFloat(document.getElementById("inClose").value);
+      const athVal = parseFloat(document.getElementById("inAth").value);
+      const atlVal = parseFloat(document.getElementById("inAtl").value);
 
-      if (isNaN(payload.open) || isNaN(payload.close)) {
-        alert("Kripya Open aur Close price daalein.");
+      if (!dateVal || !Number.isFinite(openVal) || !Number.isFinite(closeVal)) {
+        statusEl.textContent = "Google Sheet Status: Kripya Date, Open aur Close price bharein.";
         return;
       }
-      if (isNaN(payload.ath)) payload.ath = Math.max(payload.open, payload.close);
-      if (isNaN(payload.atl)) payload.atl = Math.min(payload.open, payload.close);
 
-      priceRows.push({
-        Date: payload.date,
-        Timeframe: payload.timeframe,
-        Open: payload.open,
-        Close: payload.close,
-        ATH: payload.ath,
-        ATL: payload.atl
-      });
-      setPriceTimeframe(payload.timeframe);
+      const newEntry = {
+        Date: dateVal,
+        Timeframe: tfVal,
+        Open: openVal,
+        Close: closeVal,
+        ATH: Number.isFinite(athVal) ? athVal : Math.max(openVal, closeVal),
+        ATL: Number.isFinite(atlVal) ? atlVal : Math.min(openVal, closeVal)
+      };
+
+      priceRows.push(newEntry);
+      setPriceTimeframe(tfVal, Array.from(document.querySelectorAll(".tf-btn")).find(b => b.textContent.trim() === tfVal));
+      statusEl.textContent = "Google Sheet Status: Saving row...";
 
       try {
-        document.getElementById("sheetSyncStatus").textContent = "Saving to Google Sheet...";
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ action: "addPrice", ...newEntry })
         });
-        document.getElementById("sheetSyncStatus").textContent = "Saved to Google Sheet ✅";
+        statusEl.textContent = `Google Sheet Status: Saved (${dateVal} • ${tfVal})`;
+        document.getElementById("inDate").value = "";
+        document.getElementById("inOpen").value = "";
+        document.getElementById("inClose").value = "";
+        document.getElementById("inAth").value = "";
+        document.getElementById("inAtl").value = "";
       } catch (err) {
-        document.getElementById("sheetSyncStatus").textContent = "Sheet save error: " + err.message;
+        console.error("Sheet save error:", err);
+        statusEl.textContent = "Google Sheet Status: Local updated (Script sync failed)";
       }
     }
 
-    function copyTextValue(elementId, btn) {
-      const text = document.getElementById(elementId).textContent.trim();
-      const originalLabel = btn.textContent;
+    async function loadFromGoogleSheet() {
+      const statusEl = document.getElementById("sheetSyncStatus");
+      try {
+        const res = await fetch(SCRIPT_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("Network response not ok");
+        const json = await res.json();
 
-      function showCopied() {
-        btn.textContent = "✅ Copied!";
-        setTimeout(() => { btn.textContent = originalLabel; }, 2000);
-      }
+        const remotePrices = Array.isArray(json.priceHistory)
+          ? json.priceHistory
+          : (Array.isArray(json.data) ? json.data : []);
+        const remoteRoadmap = Array.isArray(json.roadmap) ? json.roadmap : [];
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(showCopied).catch(() => {
-          fallbackCopy(text, showCopied);
-        });
-      } else {
-        fallbackCopy(text, showCopied);
+        if (remotePrices.length) {
+          const mapped = remotePrices.map(item => ({
+            Date: item.Date || item.date || item.Month || item.month || "",
+            Timeframe: item.Timeframe || item.timeframe || "Monthly",
+            Open: Number(item.Open ?? item["Opening Price"] ?? item["Opening Price (USDT)"] ?? 0),
+            Close: Number(item.Close ?? item["Closing Price"] ?? item["Closing Price (USDT)"] ?? 0),
+            ATH: Number(item.ATH ?? item.Close ?? item["Closing Price"] ?? 0),
+            ATL: Number(item.ATL ?? item.Open ?? item["Opening Price"] ?? 0)
+          })).filter(r => r.Date && Number.isFinite(r.Open) && Number.isFinite(r.Close));
+
+          if (mapped.length) {
+            priceRows = mapped;
+            const hasCurrentTf = priceRows.some(
+              r => String(r.Timeframe).toLowerCase() === currentTimeframe.toLowerCase()
+            );
+            if (!hasCurrentTf) {
+              const firstTf = priceRows[0].Timeframe || "Monthly";
+              const matchingBtn = Array.from(document.querySelectorAll(".tf-btn")).find(
+                b => b.textContent.trim().toLowerCase() === firstTf.toLowerCase()
+              );
+              setPriceTimeframe(firstTf, matchingBtn);
+            } else {
+              renderPriceSection();
+            }
+          }
+        }
+
+        if (remoteRoadmap.length) {
+          roadmapRows = remoteRoadmap;
+          renderRoadmapSection();
+        }
+
+        statusEl.textContent = "Google Sheet Status: Live Synced";
+      } catch (err) {
+        console.warn("Using default Sigma data:", err);
+        statusEl.textContent = "Google Sheet Status: Default Dataset Active";
       }
     }
 
-    function fallbackCopy(text, callback) {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      callback();
+    function copyTextValue(elementId, btnEl) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.textContent.trim();
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = btnEl.textContent;
+        btnEl.textContent = "✅ Copied";
+        setTimeout(() => { btnEl.textContent = prev; }, 1600);
+      }).catch(() => {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        document.body.removeChild(area);
+        const prev = btnEl.textContent;
+        btnEl.textContent = "✅ Copied";
+        setTimeout(() => { btnEl.textContent = prev; }, 1600);
+      });
     }
 
     renderPriceSection();
     renderRoadmapSection();
     loadFromGoogleSheet();
   </script>
-
 </body>
 </html>
