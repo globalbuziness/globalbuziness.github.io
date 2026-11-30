@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sigma Hub — Sigma Six (SIG6) Guide & dApp | Global Buziness</title>
+  <title>Sigma Hub — Price History, Roadmap &amp; dApp | Global Buziness</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       --bg-obsidian: #070b14;
@@ -93,6 +94,8 @@
       text-decoration: none;
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
       transition: transform 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-gold-glow:hover {
@@ -195,6 +198,186 @@
       color: var(--text-muted);
       font-size: 0.93rem;
       line-height: 1.6;
+    }
+
+    .analytics-panel {
+      background: linear-gradient(160deg, #0b1324 0%, #132240 100%);
+      color: #ffffff;
+      border: 1px solid rgba(245, 185, 33, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 26px 0;
+      box-shadow: 0 14px 32px rgba(7, 11, 20, 0.18);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+    }
+
+    .tf-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tf-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tf-btn.active {
+      background: linear-gradient(135deg, #ffd454, #f59e0b);
+      color: #070b14;
+      border-color: #ffd454;
+    }
+
+    .ohlc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ohlc-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .ohlc-card small {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ohlc-card strong {
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .ohlc-card.ath strong {
+      color: #4ade80;
+    }
+
+    .ohlc-card.atl strong {
+      color: #fbbf24;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+      width: 100%;
+      background: rgba(6, 10, 19, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+
+    .sheet-table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .price-table th,
+    .price-table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .price-table th {
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .sheet-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+    }
+
+    .sheet-form-grid input,
+    .sheet-form-grid select {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .sheet-form-grid input::placeholder {
+      color: #94a3b8;
+    }
+
+    .sync-status {
+      font-size: 0.82rem;
+      color: #86efac;
+      margin-top: 8px;
+    }
+
+    .roadmap-milestones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .rm-card {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .rm-card small {
+      display: block;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .rm-card strong {
+      display: block;
+      margin: 4px 0;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .rm-card span {
+      font-size: 0.84rem;
+      color: #cbd5e1;
     }
 
     .guide-grid {
@@ -439,173 +622,4 @@
         <img
           src="sigma-1.jpg"
           alt="Sigma Six - Next Gen Web3 Asset & dApp"
-          onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='sigma-1.png';}else{this.style.display='none';document.getElementById('sigma1Fallback').style.display='block';}"
-        >
-        <div id="sigma1Fallback" class="sigma-poster-fallback">
-          <strong>SIGMA SIX (SIG6)</strong>
-          <span>Web3 Asset &amp; dApp Ecosystem</span>
-        </div>
-        <div class="sigma-frame-caption">
-          <span>Sigma Six Ecosystem</span>
-          <strong style="color: var(--gold-bright);">sigma-1.jpg</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core 3 Questions: Kya Hai, Kyun Zaroori Hai, Portfolio Me Kyun Hona Chahiye -->
-    <section class="three-pillars">
-      <div class="pillar-box">
-        <h3>1. Sigma Kya Hai?</h3>
-        <p>
-          Sigma Six (SIG6) एक decentralized Web3 token और dApp ecosystem है, जो smart contract के माध्यम से wallet-based buy/sell, rewards, और on-chain tracking की सुविधा देता है।
-        </p>
-      </div>
-
-      <div class="pillar-box">
-        <h3>2. Sigma Kyun Zaroori Hai?</h3>
-        <p>
-          यह ecosystem users को self-custody wallet control, transparent smart contract interaction, और structured community participation का एक सीधा digital माध्यम प्रदान करता है।
-        </p>
-      </div>
-
-      <div class="pillar-box">
-        <h3>3. Portfolio Me Sigma Ka Hona Kyun Zaroori Hai?</h3>
-        <p>
-          अपने portfolio में Web3 digital asset रखने से आपको decentralized ecosystem से जुड़ने का अवसर मिलता है, और इसे आप <strong>80-Week Business Pool</strong> जैसे disciplined plans के साथ संतुलित रख सकते हैं।
-        </p>
-      </div>
-    </section>
-
-    <!-- Step-by-Step Buy & Sell Guide -->
-    <section class="guide-grid">
-      <div class="guide-card">
-        <h2>💳 ZebPay aur Onramp se USDT Kaise Khareedein</h2>
-        <p style="color: var(--text-muted); font-size: 0.93rem; line-height: 1.6;">
-          Sigma dApp par buy karne ke liye aapke Web3 wallet me <strong>USDT</strong> (aur network gas ke liye thoda <strong>POL</strong>) hona chahiye।
-        </p>
-        <ol class="step-list">
-          <li>
-            <strong>Onramp ke zariye:</strong> Apna Web3 wallet address paste karein, INR amount chunein, UPI/bank payment poora karein aur USDT seedha wallet me prapt karein।
-          </li>
-          <li>
-            <strong>ZebPay ke zariye:</strong> ZebPay account me INR deposit karke USDT khareedein। Withdraw karte samay <strong>Polygon Network</strong> chunein aur apna Web3 wallet address daal kar transfer karein।
-          </li>
-          <li>
-            <strong>Gas Fee ka Dhyaan:</strong> Polygon network par approval aur buy/sell transaction ke liye wallet me thoda <strong>POL</strong> balance rakhein।
-          </li>
-        </ol>
-      </div>
-
-      <div class="guide-card dark-card">
-        <h2>🦊 MetaMask / Web3 Wallet me Buy aur Sell Ka Tarika</h2>
-        <ol class="step-list">
-          <li>
-            <strong>Wallet Connect Karein:</strong> MetaMask, Trust Wallet, TokenPocket ya SafePal ke DApp browser me <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" style="color: var(--gold-bright);">Sigma Six dApp</a> kholein aur <strong>Connect Wallet</strong> dabayein।
-          </li>
-          <li>
-            <strong>Buy Karne Ka Tarika:</strong> <strong>BUY</strong> tab me <code>SIG6</code> ki matra daalein (ya <strong>MAX</strong> chunein), pehle <strong>Step 1: Approve USDT</strong> confirm karein aur phir <strong>Step 2: Buy SIGMA</strong> transaction approve karein।
-          </li>
-          <li>
-            <strong>Sell Karne Ka Tarika:</strong> <strong>SELL</strong> tab par jayein, sell karne wale <code>SIG6</code> tokens ki sankhya daalein, current sell rate dekhein aur transaction confirm karke <code>USDT</code> wallet me lein।
-          </li>
-          <li>
-            <strong>INR me Nikalna (Optional):</strong> Wallet me aaye <code>USDT</code> ko aap zaroorat anusaar ZebPay ya Onramp flow ke madhyam se INR me convert kar sakte hain।
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Smart Contract & dApp Address Boxes -->
-    <section class="contract-stack">
-      <div class="contract-bar">
-        <div>
-          <small>OFFICIAL SIGMA SIX CONTRACT ADDRESS</small>
-          <div class="contract-addr" id="sigmaContractAddr">0xaF215838d156F7d348A6d56cA962cbC680A2153F</div>
-        </div>
-        <div class="contract-actions">
-          <button type="button" class="copy-btn" onclick="copyTextValue('sigmaContractAddr', this)">📋 Copy Contract</button>
-        </div>
-      </div>
-
-      <div class="contract-bar">
-        <div>
-          <small>OFFICIAL SIGMA SIX DAPP ADDRESS</small>
-          <div class="contract-addr" id="sigmaDappAddr">https://sig-6.github.io/Sigma_Six/index.html</div>
-        </div>
-        <div class="contract-actions">
-          <button type="button" class="copy-btn" onclick="copyTextValue('sigmaDappAddr', this)">📋 Copy DApp</button>
-          <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="open-dapp-mini">🚀 Open</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="disclaimer-note">
-      <strong>सूचना:</strong> Digital assets, crypto/Web3 tokens aur community plans me market rate, network fees aur rule conditions samay ke saath badal sakti hain। Kisi bhi transaction ya allocation se pehle dApp par live rates, contract address aur apne risk level ki pushti avashya karein।
-    </div>
-
-    <!-- Closing CTA -->
-    <section class="sigma-closing">
-      <div>
-        <h3>Sigma dApp ya Business Pool ke baare me aage badhein</h3>
-        <p>Seedha dApp kholein, 80-week pool plan dekhein, ya kisi sawaal ke liye Contact page par sampark karein।</p>
-      </div>
-      <div class="sigma-closing-actions">
-        <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="btn-gold-glow">🚀 dApp Par Janein</a>
-        <a href="contact.html" class="btn-outline-glass">📝 Contact Page</a>
-        <a href="https://wa.me/919889883193?text=Namaste%2C%20mujhe%20Sigma%20Six%20ke%20baare%20me%20aur%20jankari%20chahiye." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Judein</a>
-      </div>
-    </section>
-
-  </div>
-
-  <footer>
-    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="business.html">Business Pool</a>
-      <a href="income.html">Income</a>
-      <a href="wealth.html">Wealth</a>
-      <a href="retirement.html">Retirement</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact Page</a>
-    </div>
-    <div class="social-links">
-      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
-      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
-      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
-      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
-    </div>
-  </footer>
-
-  <script>
-    function copyTextValue(elementId, btn) {
-      const text = document.getElementById(elementId).textContent.trim();
-      const originalLabel = btn.textContent;
-
-      function showCopied() {
-        btn.textContent = "✅ Copied!";
-        setTimeout(() => { btn.textContent = originalLabel; }, 2000);
-      }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(showCopied).catch(() => {
-          fallbackCopy(text, showCopied);
-        });
-      } else {
-        fallbackCopy(text, showCopied);
-      }
-    }
-
-    function fallbackCopy(text, callback) {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      callback();
-    }
-  </script>
-
-</body>
-</html>
+          onerror="if(!this.dataset.tried){this.dataset
