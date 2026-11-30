@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Wishes & Claim Sigma - Global Buziness</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Hero Banner */
+    .bday-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #5b21b6 100%);
+      color: #ffffff;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 30px rgba(49, 46, 129, 0.22);
+    }
+    .bday-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+    .bday-hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      color: #ffffff;
+    }
+    .bday-hero p {
+      margin: 0;
+      color: #e9d5ff;
+      max-width: 840px;
+      font-size: 0.98rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: #0f172a;
+    }
+    .gold-pill {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Today's Birthday Cards */
+    .bday-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .bday-member-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #fbbf24;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .bday-member-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+    .bday-meta {
+      font-size: 0.86rem;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    /* Generator + Message Preview */
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .card-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .card-box h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      color: #0f172a;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #1e293b;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      background: #f8fafc;
+    }
+    .wish-preview-box {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: 1.5px solid #fbbf24;
+      border-radius: 12px;
+      padding: 18px;
+      white-space: pre-line;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-wa {
+      background: #16a34a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+    .btn-claim {
+      background: #fbbf24;
+      color: #0f172a;
+      padding: 11px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.88rem;
+      border-top: 2px solid #2563eb;
+    }
+    footer .social-links a {
+      color: #fbbf24;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">Global<span>Buziness</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="income.html">Income</a>
+        <a href="wealth.html">Wealth</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="education.html">Education</a>
+        <a href="retirement.html">Retirement</a>
+        <a href="birthday.html" class="active">Birthday</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section class="bday-hero">
+      <span class="bday-badge">🎂 BIRTHDAY CELEBRATION &amp; CLAIM YOUR SIGMA</span>
+      <h1>Janamdin Ki Hardik Shubhkamnayein + Claim Sigma Gift!</h1>
+      <p>
+        Global Business aur Sigma Business Community ki taraf se hamare har member ke birthday par unhe dil se shubhkamnayein aur unka vishesh <strong>Claim Your Sigma</strong> message bheja jaata hai.
+      </p>
+    </section>
+
+    <div class="section-head">
+      <h2>🎈 Aaj Ke Birthdays (Today's Birthday List)</h2>
+      <span class="gold-pill" id="today-date-label">Loading Date...</span>
+    </div>
+
+    <div class="bday-list-grid" id="today-birthdays-container">
+      <div class="bday-member-card">
+        <h3>Checking Today's Birthdays...</h3>
+        <p class="bday-meta">Google Sheet se aaj ke birthdays check kiye ja rahe hain.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>💌 Instant Birthday Wish &amp; Claim Sigma Message</h2>
+      <span class="gold-pill">1-Click WhatsApp Send</span>
+    </div>
+
+    <div class="wish-grid">
+      <div class="card-box">
+        <h3>Member Details Daalein</h3>
+        <div class="form-group">
+          <label for="wish-name">Member Ka Naam</label>
+          <input type="text" id="wish-name" placeholder="Jaise: Rajesh Ji" value="Member">
+        </div>
+        <div class="form-group">
+          <label for="wish-mobile">Member Ka WhatsApp Number (91 ke saath ya 10 digit)</label>
+          <input type="tel" id="wish-mobile" placeholder="Jaise: 9889883193">
+        </div>
+        <p style="font-size: 0.85rem; color: #475569; margin: 0;">
+          Naam aur number likhte hi right side mein Birthday Wish aur <strong>Claim Your Sigma</strong> message auto-ready ho jayega.
+        </p>
+      </div>
+
+      <div class="card-box">
+        <h3>Ready Wish + Claim Sigma Message</h3>
+        <div class="wish-preview-box" id="wish-preview"></div>
+        <div class="btn-row">
+          <a id="send-wa-btn" href="#" target="_blank" class="btn-wa">📲 Send Wish + Claim Sigma on WhatsApp</a>
+          <button type="button" id="copy-wish-btn" class="btn-claim">📋 Copy Message</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer (Same as index.html) -->
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div class="social-links">
+      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
+      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
+      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz_S07zF1Eozx-6ubUdn9fFDEjvo_9eB7zGwaci4dG2uCN6t7m-jLozYv22-tlpDE2S3w/exec";
+      const ADMIN_WA = "919889883193";
+
+      const todayLabel = document.getElementById("today-date-label");
+      const container = document.getElementById("today-birthdays-container");
+      const nameInput = document.getElementById("wish-name");
+      const mobileInput = document.getElementById("wish-mobile");
+      const previewBox = document.getElementById("wish-preview");
+      const sendWaBtn = document.getElementById("send-wa-btn");
+      const copyBtn = document.getElementById("copy-wish-btn");
+
+      const now = new Date();
+      if (todayLabel) {
+        todayLabel.textContent = now.toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function buildWishMessage(memberName) {
+        const cleanName = (memberName || "Member").trim();
+        return (
+          `🎂🎉 *Happy Birthday, ${cleanName} Ji!* 🎉🎂\n\n` +
+          `*Global Business* aur *Sigma Business Community* ki poori team ki taraf se aapko janamdin ki dher saari badhai aur uttam swasthya, khushiyon aur safalta ki shubhkamnayein!\n\n` +
+          `🎁 *CLAIM YOUR SIGMA BIRTHDAY GIFT:*\n` +
+          `Aapke is khaas din par aapke liye *Sigma Community Birthday Reward* taiyar hai. Apna Sigma gift claim karne ke liye abhi reply karein ya is link par click karein:\n` +
+          `👉 https://wa.me/${ADMIN_WA}?text=${encodeURIComponent("Namaste! Mera aaj Birthday hai (" + cleanName + "). Mujhe apna Sigma Birthday Gift claim karna hai.")}\n\n` +
+          `— *Global Business & Sigma Business Community (Mumbai)*`
+        );
+      }
+
+      function formatPhoneForWa(raw) {
+        const digits = String(raw || "").replace(/\D/g, "");
+        if (!digits) return "";
+        if (digits.length === 10) return "91" + digits;
+        return digits;
+      }
+
+      function updateGenerator() {
+        const msg = buildWishMessage(nameInput.value);
+        previewBox.textContent = msg;
+        const phone = formatPhoneForWa(mobileInput.value);
+        const encoded = encodeURIComponent(msg);
+        sendWaBtn.href = phone
+          ? `https://wa.me/${phone}?text=${encoded}`
+          : `https://wa.me/?text=${encoded}`;
+      }
+
+      nameInput.addEventListener("input", updateGenerator);
+      mobileInput.addEventListener("input", updateGenerator);
+      updateGenerator();
+
+      copyBtn.addEventListener("click", function () {
+        navigator.clipboard.writeText(previewBox.textContent).then(() => {
+          copyBtn.textContent = "✅ Copied!";
+          setTimeout(() => { copyBtn.textContent = "📋 Copy Message"; }, 2000);
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function loadTodayBirthdays() {
+        try {
+          const res = await fetch(SHEET_API_URL + "?t=" + Date.now(), { cache: "no-store" });
+          const payload = await res.json();
+          const bdays = Array.isArray(payload.birthdays) ? payload.birthdays : [];
+
+          if (bdays.length === 0) {
+            container.innerHTML = `
+              <div class="bday-member-card">
+                <h3>Aaj Koi Registered Birthday Nahi Hai</h3>
+                <p class="bday-meta">Jab kisi member ka birthday hoga, unka naam aur 1-click Wish + Claim Sigma button yahan automatic dikhega.</p>
+                <a href="contact.html" class="btn-claim">Register DOB on Contact Page →</a>
+              </div>
+            `;
+            return;
+          }
+
+          container.innerHTML = bdays.map(m => {
+            const mName = String(m.name || "Member").trim();
+            const mMobile = formatPhoneForWa(m.mobile);
+            const msg = encodeURIComponent(buildWishMessage(mName));
+            const waUrl = mMobile ? `https://wa.me/${mMobile}?text=${msg}` : `https://wa.me/?text=${msg}`;
+            return `
+              <div class="bday-member-card">
+                <h3>🎂 ${escapeHtml(mName)}</h3>
+                <p class="bday-meta">Plan: <strong>${escapeHtml(m.plan || "Community Member")}</strong> • DOB: ${escapeHtml(m.dob || "Today")}</p>
+                <a href="${waUrl}" target="_blank" class="btn-wa">📲 Send Birthday Wish + Claim Sigma →</a>
+              </div>
+            `;
+          }).join("");
+        } catch (err) {
+          container.innerHTML = `
+            <div class="bday-member-card">
+              <h3>Birthday List Ready</h3>
+              <p class="bday-meta">Neeche diye gaye generator se kisi bhi member ko turant Birthday Wish + Claim Sigma message bhejein.</p>
+            </div>
+          `;
+        }
+      }
+
+      loadTodayBirthdays();
+    })();
+  </script>
+
+</body>
+</html>
