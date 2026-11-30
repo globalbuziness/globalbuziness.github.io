@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sigma Hub — Price History, Roadmap &amp; dApp | Global Buziness</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
       --bg-obsidian: #070b14;
@@ -225,29 +224,6 @@
       color: var(--gold-bright);
     }
 
-    .tf-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tf-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .tf-btn.active {
-      background: linear-gradient(135deg, #ffd454, #f59e0b);
-      color: #070b14;
-      border-color: #ffd454;
-    }
-
     .ohlc-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
@@ -283,20 +259,9 @@
       color: #fbbf24;
     }
 
-    .chart-wrap {
-      position: relative;
-      height: 310px;
-      width: 100%;
-      background: rgba(6, 10, 19, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 12px;
-      box-sizing: border-box;
-    }
-
     .sheet-table-wrap {
       overflow-x: auto;
-      margin-top: 16px;
+      margin-top: 8px;
     }
 
     .price-table {
@@ -311,11 +276,22 @@
       padding: 10px 8px;
       text-align: left;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
     }
 
     .price-table th {
       color: var(--gold-bright);
       font-weight: 800;
+    }
+
+    .pos-val {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .neg-val {
+      color: #f87171;
+      font-weight: 700;
     }
 
     .sheet-form-grid {
@@ -356,7 +332,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-top: 16px;
+      margin-top: 8px;
     }
 
     .rm-card {
@@ -668,51 +644,43 @@
       </div>
     </section>
 
-    <!-- Price History Graph -->
+    <!-- Price History Table & Sheet Sync -->
     <section class="analytics-panel">
       <div class="panel-head">
-        <h2>📈 SIG6 Price History &amp; ATH / ATL Tracker (Google Sheet Sync)</h2>
-        <div class="tf-tabs">
-          <button type="button" class="tf-btn active" onclick="setPriceTimeframe('Daily', this)">Daily</button>
-          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Monthly', this)">Monthly</button>
-          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Quarterly', this)">Quarterly</button>
-          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Yearly', this)">Yearly</button>
-        </div>
+        <h2>📈 SIG6 Price History &amp; ATH / ATL Tracker</h2>
+        <span style="color: #94a3b8; font-size: 0.86rem;">January – November Price History</span>
       </div>
 
       <div class="ohlc-strip">
         <div class="ohlc-card">
-          <small>OPEN PRICE (<span id="tfMetricLabel">Daily</span>)</small>
-          <strong id="kpiOpen">$0.1000</strong>
+          <small>OPEN PRICE (JANUARY)</small>
+          <strong id="kpiOpen">₹2.9000</strong>
         </div>
         <div class="ohlc-card">
-          <small>CLOSE PRICE (<span id="tfMetricCloseLabel">Daily</span>)</small>
-          <strong id="kpiClose">$0.1180</strong>
+          <small>CLOSE PRICE (NOVEMBER)</small>
+          <strong id="kpiClose">₹86.6875</strong>
         </div>
         <div class="ohlc-card ath">
           <small>ALL-TIME HIGH (ATH)</small>
-          <strong id="kpiAth">$0.1250</strong>
+          <strong id="kpiAth">₹86.9915</strong>
         </div>
         <div class="ohlc-card atl">
           <small>ALL-TIME LOW (ATL)</small>
-          <strong id="kpiAtl">$0.1000</strong>
+          <strong id="kpiAtl">₹2.9000</strong>
         </div>
-      </div>
-
-      <div class="chart-wrap">
-        <canvas id="priceHistoryChart"></canvas>
       </div>
 
       <div class="sheet-table-wrap">
         <table class="price-table">
           <thead>
             <tr>
-              <th>Date / Period</th>
-              <th>Timeframe</th>
-              <th>Open Price</th>
-              <th>Close Price</th>
-              <th>ATH</th>
-              <th>ATL</th>
+              <th>Month</th>
+              <th>Original USD Price (Open)</th>
+              <th>Original USD Price (Close)</th>
+              <th>Opening Price (INR)</th>
+              <th>Closing Price (INR)</th>
+              <th>Change Price (INR)</th>
+              <th>Change %</th>
             </tr>
           </thead>
           <tbody id="priceHistoryTbody"></tbody>
@@ -720,31 +688,22 @@
       </div>
 
       <div class="sheet-form-grid">
-        <input type="text" id="inDate" placeholder="Date (e.g. 2026-11-30)">
-        <select id="inTimeframe">
-          <option value="Daily">Daily</option>
-          <option value="Monthly">Monthly</option>
-          <option value="Quarterly">Quarterly</option>
-          <option value="Yearly">Yearly</option>
-        </select>
-        <input type="number" step="0.0001" id="inOpen" placeholder="Open Price">
-        <input type="number" step="0.0001" id="inClose" placeholder="Close Price">
-        <input type="number" step="0.0001" id="inAth" placeholder="ATH">
-        <input type="number" step="0.0001" id="inAtl" placeholder="ATL">
-        <button type="button" class="btn-gold-glow" style="padding: 9px 14px;" onclick="savePriceToSheet()">💾 Save to Sheet</button>
+        <input type="text" id="inMonth" placeholder="Month (e.g. December)">
+        <input type="number" step="0.0001" id="inUsdOpen" placeholder="Original USD (Open)">
+        <input type="number" step="0.0001" id="inUsdClose" placeholder="Original USD (Close)">
+        <input type="number" step="0.0001" id="inOpen" placeholder="Opening Price (INR)">
+        <input type="number" step="0.0001" id="inClose" placeholder="Closing Price (INR)">
+        <input type="text" id="inChangePct" placeholder="Change % (e.g. 5.00% Increase)">
+        <button type="button" class="btn-gold-glow" style="padding: 9px 14px;" onclick="savePriceToSheet()">💾 Add / Save Row</button>
       </div>
-      <div class="sync-status" id="sheetSyncStatus">Google Sheet Status: Ready</div>
+      <div class="sync-status" id="sheetSyncStatus">Price Table Status: Ready</div>
     </section>
 
-    <!-- Future Roadmap Graph -->
+    <!-- Future Roadmap Milestones -->
     <section class="analytics-panel">
       <div class="panel-head">
-        <h2>🚀 Sigma Six Future Roadmap &amp; Yearly Vision Graph</h2>
+        <h2>🚀 Sigma Six Future Roadmap &amp; Yearly Vision</h2>
         <span style="color: #94a3b8; font-size: 0.86rem;">Sheet Tab: <strong>Roadmap</strong></span>
-      </div>
-
-      <div class="chart-wrap">
-        <canvas id="roadmapChart"></canvas>
       </div>
 
       <div class="roadmap-milestones" id="roadmapCards"></div>
@@ -855,23 +814,16 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjaUm2l55ToJNZoe9q_nxSdXQm5oeQiU5xPyByGO9tyPiceacQc9izD0dpZ9Nsrmhi/exec";
 
     let priceRows = [
-      { Date: "Day 1", Timeframe: "Daily", Open: 0.1000, Close: 0.1040, ATH: 0.1050, ATL: 0.1000 },
-      { Date: "Day 2", Timeframe: "Daily", Open: 0.1040, Close: 0.1095, ATH: 0.1110, ATL: 0.1035 },
-      { Date: "Day 3", Timeframe: "Daily", Open: 0.1095, Close: 0.1140, ATH: 0.1160, ATL: 0.1090 },
-      { Date: "Day 4", Timeframe: "Daily", Open: 0.1140, Close: 0.1180, ATH: 0.1250, ATL: 0.1130 },
-
-      { Date: "Month 1", Timeframe: "Monthly", Open: 0.1000, Close: 0.1180, ATH: 0.1250, ATL: 0.1000 },
-      { Date: "Month 2", Timeframe: "Monthly", Open: 0.1180, Close: 0.1420, ATH: 0.1480, ATL: 0.1170 },
-      { Date: "Month 3", Timeframe: "Monthly", Open: 0.1420, Close: 0.1690, ATH: 0.1750, ATL: 0.1400 },
-
-      { Date: "Q1", Timeframe: "Quarterly", Open: 0.1000, Close: 0.1690, ATH: 0.1750, ATL: 0.1000 },
-      { Date: "Q2", Timeframe: "Quarterly", Open: 0.1690, Close: 0.2350, ATH: 0.2450, ATL: 0.1680 },
-      { Date: "Q3", Timeframe: "Quarterly", Open: 0.2350, Close: 0.3100, ATH: 0.3200, ATL: 0.2300 },
-      { Date: "Q4", Timeframe: "Quarterly", Open: 0.3100, Close: 0.4000, ATH: 0.4150, ATL: 0.3050 },
-
-      { Date: "2026", Timeframe: "Yearly", Open: 0.1000, Close: 0.4000, ATH: 0.4150, ATL: 0.1000 },
-      { Date: "2027 (Est)", Timeframe: "Yearly", Open: 0.4000, Close: 0.8500, ATH: 0.9000, ATL: 0.3900 },
-      { Date: "2028 (Est)", Timeframe: "Yearly", Open: 0.8500, Close: 1.5000, ATH: 1.6000, ATL: 0.8200 }
+      { Month: "January", usdOpen: null, usdClose: null, openINR: 2.9, closeINR: 9, changeINR: 6.1, changePct: "210.34% Increase" },
+      { Month: "February", usdOpen: null, usdClose: null, openINR: 9, closeINR: 11, changeINR: 2, changePct: "22.22% Increase" },
+      { Month: "March", usdOpen: null, usdClose: null, openINR: 11, closeINR: 41, changeINR: 30, changePct: "272.73% Increase" },
+      { Month: "April", usdOpen: null, usdClose: null, openINR: 41, closeINR: 64, changeINR: 23, changePct: "56.10% Increase" },
+      { Month: "May", usdOpen: null, usdClose: null, openINR: 64, closeINR: 77, changeINR: 13, changePct: "20.31% Increase" },
+      { Month: "June", usdOpen: null, usdClose: null, openINR: 77, closeINR: 81, changeINR: 4, changePct: "5.25% Increase" },
+      { Month: "July", usdOpen: null, usdClose: null, openINR: 81, closeINR: 86, changeINR: 5, changePct: "6.17% Increase" },
+      { Month: "August", usdOpen: null, usdClose: null, openINR: 85.8325, closeINR: 86.0035, changeINR: 0.171, changePct: "0.20% Increase" },
+      { Month: "October", usdOpen: null, usdClose: null, openINR: 86.1365, closeINR: 85.9085, changeINR: -0.228, changePct: "0.26% Decrease" },
+      { Month: "November", usdOpen: null, usdClose: null, openINR: 86.9915, closeINR: 86.6875, changeINR: -0.304, changePct: "0.35% Decrease" }
     ];
 
     let roadmapRows = [
@@ -881,192 +833,113 @@
       { Phase: "Phase 4", Timeline: "2028", TargetPrice: 1.50, Milestone: "Global Liquidity & Automated Treasury Scaling", ProgressPct: 15 }
     ];
 
-    let currentTimeframe = "Daily";
-    let priceChartInstance = null;
-    let roadmapChartInstance = null;
-
-    function fmtPrice(val) {
+    function fmtINR(val) {
       const n = Number(val);
-      return "$" + (Number.isFinite(n) ? n : 0).toFixed(4);
+      if (!Number.isFinite(n)) return "—";
+      return "₹" + n.toFixed(4).replace(/\.?0+$/, (match) => {
+        if (Math.abs(n) < 1 && Math.abs(n) > 0) return n.toFixed(4);
+        return match;
+      });
     }
 
-    function setPriceTimeframe(tf, btnEl) {
-      currentTimeframe = tf;
-      document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderPriceSection();
+    function fmtExactINR(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return "—";
+      return String(n);
+    }
+
+    function fmtUsd(val) {
+      if (val === null || val === undefined || val === "" || !Number.isFinite(Number(val))) {
+        return "";
+      }
+      return "$" + Number(val);
     }
 
     function renderPriceSection() {
-      try {
-        const filtered = priceRows.filter(
-          r => String(r.Timeframe || "").trim().toLowerCase() === currentTimeframe.toLowerCase()
-        );
-        const rows = filtered.length ? filtered : priceRows;
+      const firstRow = priceRows[0] || { openINR: 0 };
+      const lastRow = priceRows[priceRows.length - 1] || { closeINR: 0 };
 
-        const firstRow = rows[0] || { Open: 0 };
-        const lastRow = rows[rows.length - 1] || { Close: 0 };
-        const maxAth = Math.max(...rows.map(r => Number(r.ATH || r.Close || 0)));
-        const minAtl = Math.min(...rows.map(r => Number(r.ATL || r.Open || 0)));
+      let maxAth = -Infinity;
+      let minAtl = Infinity;
+      priceRows.forEach(r => {
+        const o = Number(r.openINR);
+        const c = Number(r.closeINR);
+        if (Number.isFinite(o)) {
+          if (o > maxAth) maxAth = o;
+          if (o < minAtl) minAtl = o;
+        }
+        if (Number.isFinite(c)) {
+          if (c > maxAth) maxAth = c;
+          if (c < minAtl) minAtl = c;
+        }
+      });
 
-        document.getElementById("tfMetricLabel").textContent = currentTimeframe;
-        document.getElementById("tfMetricCloseLabel").textContent = currentTimeframe;
-        document.getElementById("kpiOpen").textContent = fmtPrice(firstRow.Open);
-        document.getElementById("kpiClose").textContent = fmtPrice(lastRow.Close);
-        document.getElementById("kpiAth").textContent = fmtPrice(maxAth);
-        document.getElementById("kpiAtl").textContent = fmtPrice(minAtl);
+      document.getElementById("kpiOpen").textContent = "₹" + Number(firstRow.openINR || 0).toFixed(4);
+      document.getElementById("kpiClose").textContent = "₹" + Number(lastRow.closeINR || 0).toFixed(4);
+      document.getElementById("kpiAth").textContent = Number.isFinite(maxAth) ? "₹" + maxAth.toFixed(4) : "—";
+      document.getElementById("kpiAtl").textContent = Number.isFinite(minAtl) ? "₹" + minAtl.toFixed(4) : "—";
 
-        const tbody = document.getElementById("priceHistoryTbody");
-        tbody.innerHTML = rows.map(r => `
+      const tbody = document.getElementById("priceHistoryTbody");
+      tbody.innerHTML = priceRows.map(r => {
+        const chg = Number(r.changeINR);
+        const cls = chg >= 0 ? "pos-val" : "neg-val";
+        return `
           <tr>
-            <td>${r.Date || ""}</td>
-            <td>${r.Timeframe || ""}</td>
-            <td>${fmtPrice(r.Open)}</td>
-            <td><strong>${fmtPrice(r.Close)}</strong></td>
-            <td style="color:#4ade80;">${fmtPrice(r.ATH)}</td>
-            <td style="color:#fbbf24;">${fmtPrice(r.ATL)}</td>
+            <td><strong>${r.Month || ""}</strong></td>
+            <td>${fmtUsd(r.usdOpen)}</td>
+            <td>${fmtUsd(r.usdClose)}</td>
+            <td>${fmtExactINR(r.openINR)}</td>
+            <td><strong>${fmtExactINR(r.closeINR)}</strong></td>
+            <td class="${cls}">${fmtExactINR(r.changeINR)}</td>
+            <td class="${cls}">${r.changePct || ""}</td>
           </tr>
-        `).join("");
-
-        if (typeof Chart === "undefined") return;
-        const canvasEl = document.getElementById("priceHistoryChart");
-        if (!canvasEl) return;
-
-        const ctx = canvasEl.getContext("2d");
-        if (priceChartInstance) priceChartInstance.destroy();
-
-        priceChartInstance = new Chart(ctx, {
-          type: "line",
-          data: {
-            labels: rows.map(r => r.Date),
-            datasets: [
-              {
-                label: "Close Price ($)",
-                data: rows.map(r => Number(r.Close || 0)),
-                borderColor: "#ffd454",
-                backgroundColor: "rgba(255, 212, 84, 0.16)",
-                fill: true,
-                tension: 0.35,
-                borderWidth: 3
-              },
-              {
-                label: "Open Price ($)",
-                data: rows.map(r => Number(r.Open || 0)),
-                borderColor: "#38bdf8",
-                borderDash: [5, 5],
-                tension: 0.3,
-                borderWidth: 2
-              },
-              {
-                label: "ATH ($)",
-                data: rows.map(r => Number(r.ATH || 0)),
-                borderColor: "#4ade80",
-                tension: 0.25,
-                borderWidth: 2
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { labels: { color: "#e2e8f0" } }
-            },
-            scales: {
-              x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } },
-              y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.08)" } }
-            }
-          }
-        });
-      } catch (err) {
-        console.error("Price render error:", err);
-      }
+        `;
+      }).join("");
     }
 
     function renderRoadmapSection() {
-      try {
-        const cardsWrap = document.getElementById("roadmapCards");
-        cardsWrap.innerHTML = roadmapRows.map(r => `
-          <div class="rm-card">
-            <small>${r.Phase || ""} • ${r.Timeline || ""} (${Number(r.ProgressPct || 0)}%)</small>
-            <strong>Target: $${Number(r.TargetPrice || 0).toFixed(2)}</strong>
-            <span>${r.Milestone || ""}</span>
-          </div>
-        `).join("");
-
-        if (typeof Chart === "undefined") return;
-        const canvasEl = document.getElementById("roadmapChart");
-        if (!canvasEl) return;
-
-        const ctx = canvasEl.getContext("2d");
-        if (roadmapChartInstance) roadmapChartInstance.destroy();
-
-        roadmapChartInstance = new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels: roadmapRows.map(r => `${r.Phase || ""} (${r.Timeline || ""})`),
-            datasets: [
-              {
-                label: "Roadmap Target Price ($)",
-                data: roadmapRows.map(r => Number(r.TargetPrice || 0)),
-                backgroundColor: "rgba(245, 185, 33, 0.82)",
-                borderColor: "#ffd454",
-                borderWidth: 1.5,
-                borderRadius: 8
-              },
-              {
-                label: "Completion (%)",
-                data: roadmapRows.map(r => Number(r.ProgressPct || 0)),
-                backgroundColor: "rgba(16, 185, 129, 0.55)",
-                borderColor: "#34d399",
-                borderWidth: 1.5,
-                borderRadius: 8
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { labels: { color: "#e2e8f0" } }
-            },
-            scales: {
-              x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } },
-              y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.08)" } }
-            }
-          }
-        });
-      } catch (err) {
-        console.error("Roadmap render error:", err);
-      }
+      const cardsWrap = document.getElementById("roadmapCards");
+      cardsWrap.innerHTML = roadmapRows.map(r => `
+        <div class="rm-card">
+          <small>${r.Phase || ""} • ${r.Timeline || ""} (${Number(r.ProgressPct || 0)}%)</small>
+          <strong>Target: $${Number(r.TargetPrice || 0).toFixed(2)}</strong>
+          <span>${r.Milestone || ""}</span>
+        </div>
+      `).join("");
     }
 
     async function savePriceToSheet() {
       const statusEl = document.getElementById("sheetSyncStatus");
-      const dateVal = document.getElementById("inDate").value.trim();
-      const tfVal = document.getElementById("inTimeframe").value;
+      const monthVal = document.getElementById("inMonth").value.trim();
+      const usdOpenRaw = document.getElementById("inUsdOpen").value.trim();
+      const usdCloseRaw = document.getElementById("inUsdClose").value.trim();
       const openVal = parseFloat(document.getElementById("inOpen").value);
       const closeVal = parseFloat(document.getElementById("inClose").value);
-      const athVal = parseFloat(document.getElementById("inAth").value);
-      const atlVal = parseFloat(document.getElementById("inAtl").value);
+      const pctInput = document.getElementById("inChangePct").value.trim();
 
-      if (!dateVal || !Number.isFinite(openVal) || !Number.isFinite(closeVal)) {
-        statusEl.textContent = "Google Sheet Status: Kripya Date, Open aur Close price bharein.";
+      if (!monthVal || !Number.isFinite(openVal) || !Number.isFinite(closeVal)) {
+        statusEl.textContent = "Price Table Status: Kripya Month, Opening Price (INR) aur Closing Price (INR) bharein.";
         return;
       }
 
+      const changeINR = +(closeVal - openVal).toFixed(4);
+      const calcPctNum = openVal > 0 ? ((Math.abs(changeINR) / openVal) * 100).toFixed(2) : "0.00";
+      const dirLabel = changeINR >= 0 ? "Increase" : "Decrease";
+      const finalPct = pctInput || `${calcPctNum}% ${dirLabel}`;
+
       const newEntry = {
-        Date: dateVal,
-        Timeframe: tfVal,
-        Open: openVal,
-        Close: closeVal,
-        ATH: Number.isFinite(athVal) ? athVal : Math.max(openVal, closeVal),
-        ATL: Number.isFinite(atlVal) ? atlVal : Math.min(openVal, closeVal)
+        Month: monthVal,
+        usdOpen: usdOpenRaw !== "" && Number.isFinite(parseFloat(usdOpenRaw)) ? parseFloat(usdOpenRaw) : null,
+        usdClose: usdCloseRaw !== "" && Number.isFinite(parseFloat(usdCloseRaw)) ? parseFloat(usdCloseRaw) : null,
+        openINR: openVal,
+        closeINR: closeVal,
+        changeINR: changeINR,
+        changePct: finalPct
       };
 
       priceRows.push(newEntry);
-      setPriceTimeframe(tfVal, Array.from(document.querySelectorAll(".tf-btn")).find(b => b.textContent.trim() === tfVal));
-      statusEl.textContent = "Google Sheet Status: Saving row...";
+      renderPriceSection();
+      statusEl.textContent = `Price Table Status: Added ${monthVal} • Syncing to Sheet...`;
 
       try {
         await fetch(SCRIPT_URL, {
@@ -1075,15 +948,16 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ action: "addPrice", ...newEntry })
         });
-        statusEl.textContent = `Google Sheet Status: Saved (${dateVal} • ${tfVal})`;
-        document.getElementById("inDate").value = "";
+        statusEl.textContent = `Price Table Status: Saved (${monthVal})`;
+        document.getElementById("inMonth").value = "";
+        document.getElementById("inUsdOpen").value = "";
+        document.getElementById("inUsdClose").value = "";
         document.getElementById("inOpen").value = "";
         document.getElementById("inClose").value = "";
-        document.getElementById("inAth").value = "";
-        document.getElementById("inAtl").value = "";
+        document.getElementById("inChangePct").value = "";
       } catch (err) {
         console.error("Sheet save error:", err);
-        statusEl.textContent = "Google Sheet Status: Local updated (Script sync failed)";
+        statusEl.textContent = "Price Table Status: Local updated (Script sync failed)";
       }
     }
 
@@ -1094,47 +968,15 @@
         if (!res.ok) throw new Error("Network response not ok");
         const json = await res.json();
 
-        const remotePrices = Array.isArray(json.priceHistory)
-          ? json.priceHistory
-          : (Array.isArray(json.data) ? json.data : []);
         const remoteRoadmap = Array.isArray(json.roadmap) ? json.roadmap : [];
-
-        if (remotePrices.length) {
-          const mapped = remotePrices.map(item => ({
-            Date: item.Date || item.date || item.Month || item.month || "",
-            Timeframe: item.Timeframe || item.timeframe || "Monthly",
-            Open: Number(item.Open ?? item["Opening Price"] ?? item["Opening Price (USDT)"] ?? 0),
-            Close: Number(item.Close ?? item["Closing Price"] ?? item["Closing Price (USDT)"] ?? 0),
-            ATH: Number(item.ATH ?? item.Close ?? item["Closing Price"] ?? 0),
-            ATL: Number(item.ATL ?? item.Open ?? item["Opening Price"] ?? 0)
-          })).filter(r => r.Date && Number.isFinite(r.Open) && Number.isFinite(r.Close));
-
-          if (mapped.length) {
-            priceRows = mapped;
-            const hasCurrentTf = priceRows.some(
-              r => String(r.Timeframe).toLowerCase() === currentTimeframe.toLowerCase()
-            );
-            if (!hasCurrentTf) {
-              const firstTf = priceRows[0].Timeframe || "Monthly";
-              const matchingBtn = Array.from(document.querySelectorAll(".tf-btn")).find(
-                b => b.textContent.trim().toLowerCase() === firstTf.toLowerCase()
-              );
-              setPriceTimeframe(firstTf, matchingBtn);
-            } else {
-              renderPriceSection();
-            }
-          }
-        }
-
         if (remoteRoadmap.length) {
           roadmapRows = remoteRoadmap;
           renderRoadmapSection();
         }
-
-        statusEl.textContent = "Google Sheet Status: Live Synced";
+        statusEl.textContent = "Price Table Status: Ready (Jan–Nov Loaded)";
       } catch (err) {
         console.warn("Using default Sigma data:", err);
-        statusEl.textContent = "Google Sheet Status: Default Dataset Active";
+        statusEl.textContent = "Price Table Status: Ready (Jan–Nov Loaded)";
       }
     }
 
