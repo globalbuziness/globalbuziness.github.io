@@ -861,14 +861,23 @@
         NASDAQ: { label: "NASDAQ", meta: "US Tech • Live Sheet Rate", link: "education.html", prefix: "" }
       };
 
-      function formatNumber(val) {
-        const num = Number(val);
-        if (Number.isNaN(num)) return String(val ?? "");
-        return num.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+      function parseNum(val) {
+        if (typeof val === "number") return val;
+        const cleaned = String(val ?? "").replace(/,/g, "").replace(/%/g, "").trim();
+        const num = Number(cleaned);
+        return Number.isNaN(num) ? NaN : num;
       }
 
-      function formatPercent(val) {
-        const num = Number(val);
+      function formatPrice(val, prefix) {
+        const num = parseNum(val);
+        const formatted = Number.isNaN(num)
+          ? String(val ?? "")
+          : num.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+        return (prefix || "") + formatted;
+      }
+
+      function formatPct(val) {
+        const num = parseNum(val);
         if (Number.isNaN(num)) return String(val ?? "0.00%");
         const sign = num > 0 ? "+" : "";
         return sign + num.toFixed(2) + "%";
@@ -884,76 +893,100 @@
 
       async function syncFromSheet() {
         try {
-          const res = await fetch(SHEET_API_URL + "?t=" + Date.now());
+          const res = await fetch(SHEET_API_URL + "?t=" + Date.now(), { cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
+          const payload = await res.json();
 
-          // 1. Ticker & Market Cards Update
-          const tickerRows = data.ticker || data.Ticker || data.market || (Array.isArray(data) ? data : []);
-          if (Array.isArray(tickerRows) && tickerRows.length > 0) {
-            const validRows = tickerRows.filter(r => (r.Asset || r.asset));
-            if (validRows.length > 0) {
-              if (tickerTrackEl) {
-                tickerTrackEl.innerHTML = validRows.map(row => {
-                  const rawAsset = String(row.Asset || row.asset || "").trim().toUpperCase();
-                  const info = assetMetaMap[rawAsset] || { label: rawAsset, meta: "Live Sheet Rate", link: "portfolio.html", prefix: "" };
-                  const priceText = info.prefix + formatNumber(row.Price ?? row.price);
-                  const pctRaw = row["%"] ?? row.percent ?? row.pct ?? 0;
-                  const pctNum = Number(pctRaw);
-                  const trend = String(row.value || row.status || "").toUpperCase();
-                  const cls = (trend === "DOWN" || pctNum < 0) ? "down" : "up";
-                  return `<span class="ticker-item"><strong>${escapeHtml(info.label)}</strong> ${escapeHtml(priceText)} <span class="${cls}">${escapeHtml(formatPercent(pctRaw))}</span></span>`;
-                }).join("");
-              }
+          if (payload && payload.status === "error") {
+            throw new Error(payload.message || "Apps Script returned error.");
+          }
 
-              if (marketCardsEl) {
-                marketCardsEl.innerHTML = validRows.map(row => {
-                  const rawAsset = String(row.Asset || row.asset || "").trim().toUpperCase();
-                  const info = assetMetaMap[rawAsset] || { label: rawAsset, meta: "Live Sheet Rate", link: "portfolio.html", prefix: "" };
-                  const priceText = info.prefix + formatNumber(row.Price ?? row.price);
-                  const pctRaw = row["%"] ?? row.percent ?? row.pct ?? 0;
-                  const pctNum = Number(pctRaw);
-                  const trend = String(row.value || row.status || "").toUpperCase();
-                  const cls = (trend === "DOWN" || pctNum < 0) ? "down" : "up";
-                  return `
-                    <div class="market-card">
-                      <div class="market-top"><span>${escapeHtml(info.label)}</span><span class="${cls}">${escapeHtml(formatPercent(pctRaw))}</span></div>
-                      <div class="market-price">${escapeHtml(priceText)}</div>
-                      <div class="market-meta">${escapeHtml(info.meta)}</div>
-                      <a href="${info.link}" class="more-link">More →</a>
-                    </div>
-                  `;
-                }).join("");
-              }
+          // 1. Ticker & Market Snapshot Cards (payload.data)
+          const rows = Array.isArray(payload.data)
+            ? payload.data
+            : (payload.ticker || payload.Ticker || []);
 
-              if (deskEl) {
-                const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-                deskEl.innerHTML = `<strong>Live Market Desk:</strong> Google Sheet se ${validRows.length} assets ke latest rates sync ho chuke hain (Updated: ${nowTime}).`;
-              }
+          const validRows = rows.filter(r => r && String(r.asset || r.Asset || "").trim() !== "");
+
+          if (validRows.length > 0) {
+            if (tickerTrackEl) {
+              tickerTrackEl.innerHTML = validRows.map(row => {
+                const rawAsset = String(row.asset || row.Asset || "").trim().toUpperCase();
+                const metaInfo = assetMetaMap[rawAsset] || {
+                  label: rawAsset,
+                  meta: "Live Sheet Rate",
+                  link: "portfolio.html",
+                  prefix: ""
+                };
+                const priceStr = formatPrice(row.price ?? row.Price, metaInfo.prefix);
+                const pctRaw = row.pct ?? row["%"] ?? 0;
+                const pctNum = parseNum(pctRaw);
+                const dir = String(row.value || row.status || "").trim().toUpperCase();
+                const cls = (dir === "DOWN" || (!Number.isNaN(pctNum) && pctNum < 0)) ? "down" : "up";
+
+                return `<span class="ticker-item"><strong>${escapeHtml(metaInfo.label)}</strong> ${escapeHtml(priceStr)} <span class="${cls}">${escapeHtml(formatPct(pctRaw))}</span></span>`;
+              }).join("");
+            }
+
+            if (marketCardsEl) {
+              marketCardsEl.innerHTML = validRows.map(row => {
+                const rawAsset = String(row.asset || row.Asset || "").trim().toUpperCase();
+                const metaInfo = assetMetaMap[rawAsset] || {
+                  label: rawAsset,
+                  meta: "Live Sheet Rate",
+                  link: "portfolio.html",
+                  prefix: ""
+                };
+                const priceStr = formatPrice(row.price ?? row.Price, metaInfo.prefix);
+                const pctRaw = row.pct ?? row["%"] ?? 0;
+                const pctNum = parseNum(pctRaw);
+                const dir = String(row.value || row.status || "").trim().toUpperCase();
+                const cls = (dir === "DOWN" || (!Number.isNaN(pctNum) && pctNum < 0)) ? "down" : "up";
+
+                return `
+                  <div class="market-card">
+                    <div class="market-top"><span>${escapeHtml(metaInfo.label)}</span><span class="${cls}">${escapeHtml(formatPct(pctRaw))}</span></div>
+                    <div class="market-price">${escapeHtml(priceStr)}</div>
+                    <div class="market-meta">${escapeHtml(metaInfo.meta)}</div>
+                    <a href="${escapeHtml(metaInfo.link)}" class="more-link">More →</a>
+                  </div>
+                `;
+              }).join("");
+            }
+
+            if (deskEl) {
+              const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+              deskEl.innerHTML = `<strong>Live Market Desk:</strong> Google Sheet se ${validRows.length} assets ke latest rates sync ho chuke hain (Updated: ${nowTime}).`;
             }
           }
 
-          // 2. Daily News & Quote Update
-          const dailyRaw = data.daily || data.Daily || data;
-          const dailyObj = Array.isArray(dailyRaw) ? (dailyRaw[0] || {}) : (dailyRaw || {});
+          // 2. Daily News (payload.news)
+          const newsArr = Array.isArray(payload.news)
+            ? payload.news.map(n => String(n || "").trim()).filter(Boolean)
+            : [];
 
-          const newsItems = [
-            dailyObj.News1 || dailyObj.news1,
-            dailyObj.News2 || dailyObj.news2,
-            dailyObj.News3 || dailyObj.news3
-          ].filter(item => item && String(item).trim() !== "");
-
-          if (newsListEl && newsItems.length > 0) {
-            newsListEl.innerHTML = newsItems.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+          if (newsListEl && newsArr.length > 0) {
+            newsListEl.innerHTML = newsArr.map(item => `<li>${escapeHtml(item)}</li>`).join("");
           }
 
-          const quoteText = dailyObj.Quote || dailyObj.quote;
-          const authorText = dailyObj.Author || dailyObj.author;
-          if (quoteEl && quoteText) {
-            quoteEl.textContent = `"${String(quoteText).replace(/^["']|["']$/g, "")}"`;
+          // 3. Daily Quote & Author (Object aur String dono formats ke liye safe)
+          const rawQuote = payload.quote;
+          let qText = "";
+          let qAuthor = "";
+
+          if (rawQuote && typeof rawQuote === "object") {
+            qText = String(rawQuote.quote || rawQuote.Quote || "").trim();
+            qAuthor = String(rawQuote.author || rawQuote.Author || "").trim();
+          } else if (typeof rawQuote === "string") {
+            qText = rawQuote.trim();
+            qAuthor = String(payload.author || payload.Author || "").trim();
           }
-          if (authorEl && authorText) {
-            authorEl.textContent = `— ${authorText}`;
+
+          if (quoteEl && qText) {
+            quoteEl.textContent = `"${qText.replace(/^["']|["']$/g, "")}"`;
+          }
+          if (authorEl && qAuthor) {
+            authorEl.textContent = qAuthor.startsWith("—") ? qAuthor : `— ${qAuthor}`;
           }
 
           if (statusEl) {
