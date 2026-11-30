@@ -362,7 +362,7 @@
 
     .plan-btn.active {
       background: linear-gradient(135deg, #ffd454, #f59e0b);
-      color: #070b14;
+      color: #060a13;
       border-color: #ffd454;
     }
 
@@ -459,12 +459,20 @@
       color: #1e293b;
     }
 
+    .faq-with-poster {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+      align-items: start;
+      margin: 26px 0;
+    }
+
     .faq-section {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
       border-radius: 16px;
       padding: 24px;
-      margin: 26px 0;
+      margin: 0;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
     }
 
@@ -494,6 +502,51 @@
       font-size: 0.93rem;
       line-height: 1.6;
       color: var(--text-muted);
+    }
+
+    .faq-side-poster {
+      background: linear-gradient(155deg, #0b1324 0%, #132240 100%);
+      border: 1px solid rgba(245, 185, 33, 0.4);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .faq-side-poster img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .faq-poster-fallback {
+      display: none;
+      background: linear-gradient(145deg, #111c33, #0a101d);
+      border: 1px dashed rgba(245, 185, 33, 0.5);
+      border-radius: 10px;
+      padding: 24px 18px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .faq-poster-fallback strong {
+      display: block;
+      color: var(--gold-bright);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .faq-poster-fallback span {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    .faq-poster-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 6px 2px;
+      font-size: 0.84rem;
+      color: #e2e8f0;
     }
 
     .bc-closing {
@@ -806,20 +859,38 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="faq-section">
-      <h2>❓ सामान्य प्रश्न (FAQ)</h2>
-      <div class="faq-item">
-        <h3>1. यह पूल प्लान कितने हफ्तों का है?</h3>
-        <p>यह प्लान कुल 80 हफ्तों का है, जिसमें 80 सदस्य हर शनिवार ₹2,000 जमा करते हैं।</p>
+    <!-- FAQ + Side Poster (sigma-3.jpg) -->
+    <section class="faq-with-poster">
+      <div class="faq-section">
+        <h2>❓ सामान्य प्रश्न (FAQ)</h2>
+        <div class="faq-item">
+          <h3>1. यह पूल प्लान कितने हफ्तों का है?</h3>
+          <p>यह प्लान कुल 80 हफ्तों का है, जिसमें 80 सदस्य हर शनिवार ₹2,000 जमा करते हैं।</p>
+        </div>
+        <div class="faq-item">
+          <h3>2. साप्ताहिक कुल पूल कितना बनता है?</h3>
+          <p>80 सदस्यों के ₹2,000 प्रति सदस्य के हिसाब से हर हफ्ते ₹1,60,000 का पूल बनता है।</p>
+        </div>
+        <div class="faq-item">
+          <h3>3. बिड प्रतिशत कहाँ से कहाँ तक हो सकता है?</h3>
+          <p>बिड 1% से 30% के बीच रखी गई है।</p>
+        </div>
       </div>
-      <div class="faq-item">
-        <h3>2. साप्ताहिक कुल पूल कितना बनता है?</h3>
-        <p>80 सदस्यों के ₹2,000 प्रति सदस्य के हिसाब से हर हफ्ते ₹1,60,000 का पूल बनता है।</p>
-      </div>
-      <div class="faq-item">
-        <h3>3. बिड प्रतिशत कहाँ से कहाँ तक हो सकता है?</h3>
-        <p>बिड 1% से 30% के बीच रखी गई है।</p>
+
+      <div class="faq-side-poster">
+        <img
+          src="sigma-3.jpg"
+          alt="Sigma Buy and Burn - Plan A vs Plan B"
+          onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='sigma-3.png';}else{this.style.display='none';document.getElementById('sigma3FaqFallback').style.display='block';}"
+        >
+        <div id="sigma3FaqFallback" class="faq-poster-fallback">
+          <strong>SIGMA BUY &amp; BURN — PLAN A vs. PLAN B</strong>
+          <span>Plan A: ₹1,00,000 → ₹2,500/wk (₹2,00,000 2x) | Plan B: ₹1,50,000 → ₹3,750/wk (₹3,00,000 2x)</span>
+        </div>
+        <div class="faq-poster-caption">
+          <span>Sigma Buy &amp; Burn</span>
+          <strong style="color: var(--gold-bright);">sigma-3.jpg</strong>
+        </div>
       </div>
     </section>
 
@@ -840,7 +911,14 @@
   <footer>
     <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
     <div class="footer-links">
-      <div class="social-links">
+      <a href="index.html">Home</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="retirement.html">Retirement</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact Page</a>
+    </div>
+    <div class="social-links">
       <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
       <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
       <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
