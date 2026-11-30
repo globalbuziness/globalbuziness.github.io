@@ -138,28 +138,28 @@
     .sigma-visual-frame img {
       width: 100%;
       border-radius: 10px;
-      display: block;
+      display: none;
     }
 
     .sigma-poster-fallback {
-      display: none;
+      display: block;
       background: linear-gradient(145deg, #111c33, #0a101d);
       border: 1px dashed rgba(245, 185, 33, 0.5);
       border-radius: 10px;
-      padding: 24px 18px;
+      padding: 28px 18px;
       text-align: center;
     }
 
     .sigma-poster-fallback strong {
       display: block;
       color: var(--gold-bright);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       margin-bottom: 6px;
     }
 
     .sigma-poster-fallback span {
       color: #cbd5e1;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     .sigma-frame-caption {
@@ -584,7 +584,7 @@
 </head>
 <body>
 
-  <!-- Navigation Bar (Clean 8 Primary Links) -->
+  <!-- Navigation Bar -->
   <header>
     <div class="navbar">
       <a href="index.html" class="logo">Global<span>Buziness</span></a>
@@ -603,7 +603,7 @@
 
   <div class="container">
 
-    <!-- Hero Section with sigma-1.jpg -->
+    <!-- Hero Section -->
     <section class="sigma-hero">
       <div>
         <div class="sigma-badge">SIGMA SIX • WEB3 ECOSYSTEM &amp; DAPP GUIDE</div>
@@ -622,4 +622,517 @@
         <img
           src="sigma-1.jpg"
           alt="Sigma Six - Next Gen Web3 Asset & dApp"
-          onerror="if(!this.dataset.tried){this.dataset
+          onload="this.style.display='block'; document.getElementById('sigma1Fallback').style.display='none';"
+          onerror="this.style.display='none'; document.getElementById('sigma1Fallback').style.display='block';"
+        >
+        <div id="sigma1Fallback" class="sigma-poster-fallback">
+          <strong>SIGMA SIX (SIG6)</strong>
+          <span>Decentralized Web3 Asset &amp; dApp Ecosystem</span>
+          <div style="margin-top: 10px; font-size: 0.82rem; color: #ffd454;">
+            Polygon • USDT / SIG6 • Wallet Ready
+          </div>
+        </div>
+        <div class="sigma-frame-caption">
+          <span>Sigma Six Ecosystem</span>
+          <strong style="color: var(--gold-bright);">SIG6 Hub</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core 3 Questions -->
+    <section class="three-pillars">
+      <div class="pillar-box">
+        <h3>1. Sigma Kya Hai?</h3>
+        <p>
+          Sigma Six (SIG6) एक decentralized Web3 token और dApp ecosystem है, जो smart contract के माध्यम से wallet-based buy/sell, rewards, और on-chain tracking की सुविधा देता है।
+        </p>
+      </div>
+
+      <div class="pillar-box">
+        <h3>2. Sigma Kyun Zaroori Hai?</h3>
+        <p>
+          यह ecosystem users को self-custody wallet control, transparent smart contract interaction, और structured community participation का एक सीधा digital माध्यम प्रदान करता है।
+        </p>
+      </div>
+
+      <div class="pillar-box">
+        <h3>3. Portfolio Me Sigma Ka Hona Kyun Zaroori Hai?</h3>
+        <p>
+          अपने portfolio में Web3 digital asset रखने से आपको decentralized ecosystem से जुड़ने का अवसर मिलता है, और इसे आप <strong>80-Week Business Pool</strong> जैसे disciplined plans के साथ संतुलित रख सकते हैं।
+        </p>
+      </div>
+    </section>
+
+    <!-- Price History Graph -->
+    <section class="analytics-panel">
+      <div class="panel-head">
+        <h2>📈 SIG6 Price History &amp; ATH / ATL Tracker (Google Sheet Sync)</h2>
+        <div class="tf-tabs">
+          <button type="button" class="tf-btn active" onclick="setPriceTimeframe('Daily', this)">Daily</button>
+          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Monthly', this)">Monthly</button>
+          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Quarterly', this)">Quarterly</button>
+          <button type="button" class="tf-btn" onclick="setPriceTimeframe('Yearly', this)">Yearly</button>
+        </div>
+      </div>
+
+      <div class="ohlc-strip">
+        <div class="ohlc-card">
+          <small>OPEN PRICE (<span id="tfMetricLabel">Daily</span>)</small>
+          <strong id="kpiOpen">$0.1000</strong>
+        </div>
+        <div class="ohlc-card">
+          <small>CLOSE PRICE (<span id="tfMetricCloseLabel">Daily</span>)</small>
+          <strong id="kpiClose">$0.1180</strong>
+        </div>
+        <div class="ohlc-card ath">
+          <small>ALL-TIME HIGH (ATH)</small>
+          <strong id="kpiAth">$0.1250</strong>
+        </div>
+        <div class="ohlc-card atl">
+          <small>ALL-TIME LOW (ATL)</small>
+          <strong id="kpiAtl">$0.1000</strong>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="priceHistoryChart"></canvas>
+      </div>
+
+      <div class="sheet-table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Date / Period</th>
+              <th>Timeframe</th>
+              <th>Open Price</th>
+              <th>Close Price</th>
+              <th>ATH</th>
+              <th>ATL</th>
+            </tr>
+          </thead>
+          <tbody id="priceHistoryTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="sheet-form-grid">
+        <input type="text" id="inDate" placeholder="Date (e.g. 2026-11-30)">
+        <select id="inTimeframe">
+          <option value="Daily">Daily</option>
+          <option value="Monthly">Monthly</option>
+          <option value="Quarterly">Quarterly</option>
+          <option value="Yearly">Yearly</option>
+        </select>
+        <input type="number" step="0.0001" id="inOpen" placeholder="Open Price">
+        <input type="number" step="0.0001" id="inClose" placeholder="Close Price">
+        <input type="number" step="0.0001" id="inAth" placeholder="ATH">
+        <input type="number" step="0.0001" id="inAtl" placeholder="ATL">
+        <button type="button" class="btn-gold-glow" style="padding: 9px 14px;" onclick="savePriceToSheet()">💾 Save to Sheet</button>
+      </div>
+      <div class="sync-status" id="sheetSyncStatus">Google Sheet Status: Ready</div>
+    </section>
+
+    <!-- Future Roadmap Graph -->
+    <section class="analytics-panel">
+      <div class="panel-head">
+        <h2>🚀 Sigma Six Future Roadmap &amp; Yearly Vision Graph</h2>
+        <span style="color: #94a3b8; font-size: 0.86rem;">Sheet Tab: <strong>Roadmap</strong></span>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="roadmapChart"></canvas>
+      </div>
+
+      <div class="roadmap-milestones" id="roadmapCards"></div>
+    </section>
+
+    <!-- Step-by-Step Buy & Sell Guide -->
+    <section class="guide-grid">
+      <div class="guide-card">
+        <h2>💳 ZebPay aur Onramp se USDT Kaise Khareedein</h2>
+        <p style="color: var(--text-muted); font-size: 0.93rem; line-height: 1.6;">
+          Sigma dApp par buy karne ke liye aapke Web3 wallet me <strong>USDT</strong> (aur network gas ke liye thoda <strong>POL</strong>) hona chahiye।
+        </p>
+        <ol class="step-list">
+          <li>
+            <strong>Onramp ke zariye:</strong> Apna Web3 wallet address paste karein, INR amount chunein, UPI/bank payment poora karein aur USDT seedha wallet me prapt karein।
+          </li>
+          <li>
+            <strong>ZebPay ke zariye:</strong> ZebPay account me INR deposit karke USDT khareedein। Withdraw karte samay <strong>Polygon Network</strong> chunein aur apna Web3 wallet address daal kar transfer karein।
+          </li>
+          <li>
+            <strong>Gas Fee ka Dhyaan:</strong> Polygon network par approval aur buy/sell transaction ke liye wallet me thoda <strong>POL</strong> balance rakhein।
+          </li>
+        </ol>
+      </div>
+
+      <div class="guide-card dark-card">
+        <h2>🦊 MetaMask / Web3 Wallet me Buy aur Sell Ka Tarika</h2>
+        <ol class="step-list">
+          <li>
+            <strong>Wallet Connect Karein:</strong> MetaMask, Trust Wallet, TokenPocket ya SafePal ke DApp browser me <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" style="color: var(--gold-bright);">Sigma Six dApp</a> kholein aur <strong>Connect Wallet</strong> dabayein।
+          </li>
+          <li>
+            <strong>Buy Karne Ka Tarika:</strong> <strong>BUY</strong> tab me <code>SIG6</code> ki matra daalein (ya <strong>MAX</strong> chunein), pehle <strong>Step 1: Approve USDT</strong> confirm karein aur phir <strong>Step 2: Buy SIGMA</strong> transaction approve karein।
+          </li>
+          <li>
+            <strong>Sell Karne Ka Tarika:</strong> <strong>SELL</strong> tab par jayein, sell karne wale <code>SIG6</code> tokens ki sankhya daalein, current sell rate dekhein aur transaction confirm karke <code>USDT</code> wallet me lein।
+          </li>
+          <li>
+            <strong>INR me Nikalna (Optional):</strong> Wallet me aaye <code>USDT</code> ko aap zaroorat anusaar ZebPay ya Onramp flow ke madhyam se INR me convert kar sakte hain।
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Smart Contract & dApp Address Boxes -->
+    <section class="contract-stack">
+      <div class="contract-bar">
+        <div>
+          <small>OFFICIAL SIGMA SIX CONTRACT ADDRESS</small>
+          <div class="contract-addr" id="sigmaContractAddr">0xaF215838d156F7d348A6d56cA962cbC680A2153F</div>
+        </div>
+        <div class="contract-actions">
+          <button type="button" class="copy-btn" onclick="copyTextValue('sigmaContractAddr', this)">📋 Copy Contract</button>
+        </div>
+      </div>
+
+      <div class="contract-bar">
+        <div>
+          <small>OFFICIAL SIGMA SIX DAPP ADDRESS</small>
+          <div class="contract-addr" id="sigmaDappAddr">https://sig-6.github.io/Sigma_Six/index.html</div>
+        </div>
+        <div class="contract-actions">
+          <button type="button" class="copy-btn" onclick="copyTextValue('sigmaDappAddr', this)">📋 Copy DApp</button>
+          <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="open-dapp-mini">🚀 Open</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer-note">
+      <strong>सूचना:</strong> Digital assets, crypto/Web3 tokens aur community plans me market rate, network fees aur rule conditions samay ke saath badal sakti hain। Kisi bhi transaction ya allocation se pehle dApp par live rates, contract address aur apne risk level ki pushti avashya karein।
+    </div>
+
+    <!-- Closing CTA -->
+    <section class="sigma-closing">
+      <div>
+        <h3>Sigma dApp ya Business Pool ke baare me aage badhein</h3>
+        <p>Seedha dApp kholein, 80-week pool plan dekhein, ya kisi sawaal ke liye Contact page par sampark karein।</p>
+      </div>
+      <div class="sigma-closing-actions">
+        <a href="https://sig-6.github.io/Sigma_Six/index.html" target="_blank" class="btn-gold-glow">🚀 dApp Par Janein</a>
+        <a href="contact.html" class="btn-outline-glass">📝 Contact Page</a>
+        <a href="https://wa.me/919889883193?text=Namaste%2C%20mujhe%20Sigma%20Six%20ke%20baare%20me%20aur%20jankari%20chahiye." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Judein</a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="business.html">Business Pool</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="retirement.html">Retirement</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact Page</a>
+    </div>
+    <div class="social-links">
+      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
+      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
+      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
+    </div>
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxjaUm2l55ToJNZoe9q_nxSdXQm5oeQiU5xPyByGO9tyPiceacQc9izD0dpZ9Nsrmhi/exec";
+
+    let priceRows = [
+      { Date: "Day 1", Timeframe: "Daily", Open: 0.1000, Close: 0.1040, ATH: 0.1050, ATL: 0.1000 },
+      { Date: "Day 2", Timeframe: "Daily", Open: 0.1040, Close: 0.1095, ATH: 0.1110, ATL: 0.1035 },
+      { Date: "Day 3", Timeframe: "Daily", Open: 0.1095, Close: 0.1140, ATH: 0.1160, ATL: 0.1090 },
+      { Date: "Day 4", Timeframe: "Daily", Open: 0.1140, Close: 0.1180, ATH: 0.1250, ATL: 0.1130 },
+
+      { Date: "Month 1", Timeframe: "Monthly", Open: 0.1000, Close: 0.1180, ATH: 0.1250, ATL: 0.1000 },
+      { Date: "Month 2", Timeframe: "Monthly", Open: 0.1180, Close: 0.1420, ATH: 0.1480, ATL: 0.1170 },
+      { Date: "Month 3", Timeframe: "Monthly", Open: 0.1420, Close: 0.1690, ATH: 0.1750, ATL: 0.1400 },
+
+      { Date: "Q1", Timeframe: "Quarterly", Open: 0.1000, Close: 0.1690, ATH: 0.1750, ATL: 0.1000 },
+      { Date: "Q2", Timeframe: "Quarterly", Open: 0.1690, Close: 0.2350, ATH: 0.2450, ATL: 0.1680 },
+      { Date: "Q3", Timeframe: "Quarterly", Open: 0.2350, Close: 0.3100, ATH: 0.3200, ATL: 0.2300 },
+      { Date: "Q4", Timeframe: "Quarterly", Open: 0.3100, Close: 0.4000, ATH: 0.4150, ATL: 0.3050 },
+
+      { Date: "2026", Timeframe: "Yearly", Open: 0.1000, Close: 0.4000, ATH: 0.4150, ATL: 0.1000 },
+      { Date: "2027 (Est)", Timeframe: "Yearly", Open: 0.4000, Close: 0.8500, ATH: 0.9000, ATL: 0.3900 },
+      { Date: "2028 (Est)", Timeframe: "Yearly", Open: 0.8500, Close: 1.5000, ATH: 1.6000, ATL: 0.8200 }
+    ];
+
+    let roadmapRows = [
+      { Phase: "Phase 1", Timeline: "2026 Q1–Q2", TargetPrice: 0.18, Milestone: "Polygon Smart Contract & dApp Launch", ProgressPct: 100 },
+      { Phase: "Phase 2", Timeline: "2026 Q3–Q4", TargetPrice: 0.40, Milestone: "Community Pool & 5-Level Network Expansion", ProgressPct: 75 },
+      { Phase: "Phase 3", Timeline: "2027", TargetPrice: 0.85, Milestone: "Merchant Utility & Cross-Ecosystem Integration", ProgressPct: 35 },
+      { Phase: "Phase 4", Timeline: "2028", TargetPrice: 1.50, Milestone: "Global Liquidity & Automated Treasury Scaling", ProgressPct: 15 }
+    ];
+
+    let currentTimeframe = "Daily";
+    let priceChartInstance = null;
+    let roadmapChartInstance = null;
+
+    function fmtPrice(val) {
+      const n = Number(val);
+      return "$" + (Number.isFinite(n) ? n : 0).toFixed(4);
+    }
+
+    function setPriceTimeframe(tf, btnEl) {
+      currentTimeframe = tf;
+      document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderPriceSection();
+    }
+
+    function renderPriceSection() {
+      try {
+        const filtered = priceRows.filter(r => String(r.Timeframe || "").trim().toLowerCase() === currentTimeframe.toLowerCase());
+        const rows = filtered.length ? filtered : priceRows;
+
+        const firstRow = rows[0] || { Open: 0 };
+        const lastRow = rows[rows.length - 1] || { Close: 0 };
+        const maxAth = Math.max(...rows.map(r => Number(r.ATH || r.Close || 0)));
+        const minAtl = Math.min(...rows.map(r => Number(r.ATL || r.Open || 0)));
+
+        document.getElementById("tfMetricLabel").textContent = currentTimeframe;
+        document.getElementById("tfMetricCloseLabel").textContent = currentTimeframe;
+        document.getElementById("kpiOpen").textContent = fmtPrice(firstRow.Open);
+        document.getElementById("kpiClose").textContent = fmtPrice(lastRow.Close);
+        document.getElementById("kpiAth").textContent = fmtPrice(maxAth);
+        document.getElementById("kpiAtl").textContent = fmtPrice(minAtl);
+
+        const tbody = document.getElementById("priceHistoryTbody");
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td>${r.Date || ""}</td>
+            <td>${r.Timeframe || ""}</td>
+            <td>${fmtPrice(r.Open)}</td>
+            <td><strong>${fmtPrice(r.Close)}</strong></td>
+            <td style="color:#4ade80;">${fmtPrice(r.ATH)}</td>
+            <td style="color:#fbbf24;">${fmtPrice(r.ATL)}</td>
+          </tr>
+        `).join("");
+
+        if (typeof Chart === "undefined") return;
+        const canvasEl = document.getElementById("priceHistoryChart");
+        if (!canvasEl) return;
+
+        const ctx = canvasEl.getContext("2d");
+        if (priceChartInstance) priceChartInstance.destroy();
+
+        priceChartInstance = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: rows.map(r => r.Date),
+            datasets: [
+              {
+                label: "Close Price ($)",
+                data: rows.map(r => Number(r.Close || 0)),
+                borderColor: "#ffd454",
+                backgroundColor: "rgba(255, 212, 84, 0.16)",
+                fill: true,
+                tension: 0.35,
+                borderWidth: 3
+              },
+              {
+                label: "Open Price ($)",
+                data: rows.map(r => Number(r.Open || 0)),
+                borderColor: "#38bdf8",
+                borderDash: [5, 5],
+                tension: 0.3,
+                borderWidth: 2
+              },
+              {
+                label: "ATH ($)",
+                data: rows.map(r => Number(r.ATH || 0)),
+                borderColor: "#4ade80",
+                tension: 0.25,
+                borderWidth: 2
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: "#e2e8f0" } }
+            },
+            scales: {
+              x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } },
+              y: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.08)" } }
+            }
+          }
+        });
+      } catch (err) {
+        console.error("Price render error:", err);
+      }
+    }
+
+    function renderRoadmapSection() {
+      try {
+        const cardsWrap = document.getElementById("roadmapCards");
+        cardsWrap.innerHTML = roadmapRows.map(r => `
+          <div class="rm-card">
+            <small>${r.Phase || ""} • ${r.Timeline || ""} (${Number(r.ProgressPct || 0)}%)</small>
+            <strong>Target: $${Number(r.TargetPrice || 0).toFixed(2)}</strong>
+            <span>${r.Milestone || ""}</span>
+          </div>
+        `).join("");
+
+        if (typeof Chart === "undefined") return;
+        const canvasEl = document.getElementById("roadmapChart");
+        if (!canvasEl) return;
+
+        const ctx = canvasEl.getContext("2d");
+        if (roadmapChartInstance) roadmapChartInstance.destroy();
+
+        roadmapChartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: roadmapRows.map(r => `${r.Phase || ""} (${r.Timeline || ""})`),
+            datasets: [
+              {
+                label: "Roadmap Target Price ($)",
+                data: roadmapRows.map(r => Number(r.TargetPrice || 0)),
+                backgroundColor: "rgba(245, 185, 33, 0.82)",
+                borderColor: "#ffd454",
+                borderWidth: 1,
+                borderRadius: 8
+              },
+              {
+                label: "Completion Progress (%)",
+                data: roadmapRows.map(r => Number(r.ProgressPct || 0)),
+                type: "line",
+                borderColor: "#10b981",
+                backgroundColor: "#10b981",
+                tension: 0.3,
+                yAxisID: "y1"
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: "#e2e8f0" } }
+            },
+            scales: {
+              x: { ticks: { color: "#cbd5e1" }, grid: { color: "rgba(255,255,255,0.06)" } },
+              y: { position: "left", ticks: { color: "#ffd454" }, grid: { color: "rgba(255,255,255,0.08)" } },
+              y1: { position: "right", min: 0, max: 100, ticks: { color: "#4ade80" }, grid: { drawOnChartArea: false } }
+            }
+          }
+        });
+      } catch (err) {
+        console.error("Roadmap render error:", err);
+      }
+    }
+
+    async function loadFromGoogleSheet() {
+      try {
+        document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Syncing...";
+        const res = await fetch(SCRIPT_URL + "?action=all");
+        const json = await res.json();
+        if (json && json.status === "ok" && json.data) {
+          if (Array.isArray(json.data.priceHistory) && json.data.priceHistory.length) {
+            priceRows = json.data.priceHistory;
+          }
+          if (Array.isArray(json.data.roadmap) && json.data.roadmap.length) {
+            roadmapRows = json.data.roadmap;
+          }
+          document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Live Data Loaded ✅";
+          renderPriceSection();
+          renderRoadmapSection();
+        } else {
+          document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Using Local Fallback Data";
+        }
+      } catch (err) {
+        document.getElementById("sheetSyncStatus").textContent = "Google Sheet Status: Using Local Fallback Data";
+      }
+    }
+
+    async function savePriceToSheet() {
+      const payload = {
+        type: "price",
+        date: document.getElementById("inDate").value.trim() || new Date().toISOString().slice(0, 10),
+        timeframe: document.getElementById("inTimeframe").value,
+        open: parseFloat(document.getElementById("inOpen").value),
+        close: parseFloat(document.getElementById("inClose").value),
+        ath: parseFloat(document.getElementById("inAth").value),
+        atl: parseFloat(document.getElementById("inAtl").value)
+      };
+
+      if (isNaN(payload.open) || isNaN(payload.close)) {
+        alert("Kripya Open aur Close price daalein.");
+        return;
+      }
+      if (isNaN(payload.ath)) payload.ath = Math.max(payload.open, payload.close);
+      if (isNaN(payload.atl)) payload.atl = Math.min(payload.open, payload.close);
+
+      priceRows.push({
+        Date: payload.date,
+        Timeframe: payload.timeframe,
+        Open: payload.open,
+        Close: payload.close,
+        ATH: payload.ath,
+        ATL: payload.atl
+      });
+      setPriceTimeframe(payload.timeframe);
+
+      try {
+        document.getElementById("sheetSyncStatus").textContent = "Saving to Google Sheet...";
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        document.getElementById("sheetSyncStatus").textContent = "Saved to Google Sheet ✅";
+      } catch (err) {
+        document.getElementById("sheetSyncStatus").textContent = "Sheet save error: " + err.message;
+      }
+    }
+
+    function copyTextValue(elementId, btn) {
+      const text = document.getElementById(elementId).textContent.trim();
+      const originalLabel = btn.textContent;
+
+      function showCopied() {
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => { btn.textContent = originalLabel; }, 2000);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+          fallbackCopy(text, showCopied);
+        });
+      } else {
+        fallbackCopy(text, showCopied);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      callback();
+    }
+
+    renderPriceSection();
+    renderRoadmapSection();
+    loadFromGoogleSheet();
+  </script>
+
+</body>
+</html>
