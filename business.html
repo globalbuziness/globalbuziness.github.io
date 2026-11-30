@@ -362,7 +362,7 @@
 
     .plan-btn.active {
       background: linear-gradient(135deg, #ffd454, #f59e0b);
-      color: #060a13;
+      color: #070b14;
       border-color: #ffd454;
     }
 
@@ -530,12 +530,13 @@
       background: var(--bg-obsidian);
       color: #cbd5e1;
       text-align: center;
-      padding: 24px 16px;
+      padding: 26px 16px;
       margin-top: 32px;
+      border-top: 1px solid rgba(245, 185, 33, 0.25);
     }
 
     footer p {
-      margin: 0 0 10px 0;
+      margin: 0 0 12px 0;
       font-size: 0.92rem;
     }
 
@@ -543,13 +544,16 @@
       color: var(--gold-bright);
     }
 
+    .footer-links,
     .social-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 16px;
+      margin-top: 8px;
     }
 
+    .footer-links a,
     .social-links a {
       color: #e2e8f0;
       text-decoration: none;
@@ -557,6 +561,7 @@
       font-weight: 600;
     }
 
+    .footer-links a:hover,
     .social-links a:hover {
       color: var(--gold-bright);
     }
@@ -758,4 +763,153 @@
         </div>
         <div class="calc-row">
           <span>Business Pool जमा (हर शनिवार)</span>
-          <span>− ₹2,000
+          <span>− ₹2,000</span>
+        </div>
+        <div class="calc-row">
+          <span>सीधी साप्ताहिक बचत (Surplus)</span>
+          <span id="directSurplusOut">₹500</span>
+        </div>
+        <div class="calc-row">
+          <span>बिड बचत हिस्सा (<span id="bidPctText">10%</span> पर ÷ 79 सदस्य)</span>
+          <span id="bidShareAmt">+ ~₹203</span>
+        </div>
+
+        <div class="calc-total-box" id="combinedTotalBox">
+          कुल साप्ताहिक लाभ: ~₹703 / हफ्ता
+        </div>
+        <div class="calc-sub-note" id="eightyWeekNote">
+          80 हफ्तों में कुल संयुक्त लाभ: ~₹56,240 + ₹1,60,000 पूल फंड विकल्प
+        </div>
+      </div>
+    </section>
+
+    <!-- Rules Grid -->
+    <section class="rules-section">
+      <h2>📜 मुख्य नियम व पारदर्शिता</h2>
+      <div class="rules-cards">
+        <div class="rule-item">
+          <span class="rule-num">नियम 01</span>
+          <p>हर शनिवार समय पर ₹2,000 जमा करना अनिवार्य है ताकि साप्ताहिक पूल समय पर तैयार हो सके।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 02</span>
+          <p>बिडिंग 1% से 30% के बीच पारदर्शी तरीके से होती है और विजेता को पूल राशि से तय कटौतियों के बाद पेआउट मिलता है।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 03</span>
+          <p>3% ऑर्गनाइज़र फीस और 3% रिज़र्व फंड व्यवस्था के संचालन व सुरक्षा को मज़बूत बनाते हैं।</p>
+        </div>
+        <div class="rule-item">
+          <span class="rule-num">नियम 04</span>
+          <p>साप्ताहिक लेज़र रिपोर्ट के माध्यम से हर हफ्ते जमा, बिड और पेआउट का हिसाब स्पष्ट रखा जाता है।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <h2>❓ सामान्य प्रश्न (FAQ)</h2>
+      <div class="faq-item">
+        <h3>1. यह पूल प्लान कितने हफ्तों का है?</h3>
+        <p>यह प्लान कुल 80 हफ्तों का है, जिसमें 80 सदस्य हर शनिवार ₹2,000 जमा करते हैं।</p>
+      </div>
+      <div class="faq-item">
+        <h3>2. साप्ताहिक कुल पूल कितना बनता है?</h3>
+        <p>80 सदस्यों के ₹2,000 प्रति सदस्य के हिसाब से हर हफ्ते ₹1,60,000 का पूल बनता है।</p>
+      </div>
+      <div class="faq-item">
+        <h3>3. बिड प्रतिशत कहाँ से कहाँ तक हो सकता है?</h3>
+        <p>बिड 1% से 30% के बीच रखी गई है।</p>
+      </div>
+    </section>
+
+    <!-- Closing Banner -->
+    <section class="bc-closing">
+      <div>
+        <h3>80 हफ्ते के पूल प्लान से जुड़ने के लिए संपर्क करें</h3>
+        <p>सदस्यता, शनिवार जमा प्रक्रिया और लेज़र विवरण के लिए Contact पेज या WhatsApp के माध्यम से जुड़ें।</p>
+      </div>
+      <div class="bc-closing-actions">
+        <a href="contact.html" class="btn-gold-glow">📝 Contact Page Par Janein</a>
+        <a href="https://wa.me/919889883193?text=Namaste%2C%20mujhe%20Sigma%20Business%20Community%20ke%2080%20hafte%20ke%20pool%20plan%20me%20judna%20hai." target="_blank" class="btn-whatsapp">💬 WhatsApp Par Judein</a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <strong>Global Buziness</strong>. All Rights Reserved.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="income.html">Income</a>
+      <a href="wealth.html">Wealth</a>
+      <a href="retirement.html">Retirement</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact Page</a>
+    </div>
+    <div class="social-links">
+      <a href="https://wa.me/919889883193" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com/aapka-username" target="_blank">Instagram</a>
+      <a href="https://youtube.com/@aapka-channel" target="_blank">YouTube</a>
+      <a href="https://t.me/aapka-username" target="_blank">Telegram</a>
+    </div>
+  </footer>
+
+  <script>
+    function updateBidSim() {
+      const pct = Number(document.getElementById("bidSlider").value) || 10;
+      const pool = 160000;
+      const bidCut = Math.round(pool * (pct / 100));
+      const orgFee = 4800;
+      const reserveFund = 4800;
+      const winnerPay = pool - bidCut - orgFee - reserveFund;
+      const memberDividend = Math.round(bidCut / 79);
+
+      document.getElementById("bidPctLabel").textContent = pct + "%";
+      document.getElementById("simPctText").textContent = pct + "%";
+      document.getElementById("simBidCut").textContent = "− ₹" + bidCut.toLocaleString("en-IN");
+      document.getElementById("simWinnerPay").textContent = "विजेता पेआउट: ₹" + winnerPay.toLocaleString("en-IN");
+      document.getElementById("simMemberShare").textContent =
+        "बाकी 79 सदस्यों को प्रति सदस्य बचत हिस्सा: ~₹" + memberDividend.toLocaleString("en-IN");
+    }
+
+    updateBidSim();
+
+    let currentSigmaWeekly = 2500;
+    let currentPlanLabel = "Plan A";
+
+    function selectSigmaPlan(weeklyAmt, label) {
+      currentSigmaWeekly = weeklyAmt;
+      currentPlanLabel = label;
+      document.getElementById("btnPlanA").classList.toggle("active", weeklyAmt === 2500);
+      document.getElementById("btnPlanB").classList.toggle("active", weeklyAmt === 3750);
+      calcSigmaSynergy();
+    }
+
+    function calcSigmaSynergy() {
+      const pct = Number(document.getElementById("sigmaBidRange").value) || 10;
+      const poolDeposit = 2000;
+      const directSurplus = currentSigmaWeekly - poolDeposit;
+      const totalPool = 160000;
+      const bidCut = totalPool * (pct / 100);
+      const memberDividend = Math.round(bidCut / 79);
+      const totalWeekly = directSurplus + memberDividend;
+      const eightyWeeksTotal = totalWeekly * 80;
+
+      document.getElementById("selectedPlanName").textContent = currentPlanLabel;
+      document.getElementById("sigmaWeeklyOut").textContent = "₹" + currentSigmaWeekly.toLocaleString("en-IN");
+      document.getElementById("directSurplusOut").textContent = "₹" + directSurplus.toLocaleString("en-IN");
+      document.getElementById("sigmaBidLabel").textContent = pct + "%";
+      document.getElementById("bidPctText").textContent = pct + "%";
+      document.getElementById("bidShareAmt").textContent = "+ ~₹" + memberDividend.toLocaleString("en-IN");
+      document.getElementById("combinedTotalBox").textContent =
+        "कुल साप्ताहिक लाभ: ~₹" + totalWeekly.toLocaleString("en-IN") + " / हफ्ता";
+      document.getElementById("eightyWeekNote").textContent =
+        "80 हफ्तों में कुल संयुक्त लाभ: ~₹" + eightyWeeksTotal.toLocaleString("en-IN") + " + ₹1,60,000 पूल फंड विकल्प";
+    }
+
+    calcSigmaSynergy();
+  </script>
+
+</body>
+</html>
