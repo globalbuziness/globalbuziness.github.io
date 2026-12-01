@@ -492,19 +492,19 @@
           <div class="field">
             <label for="apiSourceMode">Kundli Data Source</label>
             <select id="apiSourceMode">
-              <option value="local" selected>Local Calculation (Instant / Offline)</option>
-              <option value="api">Free Astrology API (Live Fetch + Fallback)</option>
+              <option value="local" selected>Local Calculation (Easy / Instant)</option>
+              <option value="api">FreeAstroAPI V2 (Key Saved)</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="apiKeyInput">Free API Key (Optional)</label>
-            <input type="password" id="apiKeyInput" placeholder="Free API key (optional)" />
+            <label for="apiKeyInput">FreeAstroAPI Key</label>
+            <input type="password" id="apiKeyInput" value="181eda1502255bbc1d41ec2336c77b5531c553764dd64519e0d6bf58902a22fc" placeholder="Apni API key paste karein" />
           </div>
 
           <div class="field full" id="apiUrlWrap" style="display: none;">
             <label for="apiUrlInput">API Endpoint URL (JSON POST)</label>
-            <input type="url" id="apiUrlInput" placeholder="https://json.freeastrologyapi.com/planets" />
+            <input type="url" id="apiUrlInput" value="https://api.freeastroapi.com/api/v2/vedic/chart" />
           </div>
 
           <div class="field full">
@@ -659,17 +659,17 @@
     };
 
     const CITY_COORDS = {
-      "mumbai": { label: "Mumbai", lat: 19.076, lon: 72.8777, latStr: "19.08°N", lonStr: "72.88°E", tz: 5.5, shift: 1 },
-      "new delhi": { label: "New Delhi", lat: 28.6139, lon: 77.209, latStr: "28.61°N", lonStr: "77.21°E", tz: 5.5, shift: 2 },
-      "delhi": { label: "Delhi", lat: 28.6139, lon: 77.209, latStr: "28.61°N", lonStr: "77.21°E", tz: 5.5, shift: 2 },
-      "varanasi": { label: "Varanasi", lat: 25.3176, lon: 82.9739, latStr: "25.32°N", lonStr: "82.97°E", tz: 5.5, shift: 3 },
-      "jaipur": { label: "Jaipur", lat: 26.9124, lon: 75.7873, latStr: "26.91°N", lonStr: "75.79°E", tz: 5.5, shift: 2 },
-      "kolkata": { label: "Kolkata", lat: 22.5726, lon: 88.3639, latStr: "22.57°N", lonStr: "88.36°E", tz: 5.5, shift: 4 },
-      "bengaluru": { label: "Bengaluru", lat: 12.9716, lon: 77.5946, latStr: "12.97°N", lonStr: "77.59°E", tz: 5.5, shift: 2 },
-      "ahmedabad": { label: "Ahmedabad", lat: 23.0225, lon: 72.5714, latStr: "23.02°N", lonStr: "72.57°E", tz: 5.5, shift: 1 },
-      "lucknow": { label: "Lucknow", lat: 26.8467, lon: 80.9462, latStr: "26.85°N", lonStr: "80.95°E", tz: 5.5, shift: 3 },
-      "pune": { label: "Pune", lat: 18.5204, lon: 73.8567, latStr: "18.52°N", lonStr: "73.86°E", tz: 5.5, shift: 1 },
-      "chennai": { label: "Chennai", lat: 13.0827, lon: 80.2707, latStr: "13.08°N", lonStr: "80.27°E", tz: 5.5, shift: 3 }
+      "mumbai": { label: "Mumbai", lat: 19.076, lng: 72.8777, latStr: "19.08°N", lonStr: "72.88°E", tzStr: "Asia/Kolkata", shift: 1 },
+      "new delhi": { label: "New Delhi", lat: 28.6139, lng: 77.209, latStr: "28.61°N", lonStr: "77.21°E", tzStr: "Asia/Kolkata", shift: 2 },
+      "delhi": { label: "Delhi", lat: 28.6139, lng: 77.209, latStr: "28.61°N", lonStr: "77.21°E", tzStr: "Asia/Kolkata", shift: 2 },
+      "varanasi": { label: "Varanasi", lat: 25.3176, lng: 82.9739, latStr: "25.32°N", lonStr: "82.97°E", tzStr: "Asia/Kolkata", shift: 3 },
+      "jaipur": { label: "Jaipur", lat: 26.9124, lng: 75.7873, latStr: "26.91°N", lonStr: "75.79°E", tzStr: "Asia/Kolkata", shift: 2 },
+      "kolkata": { label: "Kolkata", lat: 22.5726, lng: 88.3639, latStr: "22.57°N", lonStr: "88.36°E", tzStr: "Asia/Kolkata", shift: 4 },
+      "bengaluru": { label: "Bengaluru", lat: 12.9716, lng: 77.5946, latStr: "12.97°N", lonStr: "77.59°E", tzStr: "Asia/Kolkata", shift: 2 },
+      "ahmedabad": { label: "Ahmedabad", lat: 23.0225, lng: 72.5714, latStr: "23.02°N", lonStr: "72.57°E", tzStr: "Asia/Kolkata", shift: 1 },
+      "lucknow": { label: "Lucknow", lat: 26.8467, lng: 80.9462, latStr: "26.85°N", lonStr: "80.95°E", tzStr: "Asia/Kolkata", shift: 3 },
+      "pune": { label: "Pune", lat: 18.5204, lng: 73.8567, latStr: "18.52°N", lonStr: "73.86°E", tzStr: "Asia/Kolkata", shift: 1 },
+      "chennai": { label: "Chennai", lat: 13.0827, lng: 80.2707, latStr: "13.08°N", lonStr: "80.27°E", tzStr: "Asia/Kolkata", shift: 3 }
     };
 
     const CHALDEAN_MAP = {
@@ -709,14 +709,14 @@
       const code = key.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
       const shift = (code % 6) + 1;
       const latVal = Number((12 + (code % 24)).toFixed(2));
-      const lonVal = Number((70 + (code % 22)).toFixed(2));
+      const lngVal = Number((70 + (code % 22)).toFixed(2));
       return {
         label: raw || "Custom Place",
         lat: latVal,
-        lon: lonVal,
+        lng: lngVal,
         latStr: `${latVal}°N`,
-        lonStr: `${lonVal}°E`,
-        tz: 5.5,
+        lonStr: `${lngVal}°E`,
+        tzStr: "Asia/Kolkata",
         shift
       };
     }
@@ -792,13 +792,13 @@
     }
 
     async function fetchFreeApiChart(dobStr, timeStr, placeInfo, apiKey, apiUrl, fallbackLagna, fallbackPlanets) {
-      const cleanUrl = (apiUrl || "").trim();
+      const cleanUrl = (apiUrl || "https://api.freeastroapi.com/api/v2/vedic/chart").trim();
       const cleanKey = (apiKey || "").trim();
-      if (!cleanUrl || !cleanKey) {
+      if (!cleanKey) {
         return {
           lagnaRashi: fallbackLagna,
           planetsByHouse: fallbackPlanets,
-          sourceText: "Local Fallback (API Key/URL khali)"
+          sourceText: "Local Fallback (API Key enter karein)"
         };
       }
 
@@ -813,19 +813,21 @@
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "x-api-key": cleanKey,
-            "Authorization": `Bearer ${cleanKey}`
+            "x-api-key": cleanKey
           },
           body: JSON.stringify({
             year: yy || 1992,
             month: mm || 5,
-            date: dd || 15,
-            hours: hh || 0,
-            minutes: min || 0,
-            seconds: 0,
-            latitude: placeInfo.lat,
-            longitude: placeInfo.lon,
-            timezone: placeInfo.tz
+            day: dd || 15,
+            hour: hh || 0,
+            minute: min || 0,
+            city: placeInfo.label,
+            lat: placeInfo.lat,
+            lng: placeInfo.lng,
+            tz_str: placeInfo.tzStr,
+            ayanamsha: "lahiri",
+            house_system: "whole_sign",
+            node_type: "mean"
           }),
           signal: controller.signal
         });
@@ -838,49 +840,33 @@
         const placement = {};
         for (let h = 1; h <= 12; h++) placement[h] = [];
 
-        let apiLagna = fallbackLagna;
+        const ascSign = parseInt(data?.ascendant?.sign_id, 10);
+        const apiLagna = (ascSign >= 1 && ascSign <= 12) ? ascSign : fallbackLagna;
+
         const shortCode = {
           Sun: "Su", Moon: "Mo", Mars: "Ma", Mercury: "Me",
-          Jupiter: "Ju", Venus: "Ve", Saturn: "Sa", Rahu: "Ra", Ketu: "Ke",
-          Ascendant: "Asc"
+          Jupiter: "Ju", Venus: "Ve", Saturn: "Sa", Rahu: "Ra", Ketu: "Ke"
         };
 
-        if (Array.isArray(data)) {
-          data.forEach(p => {
-            const pName = p.name || p.planet || "";
-            const hNum = parseInt(p.house || p.house_number, 10);
-            const sNum = parseInt(p.sign || p.rashi || p.current_sign, 10);
-            if (/ascendant|lagna/i.test(pName) && sNum >= 1 && sNum <= 12) {
-              apiLagna = sNum;
-            } else if (hNum >= 1 && hNum <= 12 && pName) {
-              placement[hNum].push(shortCode[pName] || pName.slice(0, 2));
-            }
-          });
-        } else if (data && typeof data === "object") {
-          const payload = data.output || data.data || data;
-          Object.entries(payload).forEach(([k, v]) => {
-            if (!v || typeof v !== "object") return;
-            const hNum = parseInt(v.house || v.house_number, 10);
-            const sNum = parseInt(v.sign || v.rashi || v.current_sign, 10);
-            if (/ascendant|lagna/i.test(k) && sNum >= 1 && sNum <= 12) {
-              apiLagna = sNum;
-            } else if (hNum >= 1 && hNum <= 12) {
-              placement[hNum].push(shortCode[k] || k.slice(0, 2));
-            }
-          });
-        }
+        const planetList = Array.isArray(data?.planets) ? data.planets : [];
+        planetList.forEach(p => {
+          const hNum = parseInt(p.house, 10);
+          if (hNum >= 1 && hNum <= 12 && p.name) {
+            placement[hNum].push(shortCode[p.name] || p.name.slice(0, 2));
+          }
+        });
 
         const hasAnyPlanet = Object.values(placement).some(arr => arr.length > 0);
         return {
           lagnaRashi: apiLagna,
           planetsByHouse: hasAnyPlanet ? placement : fallbackPlanets,
-          sourceText: hasAnyPlanet ? "Live Free API Data" : "Local Fallback (Response format different)"
+          sourceText: hasAnyPlanet ? "Live FreeAstroAPI Chart" : "Local Fallback (Empty planet list)"
         };
       } catch (err) {
         return {
           lagnaRashi: fallbackLagna,
           planetsByHouse: fallbackPlanets,
-          sourceText: `Local Fallback (${err.name === "AbortError" ? "Timeout" : "API unreachable"})`
+          sourceText: `Local Fallback (${err.name === "AbortError" ? "Timeout" : "CORS / Key / Network"})`
         };
       } finally {
         clearTimeout(timer);
@@ -1006,7 +992,7 @@
 
       let statusText = "Mode: Local Calculation active (no external request).";
       if (apiSourceMode === "api") {
-        document.getElementById("apiStatusNote").textContent = "Free API se data fetch ho raha hai...";
+        document.getElementById("apiStatusNote").textContent = "FreeAstroAPI se data fetch ho raha hai...";
         const apiResult = await fetchFreeApiChart(
           dob, time, placeInfo, apiKey, apiUrl, lagnaRashi, planetsByHouse
         );
@@ -1113,8 +1099,8 @@
       document.getElementById("manualLagnaWrap").style.display = "none";
       document.getElementById("apiSourceMode").value = "local";
       document.getElementById("apiUrlWrap").style.display = "none";
-      document.getElementById("apiKeyInput").value = "";
-      document.getElementById("apiUrlInput").value = "";
+      document.getElementById("apiKeyInput").value = "181eda1502255bbc1d41ec2336c77b5531c553764dd64519e0d6bf58902a22fc";
+      document.getElementById("apiUrlInput").value = "https://api.freeastroapi.com/api/v2/vedic/chart";
       recalculateAll();
     });
 
