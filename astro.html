@@ -313,7 +313,7 @@
 
     .kundli-wrap {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 16px;
       align-items: start;
     }
@@ -337,37 +337,37 @@
 
     .house-shape {
       fill: transparent;
-      stroke: rgba(212, 175, 55, 0.45);
-      stroke-width: 1.2;
+      stroke: rgba(212, 175, 55, 0.55);
+      stroke-width: 1.3;
       cursor: pointer;
       transition: fill 0.15s ease;
     }
 
     .house-shape:hover {
-      fill: rgba(212, 175, 55, 0.14);
+      fill: rgba(212, 175, 55, 0.16);
     }
 
     .house-shape.fifth-house {
-      fill: rgba(212, 175, 55, 0.16);
+      fill: rgba(212, 175, 55, 0.24);
       stroke: var(--gold-bright);
-      stroke-width: 2;
+      stroke-width: 2.3;
     }
 
     .house-shape.selected {
-      fill: rgba(243, 210, 106, 0.25);
+      fill: rgba(243, 210, 106, 0.32);
       stroke: #fff3b0;
-      stroke-width: 2.2;
+      stroke-width: 2.5;
     }
 
     .rashi-num {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       fill: var(--gold-bright);
       pointer-events: none;
     }
 
     .planet-txt {
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 600;
       fill: var(--text-main);
       pointer-events: none;
@@ -428,7 +428,7 @@
         <form id="astroForm" class="form-grid">
           <div class="field full">
             <label for="fullName">Poora Naam (Name Ank 1–9)</label>
-            <input type="text" id="fullName" value="Rajesh Mishra" placeholder="Apna naam likhein" required />
+            <input type="text" id="fullName" value="" placeholder="Apna naam likhein" required />
           </div>
 
           <div class="field">
@@ -489,11 +489,30 @@
             </select>
           </div>
 
+          <div class="field">
+            <label for="apiSourceMode">Kundli Data Source</label>
+            <select id="apiSourceMode">
+              <option value="local" selected>Local Calculation (Instant / Offline)</option>
+              <option value="api">Free Astrology API (Live Fetch + Fallback)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="apiKeyInput">Free API Key (Optional)</label>
+            <input type="password" id="apiKeyInput" placeholder="Free API key (optional)" />
+          </div>
+
+          <div class="field full" id="apiUrlWrap" style="display: none;">
+            <label for="apiUrlInput">API Endpoint URL (JSON POST)</label>
+            <input type="url" id="apiUrlInput" placeholder="https://json.freeastrologyapi.com/planets" />
+          </div>
+
           <div class="field full">
             <div class="btn-row">
               <button type="submit" class="btn-gold">Calculate Ank & Kundli</button>
               <button type="button" id="resetBtn" class="btn-outline">Reset Default</button>
             </div>
+            <p class="small-note" id="apiStatusNote">Mode: Local Calculation active (no external request).</p>
           </div>
         </form>
 
@@ -594,35 +613,30 @@
         <div class="card">
           <div class="card-title">
             <span>North Indian Kundli Chart (DOB & Place Adharit)</span>
-            <span class="badge-pill">5th Bhav Highlighted</span>
+            <span class="badge-pill" id="fifthHighlightBadge">5th Bhav (H5) Highlighted</span>
           </div>
 
           <div class="kundli-wrap">
             <svg id="kundliSvg" class="kundli-svg" viewBox="0 0 400 400" role="img" aria-label="North Indian Kundli Chart">
-              <rect x="4" y="4" width="392" height="392" fill="none" stroke="#d4af37" stroke-width="2" />
-              <line x1="4" y1="4" x2="396" y2="396" stroke="#d4af37" stroke-width="1.3" />
-              <line x1="396" y1="4" x2="4" y2="396" stroke="#d4af37" stroke-width="1.3" />
-              <polygon points="200,4 396,200 200,396 4,200" fill="none" stroke="#d4af37" stroke-width="1.5" />
-
-              <polygon id="h-1" class="house-shape" points="200,4 300,104 200,200 100,104" />
-              <polygon id="h-2" class="house-shape" points="100,104 200,200 104,300 4,200" />
-              <polygon id="h-3" class="house-shape" points="4,200 104,300 4,396" />
-              <polygon id="h-4" class="house-shape" points="104,300 200,200 300,300 200,396" />
-              <polygon id="h-5" class="house-shape fifth-house" points="200,200 300,104 396,200 300,300" />
-              <polygon id="h-6" class="house-shape" points="300,104 396,4 396,200" />
-              <polygon id="h-7" class="house-shape" points="200,4 396,4 300,104" />
-              <polygon id="h-8" class="house-shape" points="300,300 396,200 396,396" />
-              <polygon id="h-9" class="house-shape" points="200,396 300,300 396,396" />
-              <polygon id="h-10" class="house-shape" points="4,396 104,300 200,396" />
-              <polygon id="h-11" class="house-shape" points="4,200 104,300 4,396" />
-              <polygon id="h-12" class="house-shape" points="4,4 100,104 4,200" />
+              <polygon id="h-1" class="house-shape" points="200,10 300,105 200,200 100,105" />
+              <polygon id="h-2" class="house-shape" points="10,10 200,10 100,105" />
+              <polygon id="h-3" class="house-shape" points="10,10 100,105 10,200" />
+              <polygon id="h-4" class="house-shape" points="100,105 200,200 100,295 10,200" />
+              <polygon id="h-5" class="house-shape fifth-house" points="10,200 100,295 10,390" />
+              <polygon id="h-6" class="house-shape" points="100,295 200,390 10,390" />
+              <polygon id="h-7" class="house-shape" points="200,200 300,295 200,390 100,295" />
+              <polygon id="h-8" class="house-shape" points="300,295 390,390 200,390" />
+              <polygon id="h-9" class="house-shape" points="390,200 390,390 300,295" />
+              <polygon id="h-10" class="house-shape" points="300,105 390,200 300,295 200,200" />
+              <polygon id="h-11" class="house-shape" points="390,10 390,200 300,105" />
+              <polygon id="h-12" class="house-shape" points="200,10 390,10 300,105" />
 
               <g id="kundliLabels"></g>
             </svg>
 
             <div class="inspector-box" id="houseInspector">
               <h4 style="color: var(--gold-bright); margin-bottom: 6px;">Bhav (House) Vivaran</h4>
-              <p class="small-note" style="margin-top: 0;">Kundli ke kisi bhi bhav par click karke uski rashi, swami, aur graha dekhein.</p>
+              <p class="small-note" style="margin-top: 0;">Kundli ke kisi bhi bhav (H1–H12) par click karke uski rashi, swami, aur graha dekhein.</p>
               <div id="houseDetailContent" style="margin-top: 10px; font-size: 0.86rem;"></div>
             </div>
           </div>
@@ -645,17 +659,17 @@
     };
 
     const CITY_COORDS = {
-      "mumbai": { label: "Mumbai", lat: "19.08°N", lon: "72.88°E", shift: 1 },
-      "new delhi": { label: "New Delhi", lat: "28.61°N", lon: "77.21°E", shift: 2 },
-      "delhi": { label: "Delhi", lat: "28.61°N", lon: "77.21°E", shift: 2 },
-      "varanasi": { label: "Varanasi", lat: "25.32°N", lon: "82.97°E", shift: 3 },
-      "jaipur": { label: "Jaipur", lat: "26.91°N", lon: "75.79°E", shift: 2 },
-      "kolkata": { label: "Kolkata", lat: "22.57°N", lon: "88.36°E", shift: 4 },
-      "bengaluru": { label: "Bengaluru", lat: "12.97°N", lon: "77.59°E", shift: 2 },
-      "ahmedabad": { label: "Ahmedabad", lat: "23.02°N", lon: "72.57°E", shift: 1 },
-      "lucknow": { label: "Lucknow", lat: "26.85°N", lon: "80.95°E", shift: 3 },
-      "pune": { label: "Pune", lat: "18.52°N", lon: "73.86°E", shift: 1 },
-      "chennai": { label: "Chennai", lat: "13.08°N", lon: "80.27°E", shift: 3 }
+      "mumbai": { label: "Mumbai", lat: 19.076, lon: 72.8777, latStr: "19.08°N", lonStr: "72.88°E", tz: 5.5, shift: 1 },
+      "new delhi": { label: "New Delhi", lat: 28.6139, lon: 77.209, latStr: "28.61°N", lonStr: "77.21°E", tz: 5.5, shift: 2 },
+      "delhi": { label: "Delhi", lat: 28.6139, lon: 77.209, latStr: "28.61°N", lonStr: "77.21°E", tz: 5.5, shift: 2 },
+      "varanasi": { label: "Varanasi", lat: 25.3176, lon: 82.9739, latStr: "25.32°N", lonStr: "82.97°E", tz: 5.5, shift: 3 },
+      "jaipur": { label: "Jaipur", lat: 26.9124, lon: 75.7873, latStr: "26.91°N", lonStr: "75.79°E", tz: 5.5, shift: 2 },
+      "kolkata": { label: "Kolkata", lat: 22.5726, lon: 88.3639, latStr: "22.57°N", lonStr: "88.36°E", tz: 5.5, shift: 4 },
+      "bengaluru": { label: "Bengaluru", lat: 12.9716, lon: 77.5946, latStr: "12.97°N", lonStr: "77.59°E", tz: 5.5, shift: 2 },
+      "ahmedabad": { label: "Ahmedabad", lat: 23.0225, lon: 72.5714, latStr: "23.02°N", lonStr: "72.57°E", tz: 5.5, shift: 1 },
+      "lucknow": { label: "Lucknow", lat: 26.8467, lon: 80.9462, latStr: "26.85°N", lonStr: "80.95°E", tz: 5.5, shift: 3 },
+      "pune": { label: "Pune", lat: 18.5204, lon: 73.8567, latStr: "18.52°N", lonStr: "73.86°E", tz: 5.5, shift: 1 },
+      "chennai": { label: "Chennai", lat: 13.0827, lon: 80.2707, latStr: "13.08°N", lonStr: "80.27°E", tz: 5.5, shift: 3 }
     };
 
     const CHALDEAN_MAP = {
@@ -684,6 +698,7 @@
     let customRules = JSON.parse(JSON.stringify(DEFAULT_RULES));
     let selectedHouse = 5;
     let currentChartData = null;
+    let calcSeq = 0;
 
     function getPlaceInfo(placeStr) {
       const raw = (placeStr || "Mumbai").trim();
@@ -693,12 +708,15 @@
       }
       const code = key.split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
       const shift = (code % 6) + 1;
-      const latVal = (12 + (code % 24)).toFixed(2);
-      const lonVal = (70 + (code % 22)).toFixed(2);
+      const latVal = Number((12 + (code % 24)).toFixed(2));
+      const lonVal = Number((70 + (code % 22)).toFixed(2));
       return {
         label: raw || "Custom Place",
-        lat: `${latVal}°N`,
-        lon: `${lonVal}°E`,
+        lat: latVal,
+        lon: lonVal,
+        latStr: `${latVal}°N`,
+        lonStr: `${lonVal}°E`,
+        tz: 5.5,
         shift
       };
     }
@@ -755,7 +773,7 @@
       return match || customRules[1];
     }
 
-    function buildPlanetsByHouse(mulank, bhagyank, nameAnk, mobileAnk) {
+    function buildLocalPlanetsByHouse(mulank, bhagyank, nameAnk, mobileAnk) {
       const placement = {};
       for (let h = 1; h <= 12; h++) placement[h] = [];
 
@@ -773,19 +791,115 @@
       return placement;
     }
 
+    async function fetchFreeApiChart(dobStr, timeStr, placeInfo, apiKey, apiUrl, fallbackLagna, fallbackPlanets) {
+      const cleanUrl = (apiUrl || "").trim();
+      const cleanKey = (apiKey || "").trim();
+      if (!cleanUrl || !cleanKey) {
+        return {
+          lagnaRashi: fallbackLagna,
+          planetsByHouse: fallbackPlanets,
+          sourceText: "Local Fallback (API Key/URL khali)"
+        };
+      }
+
+      const [yy, mm, dd] = (dobStr || "1992-05-15").split("-").map(Number);
+      const [hh, min] = (timeStr || "08:30").split(":").map(Number);
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+
+      try {
+        const res = await fetch(cleanUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": cleanKey,
+            "Authorization": `Bearer ${cleanKey}`
+          },
+          body: JSON.stringify({
+            year: yy || 1992,
+            month: mm || 5,
+            date: dd || 15,
+            hours: hh || 0,
+            minutes: min || 0,
+            seconds: 0,
+            latitude: placeInfo.lat,
+            longitude: placeInfo.lon,
+            timezone: placeInfo.tz
+          }),
+          signal: controller.signal
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        const placement = {};
+        for (let h = 1; h <= 12; h++) placement[h] = [];
+
+        let apiLagna = fallbackLagna;
+        const shortCode = {
+          Sun: "Su", Moon: "Mo", Mars: "Ma", Mercury: "Me",
+          Jupiter: "Ju", Venus: "Ve", Saturn: "Sa", Rahu: "Ra", Ketu: "Ke",
+          Ascendant: "Asc"
+        };
+
+        if (Array.isArray(data)) {
+          data.forEach(p => {
+            const pName = p.name || p.planet || "";
+            const hNum = parseInt(p.house || p.house_number, 10);
+            const sNum = parseInt(p.sign || p.rashi || p.current_sign, 10);
+            if (/ascendant|lagna/i.test(pName) && sNum >= 1 && sNum <= 12) {
+              apiLagna = sNum;
+            } else if (hNum >= 1 && hNum <= 12 && pName) {
+              placement[hNum].push(shortCode[pName] || pName.slice(0, 2));
+            }
+          });
+        } else if (data && typeof data === "object") {
+          const payload = data.output || data.data || data;
+          Object.entries(payload).forEach(([k, v]) => {
+            if (!v || typeof v !== "object") return;
+            const hNum = parseInt(v.house || v.house_number, 10);
+            const sNum = parseInt(v.sign || v.rashi || v.current_sign, 10);
+            if (/ascendant|lagna/i.test(k) && sNum >= 1 && sNum <= 12) {
+              apiLagna = sNum;
+            } else if (hNum >= 1 && hNum <= 12) {
+              placement[hNum].push(shortCode[k] || k.slice(0, 2));
+            }
+          });
+        }
+
+        const hasAnyPlanet = Object.values(placement).some(arr => arr.length > 0);
+        return {
+          lagnaRashi: apiLagna,
+          planetsByHouse: hasAnyPlanet ? placement : fallbackPlanets,
+          sourceText: hasAnyPlanet ? "Live Free API Data" : "Local Fallback (Response format different)"
+        };
+      } catch (err) {
+        return {
+          lagnaRashi: fallbackLagna,
+          planetsByHouse: fallbackPlanets,
+          sourceText: `Local Fallback (${err.name === "AbortError" ? "Timeout" : "API unreachable"})`
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     const HOUSE_COORDS = {
-      1:  { rx: 200, ry: 56,  px: 200, py: 82 },
-      2:  { rx: 105, ry: 112, px: 105, py: 132 },
-      3:  { rx: 45,  ry: 162, px: 45,  py: 180 },
-      4:  { rx: 102, ry: 204, px: 102, py: 222 },
-      5:  { rx: 45,  ry: 245, px: 45,  py: 264 },
-      6:  { rx: 105, ry: 298, px: 105, py: 318 },
-      7:  { rx: 200, ry: 344, px: 200, py: 364 },
-      8:  { rx: 295, ry: 298, px: 295, py: 318 },
-      9:  { rx: 355, ry: 245, px: 355, py: 264 },
-      10: { rx: 298, ry: 204, px: 298, py: 222 },
-      11: { rx: 355, ry: 162, px: 355, py: 180 },
-      12: { rx: 295, ry: 112, px: 295, py: 132 }
+      1:  { rx: 200, ry: 95,  px: 200, py: 118 },
+      2:  { rx: 105, ry: 42,  px: 105, py: 58  },
+      3:  { rx: 42,  ry: 105, px: 42,  py: 122 },
+      4:  { rx: 95,  ry: 196, px: 95,  py: 214 },
+      5:  { rx: 42,  ry: 292, px: 42,  py: 310 },
+      6:  { rx: 105, ry: 356, px: 105, py: 372 },
+      7:  { rx: 200, ry: 288, px: 200, py: 308 },
+      8:  { rx: 295, ry: 356, px: 295, py: 372 },
+      9:  { rx: 358, ry: 292, px: 358, py: 310 },
+      10: { rx: 305, ry: 196, px: 305, py: 214 },
+      11: { rx: 358, ry: 105, px: 358, py: 122 },
+      12: { rx: 295, ry: 42,  px: 295, py: 58  }
     };
 
     function renderKundliChart(chartData) {
@@ -802,7 +916,7 @@
         rTxt.setAttribute("y", c.ry);
         rTxt.setAttribute("text-anchor", "middle");
         rTxt.setAttribute("class", "rashi-num");
-        rTxt.textContent = `H${h} · R${rashiNum}`;
+        rTxt.textContent = h === 5 ? `H5★ · R${rashiNum}` : `H${h} · R${rashiNum}`;
         labelsGroup.appendChild(rTxt);
 
         const pTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -834,11 +948,11 @@
 
       const box = document.getElementById("houseDetailContent");
       box.innerHTML = `
-        <p><strong>Bhav:</strong> ${houseNum}th House ${houseNum === 5 ? '<span style="color:#f3d26a;">(Ishta Devta Bhav)</span>' : ''}</p>
+        <p><strong>Bhav:</strong> ${houseNum}th House ${houseNum === 5 ? '<span style="color:#f3d26a;">★ (Ishta Devta Bhav)</span>' : ''}</p>
         <p><strong>Rashi:</strong> ${rashiNum} — ${rashiName}</p>
         <p><strong>Rashi Swami:</strong> ${lordName}</p>
         <p><strong>Sambandhit Devta:</strong> ${rule.devta}</p>
-        <p><strong>Janam Sthan:</strong> ${currentChartData.placeInfo.label} (${currentChartData.placeInfo.lat}, ${currentChartData.placeInfo.lon})</p>
+        <p><strong>Janam Sthan:</strong> ${currentChartData.placeInfo.label} (${currentChartData.placeInfo.latStr}, ${currentChartData.placeInfo.lonStr})</p>
         <p><strong>Graha Sthiti:</strong> ${planets.length ? planets.join(", ") : "Koi graha nahi"}</p>
       `;
     }
@@ -858,7 +972,8 @@
       });
     }
 
-    function recalculateAll() {
+    async function recalculateAll() {
+      const seq = ++calcSeq;
       const name = document.getElementById("fullName").value.trim();
       const mobile = document.getElementById("mobileNo").value.trim();
       const dob = document.getElementById("dobInput").value;
@@ -866,6 +981,9 @@
       const place = document.getElementById("placeOfBirth").value.trim();
       const mode = document.getElementById("lagnaMode").value;
       const manualLagna = document.getElementById("manualLagna").value;
+      const apiSourceMode = document.getElementById("apiSourceMode").value;
+      const apiKey = document.getElementById("apiKeyInput").value;
+      const apiUrl = document.getElementById("apiUrlInput").value;
 
       const placeInfo = getPlaceInfo(place);
       const nameRes = calcNameAnk(name);
@@ -878,13 +996,36 @@
       const mulankRes = reduceToSingleDigit(dayNum);
       const bhagyankRes = calcDigitStringAnk(allDobDigits);
 
-      const lagnaRashi = computeLagnaRashi(dob, time, place, mode, manualLagna);
+      let lagnaRashi = computeLagnaRashi(dob, time, place, mode, manualLagna);
+      let planetsByHouse = buildLocalPlanetsByHouse(
+        mulankRes.value,
+        bhagyankRes.value,
+        nameRes.value,
+        mobileRes.value
+      );
+
+      let statusText = "Mode: Local Calculation active (no external request).";
+      if (apiSourceMode === "api") {
+        document.getElementById("apiStatusNote").textContent = "Free API se data fetch ho raha hai...";
+        const apiResult = await fetchFreeApiChart(
+          dob, time, placeInfo, apiKey, apiUrl, lagnaRashi, planetsByHouse
+        );
+        if (seq !== calcSeq) return;
+        if (mode !== "manual") {
+          lagnaRashi = apiResult.lagnaRashi;
+        }
+        planetsByHouse = apiResult.planetsByHouse;
+        statusText = `Status: ${apiResult.sourceText}.`;
+      }
+
+      if (seq !== calcSeq) return;
+
       const fifthRashi = getHouseRashi(lagnaRashi, 5);
       const fifthLord = RASHI_LORD_MAP[fifthRashi];
       const fifthRule = findRuleByGraha(fifthLord);
-
       const mulankRule = customRules[mulankRes.value] || customRules[1];
 
+      document.getElementById("apiStatusNote").textContent = statusText;
       document.getElementById("nameAnkVal").textContent = nameRes.value;
       document.getElementById("nameAnkTrace").textContent = nameRes.trace;
 
@@ -902,7 +1043,8 @@
       document.getElementById("fifthHouseInfo").textContent = `5th Bhav Rashi ${fifthRashi} (${RASHI_NAMES[fifthRashi]}) · Swami: ${fifthLord}`;
 
       document.getElementById("lagnaSummaryVal").textContent = `${placeInfo.label} · Lagna ${lagnaRashi} (${RASHI_NAMES[lagnaRashi]})`;
-      document.getElementById("placeCoordsSub").textContent = `${placeInfo.lat}, ${placeInfo.lon} · 5th Bhav: ${fifthRashi} (${RASHI_NAMES[fifthRashi]})`;
+      document.getElementById("placeCoordsSub").textContent = `${placeInfo.latStr}, ${placeInfo.lonStr} · 5th Bhav: ${fifthRashi} (${RASHI_NAMES[fifthRashi]})`;
+      document.getElementById("fifthHighlightBadge").textContent = `5th Bhav (H5★) · Rashi ${fifthRashi} (${RASHI_NAMES[fifthRashi]})`;
 
       renderTags("mitraList", mulankRule.mitra, "tag-mitra");
       renderTags("dushmanList", mulankRule.dushman, "tag-dushman");
@@ -913,12 +1055,7 @@
       currentChartData = {
         lagnaRashi,
         placeInfo,
-        planetsByHouse: buildPlanetsByHouse(
-          mulankRes.value,
-          bhagyankRes.value,
-          nameRes.value,
-          mobileRes.value
-        )
+        planetsByHouse
       };
 
       renderKundliChart(currentChartData);
@@ -950,24 +1087,34 @@
       recalculateAll();
     });
 
-    ["fullName", "mobileNo", "dobInput", "birthTime", "placeOfBirth", "lagnaMode", "manualLagna"].forEach(id => {
+    ["fullName", "mobileNo", "dobInput", "birthTime", "placeOfBirth", "lagnaMode", "manualLagna", "apiSourceMode", "apiKeyInput", "apiUrlInput"].forEach(id => {
       document.getElementById(id).addEventListener("input", () => {
         if (id === "lagnaMode") {
           const isManual = document.getElementById("lagnaMode").value === "manual";
           document.getElementById("manualLagnaWrap").style.display = isManual ? "flex" : "none";
         }
-        recalculateAll();
+        if (id === "apiSourceMode") {
+          const isApi = document.getElementById("apiSourceMode").value === "api";
+          document.getElementById("apiUrlWrap").style.display = isApi ? "flex" : "none";
+        }
+        if (id !== "apiKeyInput" && id !== "apiUrlInput") {
+          recalculateAll();
+        }
       });
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
-      document.getElementById("fullName").value = "Rajesh Mishra";
+      document.getElementById("fullName").value = "";
       document.getElementById("mobileNo").value = "9876543210";
       document.getElementById("dobInput").value = "1992-05-15";
       document.getElementById("birthTime").value = "08:30";
       document.getElementById("placeOfBirth").value = "Mumbai";
       document.getElementById("lagnaMode").value = "auto";
       document.getElementById("manualLagnaWrap").style.display = "none";
+      document.getElementById("apiSourceMode").value = "local";
+      document.getElementById("apiUrlWrap").style.display = "none";
+      document.getElementById("apiKeyInput").value = "";
+      document.getElementById("apiUrlInput").value = "";
       recalculateAll();
     });
 
