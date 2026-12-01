@@ -32,7 +32,7 @@
       font-family: 'Inter', sans-serif;
       line-height: 1.55;
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
     }
 
     h1, h2, h3, .brand-font {
@@ -397,6 +397,79 @@
       color: var(--text-muted);
       margin-top: 8px;
     }
+
+    /* Bottom Hindi Kundli Report Section */
+    .report-section {
+      margin-top: 24px;
+    }
+
+    .report-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .report-subgrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .report-box {
+      background: rgba(12, 10, 6, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .report-box h4 {
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+    }
+
+    table.hindi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 760px;
+    }
+
+    table.hindi-table th,
+    table.hindi-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.hindi-table th {
+      background: #1b160e;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    table.hindi-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .empty-report-msg {
+      background: rgba(27, 22, 14, 0.7);
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
@@ -643,6 +716,19 @@
         </div>
       </section>
     </div>
+
+    <!-- Bottom Hindi Kundli Report Box (API Connected Live Data) -->
+    <section class="card report-section" id="hindiReportSection">
+      <div class="card-title">
+        <span>संपूर्ण हिंदी कुंडली रिपोर्ट (API डेटा आधारित)</span>
+        <span class="badge-pill" id="hindiReportBadge">API प्रतीक्षारत</span>
+      </div>
+      <div id="hindiReportBody">
+        <div class="empty-report-msg">
+          जब <strong>Kundli Data Source → FreeAstroAPI V2</strong> से लाइव डेटा सफलतापूर्वक कनेक्ट होगा, तब यहाँ 12 घरों की राशि, स्वामी, स्थिति, युति, उच्च/नीच, 1–3–5 भाव के देवता/गण, डिग्री, जन्म नक्षत्र और उससे छठा नक्षत्र की पूरी हिंदी रिपोर्ट दिखेगी।
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -652,11 +738,51 @@
       9: "Dhanu", 10: "Makar", 11: "Kumbh", 12: "Meen"
     };
 
+    const RASHI_HINDI = {
+      1: "मेष", 2: "वृषभ", 3: "मिथुन", 4: "कर्क",
+      5: "सिंह", 6: "कन्या", 7: "तुला", 8: "वृश्चिक",
+      9: "धनु", 10: "मकर", 11: "कुंभ", 12: "मीन"
+    };
+
     const RASHI_LORD_MAP = {
       1: "Mangal", 2: "Shukra", 3: "Budh", 4: "Chandra",
       5: "Surya", 6: "Budh", 7: "Shukra", 8: "Mangal",
       9: "Guru", 10: "Shani", 11: "Shani", 12: "Guru"
     };
+
+    const GRAHA_HINDI_MAP = {
+      Sun: "सूर्य", Surya: "सूर्य",
+      Moon: "चंद्र", Chandra: "चंद्र",
+      Mars: "मंगल", Mangal: "मंगल",
+      Mercury: "बुध", Budh: "बुध",
+      Jupiter: "गुरु", Guru: "गुरु",
+      Venus: "शुक्र", Shukra: "शुक्र",
+      Saturn: "शनि", Shani: "शनि",
+      Rahu: "राहु",
+      Ketu: "केतु"
+    };
+
+    const EXALTATION_SIGN = {
+      सूर्य: 1, चंद्र: 2, मंगल: 10, बुध: 6, गुरु: 4, शुक्र: 12, शनि: 7, राहु: 2, केतु: 8
+    };
+
+    const DEBILITATION_SIGN = {
+      सूर्य: 7, चंद्र: 8, मंगल: 4, बुध: 12, गुरु: 10, शुक्र: 6, शनि: 1, राहु: 8, केतु: 2
+    };
+
+    const GRAHA_GAN_HINDI = {
+      सूर्य: "देव गण", चंद्र: "देव गण", मंगल: "देव गण", बुध: "देव गण", गुरु: "देव गण",
+      शुक्र: "दानव / असुर गण (पारंपरिक वर्ग)", शनि: "दानव / असुर गण (पारंपरिक वर्ग)",
+      राहु: "दानव / असुर गण (पारंपरिक वर्ग)", केतु: "दानव / असुर गण (पारंपरिक वर्ग)"
+    };
+
+    const NAKSHATRA_27_HINDI = [
+      "अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृगशिरा", "आर्द्रा",
+      "पुनर्वसु", "पुष्य", "आश्लेषा", "मघा", "पूर्वा फाल्गुनी", "उत्तरा फाल्गुनी",
+      "हस्त", "चित्रा", "स्वाति", "विशाखा", "अनुराधा", "ज्येष्ठा",
+      "मूल", "पूर्वाषाढ़ा", "उत्तराषाढ़ा", "श्रवण", "धनिष्ठा", "शतभिषा",
+      "पूर्व भाद्रपद", "उत्तर भाद्रपद", "रेवती"
+    ];
 
     const CITY_COORDS = {
       "mumbai": { label: "Mumbai", lat: 19.076, lng: 72.8777, latStr: "19.08°N", lonStr: "72.88°E", tzStr: "Asia/Kolkata", shift: 1 },
@@ -791,6 +917,217 @@
       return placement;
     }
 
+    function formatDeg(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return "—";
+      return `${n.toFixed(2)}°`;
+    }
+
+    function getDignityHindi(hindiGraha, rashiNum) {
+      if (!hindiGraha || !rashiNum) return "—";
+      if (EXALTATION_SIGN[hindiGraha] === rashiNum) return `उच्च का (${RASHI_HINDI[rashiNum]})`;
+      if (DEBILITATION_SIGN[hindiGraha] === rashiNum) return `नीच का (${RASHI_HINDI[rashiNum]})`;
+      return `सामान्य (${RASHI_HINDI[rashiNum]})`;
+    }
+
+    function resolveNakshatraIndex(nakshatraObjOrStr, absDeg) {
+      if (nakshatraObjOrStr && typeof nakshatraObjOrStr === "object") {
+        const idNum = parseInt(nakshatraObjOrStr.id, 10);
+        if (idNum >= 1 && idNum <= 27) return idNum - 1;
+        if (nakshatraObjOrStr.name) {
+          const found = NAKSHATRA_27_HINDI.findIndex(n => nakshatraObjOrStr.name.toLowerCase().includes(n.toLowerCase()));
+          if (found >= 0) return found;
+        }
+      }
+      if (typeof nakshatraObjOrStr === "string" && nakshatraObjOrStr.trim()) {
+        const found = NAKSHATRA_27_HINDI.findIndex(n => nakshatraObjOrStr.toLowerCase().includes(n.toLowerCase()));
+        if (found >= 0) return found;
+      }
+      const deg = Number(absDeg);
+      if (!Number.isNaN(deg)) {
+        const span = 360 / 27;
+        return Math.floor((((deg % 360) + 360) % 360) / span) % 27;
+      }
+      return -1;
+    }
+
+    function renderHindiReport(apiMeta) {
+      const badge = document.getElementById("hindiReportBadge");
+      const body = document.getElementById("hindiReportBody");
+
+      if (!apiMeta || !apiMeta.isLiveApi) {
+        badge.textContent = "API प्रतीक्षारत";
+        body.innerHTML = `
+          <div class="empty-report-msg">
+            जब <strong>Kundli Data Source → FreeAstroAPI V2</strong> से लाइव डेटा सफलतापूर्वक कनेक्ट होगा, तब यहाँ 12 घरों की राशि, स्वामी, स्थिति, युति, उच्च/नीच, 1–3–5 भाव के देवता/गण, डिग्री, जन्म नक्षत्र और उससे छठा नक्षत्र की पूरी हिंदी रिपोर्ट दिखेगी।
+          </div>
+        `;
+        return;
+      }
+
+      badge.textContent = "API कनेक्टेड · लाइव हिंदी रिपोर्ट";
+
+      const lagnaRashi = apiMeta.lagnaRashi;
+      const planetDetails = apiMeta.planetDetails || [];
+
+      // Map each planet to its house and Hindi name
+      const houseToGrahaList = {};
+      const grahaLocationMap = {}; // hindiGraha -> { house, rashi }
+      for (let h = 1; h <= 12; h++) houseToGrahaList[h] = [];
+
+      planetDetails.forEach(p => {
+        const hNum = parseInt(p.house, 10);
+        const sNum = parseInt(p.sign_id, 10) || (hNum >= 1 && hNum <= 12 ? getHouseRashi(lagnaRashi, hNum) : 1);
+        const hName = GRAHA_HINDI_MAP[p.name] || p.name;
+        if (hNum >= 1 && hNum <= 12) {
+          houseToGrahaList[hNum].push({
+            hindiName: hName,
+            rawName: p.name,
+            rashi: sNum,
+            deg: p.degree_in_sign ?? p.absolute_degree,
+            nakshatra: p.nakshatra
+          });
+          grahaLocationMap[hName] = { house: hNum, rashi: sNum };
+        }
+      });
+
+      // Helper to find which houses are owned by a given Hindi graha
+      function getOwnedHouses(hindiGraha) {
+        const owned = [];
+        for (let h = 1; h <= 12; h++) {
+          const rNum = getHouseRashi(lagnaRashi, h);
+          const lordEng = RASHI_LORD_MAP[rNum];
+          const lordHin = GRAHA_HINDI_MAP[lordEng] || lordEng;
+          if (lordHin === hindiGraha) owned.push(h);
+        }
+        return owned;
+      }
+
+      // Build 12-house rows
+      const houseRowsHtml = Array.from({ length: 12 }, (_, idx) => {
+        const h = idx + 1;
+        const rNum = getHouseRashi(lagnaRashi, h);
+        const rHin = RASHI_HINDI[rNum];
+        const lordEng = RASHI_LORD_MAP[rNum];
+        const lordHin = GRAHA_HINDI_MAP[lordEng] || lordEng;
+
+        const lordLoc = grahaLocationMap[lordHin];
+        const lordHouse = lordLoc ? lordLoc.house : null;
+        const lordRashi = lordLoc ? lordLoc.rashi : rNum;
+
+        const whereText = lordHouse
+          ? `${lordHouse}वां घर (${RASHI_HINDI[lordRashi]})`
+          : `राशि ${rHin} (भाव विवरण API अनुसार)`;
+
+        // Co-occupants in the same house as lord
+        let conjunctionText = "—";
+        if (lordHouse) {
+          const coPlanets = (houseToGrahaList[lordHouse] || [])
+            .filter(item => item.hindiName !== lordHin)
+            .map(item => {
+              const owned = getOwnedHouses(item.hindiName);
+              const ownedStr = owned.length ? `${owned.join(", ")}वें घर का स्वामी` : "ग्रह";
+              return `${item.hindiName} (${ownedStr})`;
+            });
+          conjunctionText = coPlanets.length ? coPlanets.join(", ") : "कोई अन्य ग्रह नहीं";
+        }
+
+        const dignityText = getDignityHindi(lordHin, lordRashi);
+
+        return `
+          <tr>
+            <td><strong>${h}वां घर</strong>${h === 5 ? " ★" : ""}</td>
+            <td>${rNum} — ${rHin}</td>
+            <td>${lordHin}</td>
+            <td>${whereText}</td>
+            <td>${conjunctionText}</td>
+            <td>${dignityText}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Houses 1, 3, 5 summary
+      const keyHouses = [1, 3, 5].map(h => {
+        const rNum = getHouseRashi(lagnaRashi, h);
+        const rHin = RASHI_HINDI[rNum];
+        const lordEng = RASHI_LORD_MAP[rNum];
+        const lordHin = GRAHA_HINDI_MAP[lordEng] || lordEng;
+        const rule = findRuleByGraha(lordEng);
+        const ganHin = GRAHA_GAN_HINDI[lordHin] || "देव गण";
+        return `
+          <div style="margin-bottom: 8px;">
+            <strong>${h}वां घर (${rHin}):</strong> स्वामी <strong>${lordHin}</strong> · देवता: <strong>${rule.devta}</strong> · गण: <strong>${ganHin}</strong>
+          </div>
+        `;
+      }).join("");
+
+      // Degree, Birth Nakshatra & 6th Nakshatra
+      const ascObj = apiMeta.rawApiData?.ascendant || {};
+      const ascDegStr = formatDeg(ascObj.degree);
+
+      const moonObj = planetDetails.find(p => /moon|chandra/i.test(p.name || ""));
+      const refPlanet = moonObj || planetDetails[0] || {};
+      const refDegStr = formatDeg(refPlanet.degree_in_sign ?? refPlanet.absolute_degree);
+      const nakIdx = resolveNakshatraIndex(refPlanet.nakshatra || ascObj.nakshatra, refPlanet.absolute_degree);
+
+      let birthNakText = "API डेटा में उपलब्ध";
+      let sixthNakText = "—";
+      if (nakIdx >= 0) {
+        const birthNakName = NAKSHATRA_27_HINDI[nakIdx];
+        const sixthIdx = (nakIdx + 5) % 27;
+        const sixthNakName = NAKSHATRA_27_HINDI[sixthIdx];
+        const nakSourceLabel = moonObj ? "चंद्र (जन्म नक्षत्र संदर्भ)" : "लग्न/ग्रह संदर्भ";
+        birthNakText = `${birthNakName} (${nakSourceLabel})`;
+        sixthNakText = `${sixthNakName} (6वां नक्षत्र)`;
+      }
+
+      const planetDegList = planetDetails.length
+        ? planetDetails.map(p => {
+            const gHin = GRAHA_HINDI_MAP[p.name] || p.name;
+            const dStr = formatDeg(p.degree_in_sign ?? p.absolute_degree);
+            const hStr = p.house ? `${p.house}वां घर` : "";
+            return `<div><strong>${gHin}:</strong> ${dStr} ${hStr ? `(${hStr})` : ""}</div>`;
+          }).join("")
+        : "<div>API से ग्रह अंश प्राप्त हुए</div>";
+
+      body.innerHTML = `
+        <div class="table-wrap">
+          <table class="hindi-table">
+            <thead>
+              <tr>
+                <th>घर (भाव)</th>
+                <th>राशि</th>
+                <th>स्वामी</th>
+                <th>स्वामी कहाँ बैठा है</th>
+                <th>साथ में किस घर का स्वामी बैठा है</th>
+                <th>जिस राशि में है वहाँ उच्च का या नीच का</th>
+              </tr>
+            </thead>
+            <tbody>${houseRowsHtml}</tbody>
+          </table>
+        </div>
+
+        <div class="report-subgrid">
+          <div class="report-box">
+            <h4>1, 3 और 5वें घर की राशि के स्वामी, देवता और गण</h4>
+            ${keyHouses}
+          </div>
+
+          <div class="report-box">
+            <h4>डिग्री, जन्म नक्षत्र और छठा नक्षत्र</h4>
+            <p style="margin-bottom:6px;"><strong>लग्न डिग्री:</strong> ${ascDegStr} (${RASHI_HINDI[lagnaRashi] || ""})</p>
+            <p style="margin-bottom:6px;"><strong>संदर्भ डिग्री:</strong> ${refDegStr}</p>
+            <p style="margin-bottom:6px;"><strong>जन्म नक्षत्र:</strong> ${birthNakText}</p>
+            <p style="margin-bottom:10px;"><strong>उस नक्षत्र से छठा नक्षत्र:</strong> ${sixthNakText}</p>
+            <div style="font-size:0.82rem; color:var(--text-muted); border-top:1px solid rgba(212,175,55,0.16); padding-top:8px;">
+              <div style="color:var(--gold-bright); margin-bottom:4px;">ग्रह डिग्री विवरण:</div>
+              ${planetDegList}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     async function fetchFreeApiChart(dobStr, timeStr, placeInfo, apiKey, apiUrl, fallbackLagna, fallbackPlanets) {
       const cleanUrl = (apiUrl || "https://api.freeastroapi.com/api/v2/vedic/chart").trim();
       const cleanKey = (apiKey || "").trim();
@@ -798,7 +1135,10 @@
         return {
           lagnaRashi: fallbackLagna,
           planetsByHouse: fallbackPlanets,
-          sourceText: "Local Fallback (API Key enter karein)"
+          sourceText: "Local Fallback (API Key enter karein)",
+          isLiveApi: false,
+          planetDetails: [],
+          rawApiData: null
         };
       }
 
@@ -860,13 +1200,19 @@
         return {
           lagnaRashi: apiLagna,
           planetsByHouse: hasAnyPlanet ? placement : fallbackPlanets,
-          sourceText: hasAnyPlanet ? "Live FreeAstroAPI Chart" : "Local Fallback (Empty planet list)"
+          sourceText: hasAnyPlanet ? "Live FreeAstroAPI Chart" : "Local Fallback (Empty planet list)",
+          isLiveApi: Boolean(hasAnyPlanet),
+          planetDetails: planetList,
+          rawApiData: data
         };
       } catch (err) {
         return {
           lagnaRashi: fallbackLagna,
           planetsByHouse: fallbackPlanets,
-          sourceText: `Local Fallback (${err.name === "AbortError" ? "Timeout" : "CORS / Key / Network"})`
+          sourceText: `Local Fallback (${err.name === "AbortError" ? "Timeout" : "CORS / Key / Network"})`,
+          isLiveApi: false,
+          planetDetails: [],
+          rawApiData: null
         };
       } finally {
         clearTimeout(timer);
@@ -991,6 +1337,8 @@
       );
 
       let statusText = "Mode: Local Calculation active (no external request).";
+      let apiMeta = { isLiveApi: false };
+
       if (apiSourceMode === "api") {
         document.getElementById("apiStatusNote").textContent = "FreeAstroAPI se data fetch ho raha hai...";
         const apiResult = await fetchFreeApiChart(
@@ -1002,6 +1350,12 @@
         }
         planetsByHouse = apiResult.planetsByHouse;
         statusText = `Status: ${apiResult.sourceText}.`;
+        apiMeta = {
+          isLiveApi: apiResult.isLiveApi,
+          lagnaRashi,
+          planetDetails: apiResult.planetDetails,
+          rawApiData: apiResult.rawApiData
+        };
       }
 
       if (seq !== calcSeq) return;
@@ -1045,6 +1399,7 @@
       };
 
       renderKundliChart(currentChartData);
+      renderHindiReport(apiMeta);
     }
 
     function populateRuleSelector() {
