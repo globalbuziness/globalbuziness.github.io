@@ -596,7 +596,7 @@
           <span class="news-sync-tag" id="news-sync-status">Checking Sheet...</span>
         </div>
         <div class="live-desk-line" id="live-market-desk">
-          <strong>Live Market Desk:</strong> BTC, Gold, Silver, SENSEX, NIFTY, DOW aur NASDAQ ke rates Google Sheet se sync ho rahe hain.
+          <strong>Income, Portfolio &amp; Education:</strong> BTC, Gold, Silver, SENSEX, NIFTY, DOW aur NASDAQ ke rates Google Sheet se sync ho rahe hain.
         </div>
         <ul id="news-list" style="margin: 10px 0 0 0; padding-left: 18px; line-height: 1.75;">
           <li><strong>Market Update:</strong> Aaj ke live rates aur badlav upar ticker aur neeche cards mein dekhein.</li>
@@ -836,7 +836,7 @@
     })();
   </script>
 
- <!-- 2. Google Sheet Live Sync Script -->
+  <!-- 2. Google Sheet Live Sync Script -->
   <script>
     (function () {
       const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz_S07zF1Eozx-6ubUdn9fFDEjvo_9eB7zGwaci4dG2uCN6t7m-jLozYv22-tlpDE2S3w/exec";
@@ -956,7 +956,7 @@
 
             if (deskEl) {
               const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-              deskEl.innerHTML = `<strong>Live Market Desk:</strong> Google Sheet se ${validRows.length} assets ke latest rates sync ho chuke hain (Updated: ${nowTime}).`;
+              deskEl.innerHTML = `<strong>Income, Portfolio &amp; Education:</strong> Google Sheet se ${validRows.length} assets ke latest rates sync ho chuke hain (Updated: ${nowTime}).`;
             }
           }
 
@@ -1006,3 +1006,5 @@
       setInterval(syncFromSheet, 60000);
     })();
   </script>
+</body>
+</html>
