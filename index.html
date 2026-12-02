@@ -533,7 +533,7 @@
 </head>
 <body>
 
-  <!-- Top Live Stock Market Ticker (Google Sheet se auto-update hota hai) -->
+  <!-- Top Live Stock Market Ticker -->
   <div class="ticker-wrap" aria-label="Live Market Ticker">
     <div class="ticker-track" id="ticker-track">
       <span class="ticker-item"><strong>BTC</strong> ₹55,54,567.28 <span class="up">0.00%</span></span>
@@ -593,10 +593,10 @@
       <div class="info-box">
         <div class="info-header">
           <h3>📰 Aaj Ki Khas News & Updates</h3>
-          <span class="news-sync-tag" id="news-sync-status">Checking Sheet...</span>
+          <span class="news-sync-tag" id="news-sync-status">Checking...</span>
         </div>
         <div class="live-desk-line" id="live-market-desk">
-          <strong>Income, Portfolio &amp; Education:</strong> BTC, Gold, Silver, SENSEX, NIFTY, DOW aur NASDAQ ke rates Google Sheet se sync ho rahe hain.
+          <strong>Income, Portfolio &amp; Education:</strong> BTC, Gold, Silver, SENSEX, NIFTY, DOW aur NASDAQ ke rates live sync ho rahe hain.
         </div>
         <ul id="news-list" style="margin: 10px 0 0 0; padding-left: 18px; line-height: 1.75;">
           <li><strong>Market Update:</strong> Aaj ke live rates aur badlav upar ticker aur neeche cards mein dekhein.</li>
@@ -612,52 +612,52 @@
       </div>
     </section>
 
-    <!-- Market Cards Grid (Google Sheet se auto-fill hota hai) -->
+    <!-- Market Cards Grid -->
     <div class="section-head">
       <h2 style="margin: 0;">📊 Today's Market Snapshot</h2>
-      <span class="live-pill">● Auto-Synced via Google Sheet</span>
+      <span class="live-pill">● Auto-Synced Live</span>
     </div>
     <section class="market-grid" id="market-cards">
       <div class="market-card">
         <div class="market-top"><span>BTC</span><span class="up">0.00%</span></div>
         <div class="market-price">₹55,54,567.28</div>
-        <div class="market-meta">Crypto • Live Sheet Rate</div>
+        <div class="market-meta">Crypto • Live Rate</div>
         <a href="portfolio.html" class="more-link">More →</a>
       </div>
       <div class="market-card">
         <div class="market-top"><span>GOLD</span><span class="up">+2.71%</span></div>
         <div class="market-price">₹10,370</div>
-        <div class="market-meta">Bullion • Live Sheet Rate</div>
+        <div class="market-meta">Bullion • Live Rate</div>
         <a href="wealth.html" class="more-link">More →</a>
       </div>
       <div class="market-card">
         <div class="market-top"><span>SILVER</span><span class="up">+4.29%</span></div>
         <div class="market-price">₹147.55</div>
-        <div class="market-meta">Bullion • Live Sheet Rate</div>
+        <div class="market-meta">Bullion • Live Rate</div>
         <a href="wealth.html" class="more-link">More →</a>
       </div>
       <div class="market-card">
         <div class="market-top"><span>SENSEX</span><span class="down">-1.17%</span></div>
         <div class="market-price">83,339.26</div>
-        <div class="market-meta">India Equity • Live Sheet Rate</div>
+        <div class="market-meta">India Equity • Live Rate</div>
         <a href="income.html" class="more-link">More →</a>
       </div>
       <div class="market-card">
         <div class="market-top"><span>NIFTY</span><span class="down">-1.07%</span></div>
         <div class="market-price">25,607.20</div>
-        <div class="market-meta">India Equity • Live Sheet Rate</div>
+        <div class="market-meta">India Equity • Live Rate</div>
         <a href="income.html" class="more-link">More →</a>
       </div>
       <div class="market-card">
         <div class="market-top"><span>DOW JONES</span><span class="up">+1.18%</span></div>
         <div class="market-price">50,774.94</div>
-        <div class="market-meta">US Market • Live Sheet Rate</div>
+        <div class="market-meta">US Market • Live Rate</div>
         <a href="education.html" class="more-link">More →</a>
       </div>
       <div class="market-card">
         <div class="market-top"><span>NASDAQ</span><span class="up">+2.31%</span></div>
         <div class="market-price">24,129.50</div>
-        <div class="market-meta">US Tech • Live Sheet Rate</div>
+        <div class="market-meta">US Tech • Live Rate</div>
         <a href="education.html" class="more-link">More →</a>
       </div>
     </section>
@@ -836,7 +836,7 @@
     })();
   </script>
 
-  <!-- 2. Google Sheet Live Sync Script -->
+  <!-- 2. Live Sync Script -->
   <script>
     (function () {
       const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz_S07zF1Eozx-6ubUdn9fFDEjvo_9eB7zGwaci4dG2uCN6t7m-jLozYv22-tlpDE2S3w/exec";
@@ -850,15 +850,15 @@
       const marketCardsEl = document.getElementById("market-cards");
 
       const assetMetaMap = {
-        BTC: { label: "BTC", meta: "Crypto • Live Sheet Rate", link: "portfolio.html", prefix: "₹" },
-        GOLD: { label: "GOLD", meta: "Bullion • Live Sheet Rate", link: "wealth.html", prefix: "₹" },
-        SILVER: { label: "SILVER", meta: "Bullion • Live Sheet Rate", link: "wealth.html", prefix: "₹" },
-        SANSEX: { label: "SENSEX", meta: "India Equity • Live Sheet Rate", link: "income.html", prefix: "" },
-        SENSEX: { label: "SENSEX", meta: "India Equity • Live Sheet Rate", link: "income.html", prefix: "" },
-        NIFTY: { label: "NIFTY", meta: "India Equity • Live Sheet Rate", link: "income.html", prefix: "" },
-        "DOW ZONE": { label: "DOW JONES", meta: "US Market • Live Sheet Rate", link: "education.html", prefix: "" },
-        "DOW JONES": { label: "DOW JONES", meta: "US Market • Live Sheet Rate", link: "education.html", prefix: "" },
-        NASDAQ: { label: "NASDAQ", meta: "US Tech • Live Sheet Rate", link: "education.html", prefix: "" }
+        BTC: { label: "BTC", meta: "Crypto • Live Rate", link: "portfolio.html", prefix: "₹" },
+        GOLD: { label: "GOLD", meta: "Bullion • Live Rate", link: "wealth.html", prefix: "₹" },
+        SILVER: { label: "SILVER", meta: "Bullion • Live Rate", link: "wealth.html", prefix: "₹" },
+        SANSEX: { label: "SENSEX", meta: "India Equity • Live Rate", link: "income.html", prefix: "" },
+        SENSEX: { label: "SENSEX", meta: "India Equity • Live Rate", link: "income.html", prefix: "" },
+        NIFTY: { label: "NIFTY", meta: "India Equity • Live Rate", link: "income.html", prefix: "" },
+        "DOW ZONE": { label: "DOW JONES", meta: "US Market • Live Rate", link: "education.html", prefix: "" },
+        "DOW JONES": { label: "DOW JONES", meta: "US Market • Live Rate", link: "education.html", prefix: "" },
+        NASDAQ: { label: "NASDAQ", meta: "US Tech • Live Rate", link: "education.html", prefix: "" }
       };
 
       function parseNum(val) {
@@ -914,7 +914,7 @@
                 const rawAsset = String(row.asset || row.Asset || "").trim().toUpperCase();
                 const metaInfo = assetMetaMap[rawAsset] || {
                   label: rawAsset,
-                  meta: "Live Sheet Rate",
+                  meta: "Live Rate",
                   link: "portfolio.html",
                   prefix: ""
                 };
@@ -933,7 +933,7 @@
                 const rawAsset = String(row.asset || row.Asset || "").trim().toUpperCase();
                 const metaInfo = assetMetaMap[rawAsset] || {
                   label: rawAsset,
-                  meta: "Live Sheet Rate",
+                  meta: "Live Rate",
                   link: "portfolio.html",
                   prefix: ""
                 };
@@ -956,7 +956,7 @@
 
             if (deskEl) {
               const nowTime = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
-              deskEl.innerHTML = `<strong>Income, Portfolio &amp; Education:</strong> Google Sheet se ${validRows.length} assets ke latest rates sync ho chuke hain (Updated: ${nowTime}).`;
+              deskEl.innerHTML = `<strong>Income, Portfolio &amp; Education:</strong> ${validRows.length} assets ke latest rates sync ho chuke hain (Updated: ${nowTime}).`;
             }
           }
 
@@ -994,7 +994,7 @@
             statusEl.classList.add("synced");
           }
         } catch (err) {
-          console.error("Sheet Sync Error:", err);
+          console.error("Sync Error:", err);
           if (statusEl) {
             statusEl.textContent = "Offline / Cached";
             statusEl.classList.remove("synced");
